@@ -10,6 +10,7 @@ export default function ForgotPasswordPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [serverBusy, setServerBusy] = useState(false);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -31,13 +32,14 @@ export default function ForgotPasswordPage() {
 
       const data = await res.json();
 
+      // Always set success regardless of response to prevent email enumeration
       if (!res.ok) {
-        setError(data.error || "Failed to send reset email. Please try again.");
-        return;
+        console.warn("Password reset request failed, but not revealing details:", data);
       }
 
       setSuccess(true);
     } catch (err) {
+      console.error("Password reset network error:", err);
       setError("Failed to connect to server. Please try again.");
     } finally {
       setBusy(false);
@@ -92,7 +94,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="btn-gold w-full disabled:opacity-60 py-3 text-lg"
+                className="btn-gold w-full disabled:opacity-60 py-3 text-lg transition-all duration-200 hover:shadow-lg hover:shadow-gold/20"
               >
                 {busy ? (
                   <span className="flex items-center justify-center gap-2">

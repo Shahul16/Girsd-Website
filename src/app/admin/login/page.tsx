@@ -1,9 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Suspense } from "react";
 
 function AdminLoginPageContent() {
   const router = useRouter();
@@ -16,6 +15,15 @@ function AdminLoginPageContent() {
 
   // Check for error from middleware redirect
   const middlewareError = searchParams.get("error");
+  const [initialError, setInitialError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (middlewareError === "unauthorized") {
+      setInitialError("This account is not authorized for admin access.");
+    } else if (middlewareError === "expired") {
+      setInitialError("Your session has expired. Please sign in again.");
+    }
+  }, [middlewareError]);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -25,6 +33,7 @@ function AdminLoginPageContent() {
     }
 
     setError("");
+    setInitialError(null);
     setBusy(true);
 
     try {
@@ -41,19 +50,31 @@ function AdminLoginPageContent() {
           setError(data.error || "This email is not authorized for admin access.");
         } else if (res.status === 401) {
           setError(data.error || "Invalid email or password. Please try again.");
+        } else if (res.status === 429) {
+          setError(data.error || "Too many attempts. Please try again later.");
         } else if (res.status === 503) {
-          setError(data.error || "Admin access is not configured.");
+          setError(data.error || "Admin access is not configured. Please contact support.");
+        } else if (res.status === 500) {
+          setError(data.error || "Authentication failed. Please try again.");
         } else {
           setError(data.error || "Authentication failed. Please try again.");
         }
         return;
       }
 
-      // Success - redirect to admin dashboard
+      // Success - user is now authenticated via Supabase session cookies
+      // Force refresh to pick up the new session
+      console.log("Admin login successful, refreshing...");
+      
+      // Clear any stored credentials (security best practice)
+      setPassword("");
+      
+      // Redirect to admin dashboard
       router.push("/admin");
       router.refresh();
     } catch (err) {
-      setError("Failed to connect to server. Please try again.");
+      console.error("Login network error:", err);
+      setError("Failed to connect to server. Please check your internet connection and try again.");
     } finally {
       setBusy(false);
     }
@@ -80,9 +101,9 @@ function AdminLoginPageContent() {
         {/* Login Card */}
         <div className="rounded-xl border border-white/10 bg-white/5 p-8 backdrop-blur-md">
           <form onSubmit={onSubmit} className="space-y-6" aria-label="Admin login form">
-            {(error || middlewareError) && (
+            {(error || initialError) && (
               <div role="alert" className="rounded-lg bg-red-500/20 px-4 py-3 text-sm text-red-300">
-                {error || (middlewareError === "unauthorized" ? "This account is not authorized for admin access." : "Your session has expired. Please sign in again.")}
+                {error || initialError}
               </div>
             )}
 
@@ -142,7 +163,7 @@ function AdminLoginPageContent() {
             <button
               type="submit"
               disabled={busy}
-              className="btn-gold w-full disabled:opacity-60 py-3 text-lg"
+              className="btn-gold w-full disabled:opacity-60 py-3 text-lg transition-all duration-200 hover:shadow-lg hover:shadow-gold/20"
             >
               {busy ? (
                 <span className="flex items-center justify-center gap-2">
@@ -195,16 +216,5 @@ function AdminLoginPageContent() {
 }
 
 export default function AdminLoginPage() {
-  return (
-    <Suspense fallback={
-      <div className="flex min-h-screen items-center justify-center bg-navy">
-        <div className="flex flex-col items-center gap-4 text-white">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gold border-t-transparent" />
-          <p className="text-slate-300">Loading...</p>
-        </div>
-      </div>
-    }>
-      <AdminLoginPageContent />
-    </Suspense>
-  );
+  return <AdminLoginPageContent />;
 }

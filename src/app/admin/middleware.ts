@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createSupabaseServerClientForRequest } from "@/lib/server/admin-auth";
+import { createSupabaseServerClient } from "@/lib/server/admin-auth";
 
 export async function middleware(req: NextRequest) {
   // Skip middleware for API routes (they have their own auth checks)
@@ -16,32 +16,48 @@ export async function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  // Check if admin session exists
-  const supabase = createSupabaseServerClientForRequest(req);
-  const { data: { user }, error } = await supabase.auth.getUser();
+  // Check if admin session exists using the proper Supabase client
+  const supabase = await createSupabaseServerClient();
   
-  if (error || !user) {
+  try {
+    const { data: { user }, error } = await supabase.auth.getUser();
+    
+    if (error || !user) {
+      const loginUrl = new URL("/admin/login", req.url);
+      return NextResponse.redirect(loginUrl);
+    }
+
+    // Check if user email is in the authorized admin allowlist
+    const { data: adminUser, error: adminError } = await supabase
+      .from("admin_users")
+      .select("id, role, is_active")
+      .eq("email", user.email)
+      .eq("is_active", true)
+      .maybeSingle();
+
+    if (adminError || !adminUser) {
+      console.warn("Unauthorized admin access attempt by:", user.email);
+      // Sign out unauthorized user
+      await supabase.auth.signOut();
+      const loginUrl = new URL("/admin/login", req.url);
+      loginUrl.searchParams.set("error", "unauthorized");
+      return NextResponse.redirect(loginUrl);
+    }
+
+    // Verify the session is still valid by checking for session data
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData?.session) {
+      const loginUrl = new URL("/admin/login", req.url);
+      return NextResponse.redirect(loginUrl);
+    }
+
+    return NextResponse.next();
+  } catch (error) {
+    console.error("Admin middleware error:", error);
+    // On error, redirect to login to prevent silent failures
     const loginUrl = new URL("/admin/login", req.url);
     return NextResponse.redirect(loginUrl);
   }
-
-  // Check if user email is in the authorized admin allowlist
-  const { data: adminUser } = await supabase
-    .from("admin_users")
-    .select("id")
-    .eq("email", user.email)
-    .eq("is_active", true)
-    .single();
-
-  if (!adminUser) {
-    // Sign out unauthorized user
-    await supabase.auth.signOut();
-    const loginUrl = new URL("/admin/login", req.url);
-    loginUrl.searchParams.set("error", "unauthorized");
-    return NextResponse.redirect(loginUrl);
-  }
-
-  return NextResponse.next();
 }
 
 export const config = {

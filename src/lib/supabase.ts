@@ -16,20 +16,32 @@ const normalizedKey = rawKey && !rawKey.includes("xxxx") ? rawKey : undefined;
 /** True when Supabase env vars are present and not template placeholders. */
 export const isSupabaseConfigured = Boolean(normalizedUrl && normalizedKey);
 
+// Log warning if not configured (only in development)
+if (process.env.NODE_ENV === "development" && !isSupabaseConfigured) {
+  console.warn("⚠️ Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in your environment variables.");
+}
+
 let client: SupabaseClient | null = null;
 
 /** Browser Supabase client (singleton). Returns null when not configured. */
 export function getSupabase(): SupabaseClient | null {
   if (!isSupabaseConfigured || !normalizedUrl || !normalizedKey) return null;
   if (!client) {
-    client = createClient(normalizedUrl, normalizedKey, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true,
-        flowType: "pkce",
-      },
-    });
+    try {
+      client = createClient(normalizedUrl, normalizedKey, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          flowType: "pkce",
+        },
+      });
+      
+      console.log("✅ Supabase client initialized successfully");
+    } catch (error) {
+      console.error("❌ Failed to initialize Supabase client:", error);
+      return null;
+    }
   }
   return client;
 }

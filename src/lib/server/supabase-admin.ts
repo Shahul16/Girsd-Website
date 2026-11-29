@@ -19,10 +19,27 @@ export function getAdminClient(): SupabaseClient | null {
   const rawKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   const serviceKey = rawKey && !rawKey.includes("xxxx") ? rawKey : undefined;
 
-  if (!normalizedUrl || !serviceKey) return null;
-  return createClient(normalizedUrl, serviceKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+  if (!normalizedUrl || !serviceKey) {
+    if (process.env.NODE_ENV === "development") {
+      console.warn("⚠️ Admin Supabase client is not configured. Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.");
+    }
+    return null;
+  }
+  
+  try {
+    const client = createClient(normalizedUrl, serviceKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    
+    if (process.env.NODE_ENV === "development") {
+      console.log("✅ Admin Supabase client initialized successfully");
+    }
+    
+    return client;
+  } catch (error) {
+    console.error("❌ Failed to initialize admin Supabase client:", error);
+    return null;
+  }
 }
 
 export function getSupabaseSetupHint(error: unknown): string | null {

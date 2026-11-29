@@ -8,14 +8,14 @@ export interface RateLimitConfig {
 }
 
 export const RATE_LIMIT_PROFILES: Record<string, RateLimitConfig> = {
-  auth: { windowSeconds: 15 * 60, maxRequests: 5 },          // 5 attempts / 15 mins
+  auth: { windowSeconds: 15 * 60, maxRequests: 10 },          // 10 attempts / 15 mins
   membership_apply: { windowSeconds: 60 * 60, maxRequests: 8 }, // 8 applications / hr
   award_nomination: { windowSeconds: 60 * 60, maxRequests: 10 }, // 10 nominations / hr
   document_upload: { windowSeconds: 60 * 60, maxRequests: 10 }, // 10 uploads / hr
   verify_lookup: { windowSeconds: 60, maxRequests: 30 },        // 30 lookups / min
   checkout: { windowSeconds: 60, maxRequests: 15 },             // 15 checkouts / min
   lead: { windowSeconds: 60 * 60, maxRequests: 10 },
-  admin_login: { windowSeconds: 15 * 60, maxRequests: 5 },
+  admin_login: { windowSeconds: 15 * 60, maxRequests: 10 },     // 10 attempts / 15 mins
 };
 
 /**
@@ -47,10 +47,22 @@ export async function enforceRateLimit(
   profileKey: keyof typeof RATE_LIMIT_PROFILES
 ): Promise<NextResponse | null> {
   const config = RATE_LIMIT_PROFILES[profileKey] || { windowSeconds: 60, maxRequests: 30 };
+
+  // Check if rate limiting should be disabled (for local development)
+  if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test") {
+    console.warn("⚠️ Rate limiting is disabled in development mode");
+  return null;
+}
+
   const admin = getAdminClient();
   if (!admin) {
-    console.error("Could not enforce rate limit: Supabase service role is not configured.");
-    return NextResponse.json({ error: "Request protection is temporarily unavailable." }, { status: 503 });
+    console.error("Could not enforce rate limit: Supabase service role is not configured. Disabling rate limiting for this request.");
+    // In production, we should fail closed (block the request),
+    // but in development we fail open to avoid blocking legitimate traffic
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json({ error: "Request protection is temporarily unavailable." }, { status: 503 });
+    }
+    return null;
   }
 
   const ipHash = createHash("sha256").update(getClientIp(req)).digest("hex");
@@ -61,13 +73,21 @@ export async function enforceRateLimit(
   });
   if (error) {
     console.error("Could not enforce distributed rate limit:", error);
-    return NextResponse.json({ error: "Request protection is temporarily unavailable." }, { status: 503 });
+    // Fail open in development, fail closed in production
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json({ error: "Request protection is temporarily unavailable." }, { status: 503 });
+    }
+    return null;
   }
 
   const result = Array.isArray(data) ? data[0] : data;
   if (!result || typeof result.allowed !== "boolean") {
     console.error("Rate limit service returned an invalid response.");
-    return NextResponse.json({ error: "Request protection is temporarily unavailable." }, { status: 503 });
+    // Fail open in development, fail closed in production
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json({ error: "Request protection is temporarily unavailable." }, { status: 503 });
+    }
+    return null;
   }
   if (!result.allowed) {
     const retryAfter = Math.max(1, Number(result.retry_after) || config.windowSeconds);
@@ -148,3 +168,4 @@ export function isValidPhoneNumber(phone: string): boolean {
   // Basic validation: at least 10 digits and at most 15 digits
   return digitsOnly.length >= 10 && digitsOnly.length <= 15;
 }
+

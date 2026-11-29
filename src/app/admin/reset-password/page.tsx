@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type FormEvent, useEffect, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import Link from "next/link";
+import { createSupabaseServerClient } from "@/lib/server/admin-auth";
 
 function ResetPasswordPageContent() {
   const router = useRouter();
@@ -14,18 +15,59 @@ function ResetPasswordPageContent() {
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [tokenValid, setTokenValid] = useState(true);
+  const [sessionChecked, setSessionChecked] = useState(false);
 
   useEffect(() => {
-    // Check if we have the required auth tokens in the URL
-    const accessToken = searchParams.get("access_token");
-    const refreshToken = searchParams.get("refresh_token");
-    const type = searchParams.get("type");
-    
-    if (!accessToken || !refreshToken || type !== "recovery") {
-      setTokenValid(false);
-      setError("Invalid or expired reset link. Please request a new one.");
+    async function checkSession() {
+      try {
+        const supabase = await createSupabaseServerClient();
+        
+        // Check if we have a valid recovery session
+        const { data: { session } } = await supabase.auth.getSession();
+        
+        // For password reset, we expect either:
+        // 1. A valid session from the recovery link, or
+        // 2. No session yet if user just clicked the link
+        
+        const accessToken = searchParams.get("access_token");
+        const refreshToken = searchParams.get("refresh_token");
+        const type = searchParams.get("type");
+        
+        // If we have recovery tokens, validate the session
+        if (accessToken && refreshToken && type === "recovery") {
+          // Session looks valid, check if user is in admin allowlist
+          const { data: { user } } = await supabase.auth.getUser();
+          
+          if (!user) {
+            // User not in allowlist or session invalid
+            setTokenValid(false);
+            setError("Your recovery session is not valid for admin access.");
+          }
+        } else if (!accessToken && !refreshToken) {
+          // User didn't come from email link, redirect to forgot password
+          console.warn("No recovery tokens found, redirecting to forgot password");
+          setTimeout(() => {
+            router.push("/admin/forgot-password");
+          }, 2000);
+          setTokenValid(false);
+          setError("Invalid reset link. Please request a new one.");
+        } else {
+          // Missing required tokens
+          setTokenValid(false);
+          setError("Invalid or expired reset link. Please request a new one.");
+        }
+        
+        setSessionChecked(true);
+      } catch (err) {
+        console.error("Session check error:", err);
+        setTokenValid(false);
+        setError("Invalid or expired reset link. Please request a new one.");
+        setSessionChecked(true);
+      }
     }
-  }, [searchParams]);
+    
+    checkSession();
+  }, [searchParams, router]);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -60,19 +102,27 @@ function ResetPasswordPageContent() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || "Failed to reset password. Please try again.");
+        if (res.status === 400) {
+          setError(data.error || "Invalid or expired reset session. Please request a new reset link.");
+        } else {
+          setError(data.error || "Failed to reset password. Please try again.");
+        }
         return;
       }
 
       setSuccess(true);
+      
+      // Optional: sign out the user after password change for security
+      // or redirect to login page
     } catch (err) {
+      console.error("Reset password network error:", err);
       setError("Failed to connect to server. Please try again.");
     } finally {
       setBusy(false);
     }
   }
 
-  if (!tokenValid && !success) {
+  if (!tokenValid && !success && sessionChecked) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-navy px-4 py-12">
         <div className="w-full max-w-md text-center">
@@ -181,7 +231,7 @@ function ResetPasswordPageContent() {
               <button
                 type="submit"
                 disabled={busy}
-                className="btn-gold w-full disabled:opacity-60 py-3 text-lg"
+                className="btn-gold w-full disabled:opacity-60 py-3 text-lg transition-all duration-200 hover:shadow-lg hover:shadow-gold/20"
               >
                 {busy ? (
                   <span className="flex items-center justify-center gap-2">
