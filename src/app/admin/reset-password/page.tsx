@@ -3,7 +3,7 @@
 import { useState, type FormEvent, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import Link from "next/link";
-import { createSupabaseServerClient } from "@/lib/server/admin-auth";
+import { getSupabase } from "@/lib/supabase";
 
 function ResetPasswordPageContent() {
   const router = useRouter();
@@ -20,7 +20,12 @@ function ResetPasswordPageContent() {
   useEffect(() => {
     async function checkSession() {
       try {
-        const supabase = await createSupabaseServerClient();
+        const supabase = getSupabase(); if (!supabase) {
+          setTokenValid(false);
+          setError("Supabase is not configured. Please contact support.");
+          setSessionChecked(true);
+          return;
+        }
         
         // Check if we have a valid recovery session
         const { data: { session } } = await supabase.auth.getSession();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, useEffect } from "react";
+import { useState, type FormEvent, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 
@@ -216,5 +216,5 @@ function AdminLoginPageContent() {
 }
 
 export default function AdminLoginPage() {
-  return <AdminLoginPageContent />;
+  return <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-navy"><div className="flex flex-col items-center gap-4 text-white"><div className="h-8 w-8 animate-spin rounded-full border-4 border-gold border-t-transparent" /><p className="text-slate-300">Loading...</p></div></div>}><AdminLoginPageContent /></Suspense>;
 }
