@@ -1,5 +1,8 @@
 {
     "chat.tools.terminal.autoApprove": {
         "npm run dev": true
+    },
+    "json.schemaDownload.trustedDomains": {
+        "https://supabase.com/schemas/": true
     }
 }

@@ -25,7 +25,7 @@ function hasValidImageSignature(buffer: Buffer, ext: string): boolean {
 }
 
 export async function POST(req: NextRequest) {
-  if (!isAdminRequest(req)) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  if (!(await isAdminRequest(req))) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   const admin = getAdminClient();
   if (!admin) return NextResponse.json({ error: "Supabase is not configured." }, { status: 503 });
 

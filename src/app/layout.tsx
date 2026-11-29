@@ -18,30 +18,35 @@ export const metadata: Metadata = {
     template: "%s | GIRSD",
   },
   description:
-    "The Global Innovation for Research and Skills Development (GIRSD) delivers international research conferences, skills workshops, online courses, awards and professional membership. Based in London, serving a growing international community.",
+    "The Global Innovation for Research and Skills Development (GIRSD) delivers international research conferences, skills workshops, online courses, awards and professional membership. Based in London, serving a growing international community of researchers, academics, and industry professionals worldwide.",
   keywords: [
+    "international research conferences UK",
+    "academic conferences London",
+    "professional skills development",
+    "online certificate courses",
+    "academic research awards",
+    "GIRSD membership",
     "research conference UK",
     "academic conference London",
-    "skills development",
-    "online courses",
-    "academic awards",
-    "professional membership",
-    "GIRSD",
+    "skills development programs",
+    "certified online courses",
+    "professional development UK",
   ],
   openGraph: {
     type: "website",
     siteName: "GIRSD",
     title: "Global Innovation for Research and Skills Development",
     description:
-      "International research conferences, skills workshops, online courses, awards and professional membership.",
+      "International research conferences, skills workshops, online courses, awards and professional membership. Empowering researchers and professionals worldwide.",
     url: SITE.domain,
-    images: [{ url: "/og-banner.jpg", width: 1200, height: 630, alt: "GIRSD research, skills and professional development" }],
+    images: [{ url: "/og-banner.jpg", width: 1200, height: 630, alt: "GIRSD - Global Innovation for Research and Skills Development: Conferences, Courses, Awards & Membership" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "GIRSD — Global Innovation for Research and Skills Development",
-    description: "Research conferences, practical workshops, certified courses, awards and professional membership.",
+    description: "Research conferences, practical workshops, certified courses, awards and professional membership. Join our international community today.",
     images: ["/og-banner.jpg"],
+    creator: "@globalrsd",
   },
   alternates: { canonical: "/" },
   icons: {
@@ -52,6 +57,15 @@ export const metadata: Metadata = {
       { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
     ],
     apple: "/apple-touch-icon.png",
+  },
+  other: {
+    "link:canonical": SITE.domain,
+    "link:alternate:en-GB": SITE.domain,
+    "link:alternate:en-US": SITE.domain,
+    "link:alternate:en-AU": SITE.domain,
+    "link:alternate:en-CA": SITE.domain,
+    "link:alternate:en-NZ": SITE.domain,
+    "link:alternate:x-default": SITE.domain,
   },
 };
 
@@ -129,3 +143,4 @@ export default function RootLayout({
     </html>
   );
 }
+

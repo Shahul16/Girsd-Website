@@ -11,7 +11,7 @@ const FULFILLMENT_LABELS: Record<string, string> = {
 };
 
 export async function POST(req: NextRequest) {
-  if (!isAdminRequest(req)) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  if (!(await isAdminRequest(req))) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
 
   const body = await req.json().catch(() => null);
   const registrationId = typeof body?.registrationId === "string" ? body.registrationId.trim() : "";

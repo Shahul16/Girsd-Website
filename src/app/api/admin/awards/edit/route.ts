@@ -52,7 +52,7 @@ function isHttpUrl(value: string): boolean {
 }
 
 export async function PATCH(req: NextRequest) {
-  if (!isAdminRequest(req)) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  if (!(await isAdminRequest(req))) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
 
   const body = await req.json().catch(() => null);
   if (!body || typeof body.nominationRef !== "string") {

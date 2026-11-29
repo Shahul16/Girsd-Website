@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
   if (!adminKey) {
     return NextResponse.json({ error: "ADMIN_KEY is not set on the server" }, { status: 503 });
   }
-  if (!isAdminRequest(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ error: "Invalid admin key" }, { status: 401 });
   }
 

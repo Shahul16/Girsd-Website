@@ -6,7 +6,7 @@ import { sendNominationRejectionEmail } from "@/lib/server/awards-service";
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
-  if (!isAdminRequest(req)) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  if (!(await isAdminRequest(req))) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   const body = await req.json().catch(() => null);
   const nominationRef = typeof body?.nominationRef === "string" ? body.nominationRef.trim() : "";
   const reason = typeof body?.reason === "string" ? body.reason.trim() : "";

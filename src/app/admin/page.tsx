@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import siteJson from "@/content/site.json";
 import heroJson from "@/content/hero.json";
 import eventsJson from "@/content/events.json";
@@ -16,8 +16,9 @@ import { membershipTiers as defaultMembershipTiers } from "@/lib/data/membership
 import AdminVerificationQueue from "@/components/AdminVerificationQueue";
 import DatabaseManager from "./DatabaseManager";
 import PromotionManager from "./PromotionManager";
+import AdminUsersManager from "./AdminUsersManager";
 
-type TabKey = "database" | "members" | "site" | "hero" | "events" | "courses" | "awards" | "news" | "pages" | "careers" | "membership_tiers" | "promotions" | "media";
+type TabKey = "database" | "members" | "site" | "hero" | "events" | "courses" | "awards" | "news" | "pages" | "careers" | "membership_tiers" | "promotions" | "media" | "admin_users";
 
 type MediaItem = {
   name: string;
@@ -27,11 +28,6 @@ type MediaItem = {
 };
 
 export default function AdminPage() {
-  const [key, setKey] = useState("");
-  const [unlocked, setUnlocked] = useState(false);
-  const [signingIn, setSigningIn] = useState(false);
-  const [loginError, setLoginError] = useState<string | null>(null);
-
   // Active Tab
   const [activeTab, setActiveTab] = useState<TabKey>("database");
 
@@ -62,15 +58,19 @@ export default function AdminPage() {
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [userEmail, setUserEmail] = useState<string>("");
 
   useEffect(() => {
     let active = true;
     fetch("/api/admin/session")
-      .then((res) => {
-        if (active && res.ok) setUnlocked(true);
+      .then((res) => res.json())
+      .then((data) => {
+        if (active && data.authenticated) {
+          setUserEmail(data.user?.email || "");
+        }
       })
       .catch(() => {
-        if (active) setLoginError("Could not verify the admin session. Please try signing in again.");
+        // Session check failed - middleware will redirect to login
       });
     return () => {
       active = false;
@@ -78,11 +78,11 @@ export default function AdminPage() {
   }, []);
 
   useEffect(() => {
-    if (unlocked) {
+    if (userEmail) {
       fetchMedia();
       fetchContent();
     }
-  }, [unlocked]);
+  }, [userEmail]);
 
   async function fetchContent() {
     try {
@@ -123,35 +123,10 @@ export default function AdminPage() {
     setMediaLoading(false);
   }
 
-  async function signIn(e: FormEvent) {
-    e.preventDefault();
-    const c = key.trim();
-    if (!c) return;
-    setSigningIn(true);
-    setLoginError(null);
-    try {
-      const res = await fetch("/api/admin/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ key: c }),
-      });
-      if (res.ok) {
-        setUnlocked(true);
-        setKey("");
-      } else {
-        const d = await res.json().catch(() => ({}));
-        setLoginError(d.error ?? "Incorrect password.");
-      }
-    } catch {
-      setLoginError("Network error — please try again.");
-    }
-    setSigningIn(false);
-  }
-
-  function handleLogout() {
-    void fetch("/api/admin/session", { method: "DELETE" });
-    setUnlocked(false);
-    setKey("");
+  async function handleLogout() {
+    await fetch("/api/admin/session", { method: "DELETE" });
+    // Redirect to login page
+    window.location.href = "/admin/login";
   }
 
   // Generic Save Handler for any collection
@@ -267,36 +242,15 @@ export default function AdminPage() {
     }
   }
 
-  if (!unlocked) {
+  // Render loading state while checking session (middleware handles auth redirects)
+  if (!userEmail) {
     return (
-      <section className="flex min-h-[85vh] items-center justify-center px-4 py-16 bg-navy text-white">
-        <div className="w-full max-w-md">
-          <div className="mb-8 flex flex-col items-center text-center">
-            <Image src="/logo-white.png" alt="GIRSD" width={240} height={70} unoptimized className="h-14 w-auto" />
-            <h1 className="mt-4 font-display text-2xl font-bold text-white">GIRSD CMS Console</h1>
-            <p className="mt-1.5 text-sm text-slate-300">Staff & Management Sign In</p>
-          </div>
-          <form onSubmit={signIn} className="rounded-xl border border-white/15 bg-white/5 p-8 shadow-2xl backdrop-blur-md">
-            <label htmlFor="adminuser" className="label text-slate-200">Username</label>
-            <input id="adminuser" type="text" className="input mt-1.5" autoComplete="username" defaultValue="admin" />
-            <label htmlFor="adminkey" className="label mt-5 text-slate-200">Admin Password</label>
-            <input
-              id="adminkey"
-              type="password"
-              className="input mt-1.5"
-              autoComplete="current-password"
-              value={key}
-              onChange={(e) => setKey(e.target.value)}
-              placeholder="Enter admin key"
-              autoFocus
-            />
-            {loginError && <p className="mt-3 text-sm text-rose-400 font-medium">{loginError}</p>}
-            <button type="submit" disabled={signingIn} className="btn-gold mt-6 w-full shadow-lg">
-              {signingIn ? "Verifying..." : "Sign In to Console"}
-            </button>
-          </form>
+      <div className="flex min-h-screen items-center justify-center bg-slate-900">
+        <div className="flex flex-col items-center gap-4 text-white">
+          <div className="h-12 w-12 animate-spin rounded-full border-4 border-gold border-t-transparent" />
+          <p className="text-slate-300">Loading admin console...</p>
         </div>
-      </section>
+      </div>
     );
   }
 
@@ -343,6 +297,14 @@ export default function AdminPage() {
               View Site ↗
             </Link>
 
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-400">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              {userEmail}
+            </span>
+
             <button
               onClick={handleLogout}
               className="rounded-md border border-white/10 px-3 py-2 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5"
@@ -384,6 +346,7 @@ export default function AdminPage() {
             { id: "membership_tiers", label: "🎟️ Membership Tiers" },
             { id: "promotions", label: "📣 Ads & Banners" },
             { id: "media", label: "🖼️ Media Library" },
+            { id: "admin_users", label: "👥 Admin Users" },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -2037,6 +2000,13 @@ export default function AdminPage() {
           </div>
         )}
       </main>
+
+      {/* ========================================================= */}
+      {/* TAB 10: ADMIN USER MANAGEMENT */}
+      {/* ========================================================= */}
+      {activeTab === "admin_users" && (
+        <AdminUsersManager />
+      )}
     </div>
   );
 }

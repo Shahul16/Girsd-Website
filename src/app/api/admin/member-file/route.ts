@@ -5,7 +5,7 @@ import { getAdminClient } from "@/lib/server/supabase-admin";
 export const runtime = "nodejs";
 
 export async function GET(req: NextRequest) {
-  if (!isAdminRequest(req)) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  if (!(await isAdminRequest(req))) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   const path = req.nextUrl.searchParams.get("path") ?? "";
   if (!/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(pdf|doc|docx)$/i.test(path)) {
     return NextResponse.json({ error: "Invalid member file reference." }, { status: 400 });

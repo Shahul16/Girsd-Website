@@ -1,20 +1,38 @@
 import { NextRequest, NextResponse } from "next/server";
-import { clearAdminSession, isAdminRequest } from "@/lib/server/admin-auth";
+import { isAdminRequest, clearAdminSession, createSupabaseServerClientForRequest } from "@/lib/server/admin-auth";
 
 export const runtime = "nodejs";
 
 export async function GET(req: NextRequest) {
-  if (!process.env.ADMIN_KEY) {
-    return NextResponse.json({ authenticated: false, error: "Admin access is not configured." }, { status: 503 });
-  }
-  if (!isAdminRequest(req)) {
+  const supabase = createSupabaseServerClientForRequest(req);
+  const { data: { user }, error } = await supabase.auth.getUser();
+  
+  if (error || !user) {
     return NextResponse.json({ authenticated: false }, { status: 401 });
   }
-  return NextResponse.json({ authenticated: true });
+  
+  // Check if user email is in the authorized admin allowlist
+  const { data: adminUser } = await supabase
+    .from("admin_users")
+    .select("id, role")
+    .eq("email", user.email)
+    .eq("is_active", true)
+    .single();
+
+  if (!adminUser) {
+    return NextResponse.json({ authenticated: false }, { status: 403 });
+  }
+  
+  return NextResponse.json({ 
+    authenticated: true, 
+    user: { email: user.email, role: adminUser.role } 
+  });
 }
 
-export async function DELETE() {
+export async function DELETE(req: NextRequest) {
+  const supabase = createSupabaseServerClientForRequest(req);
+  await supabase.auth.signOut();
+  
   const response = NextResponse.json({ ok: true });
-  clearAdminSession(response);
   return response;
 }

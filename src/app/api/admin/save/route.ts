@@ -5,7 +5,7 @@ import { isSiteContentCollection, saveSiteContent } from "@/lib/server/site-cont
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
-  if (!isAdminRequest(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 

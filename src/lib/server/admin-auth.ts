@@ -1,54 +1,149 @@
 import "server-only";
-import { createHmac, timingSafeEqual } from "crypto";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import { cookies } from "next/headers";
 import type { NextRequest, NextResponse } from "next/server";
 
 export const ADMIN_SESSION_COOKIE = "girsd_admin_session";
-const SESSION_TTL_SECONDS = 60 * 60 * 8;
 
-function signature(expiresAt: string, key: string): string {
-  return createHmac("sha256", key)
-    .update(`girsd-admin-session:${expiresAt}`)
-    .digest("base64url");
+export async function createSupabaseServerClient() {
+  const cookieStore = await cookies();
+  return createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return cookieStore.getAll();
+        },
+        setAll(cookiesToSet) {
+          try {
+            cookiesToSet.forEach(({ name, value, options }) =>
+              cookieStore.set(name, value, options)
+            );
+          } catch {
+            // The `setAll` method was called from a Server Component.
+            // This can be ignored if you have middleware refreshing
+            // user sessions.
+          }
+        },
+      },
+    }
+  );
 }
 
-function safeEqual(left: string, right: string): boolean {
-  const leftBuffer = Buffer.from(left);
-  const rightBuffer = Buffer.from(right);
-  return leftBuffer.length === rightBuffer.length && timingSafeEqual(leftBuffer, rightBuffer);
+export async function isAdminRequest(req: NextRequest): Promise<boolean> {
+  const supabase = createSupabaseServerClientForRequest(req);
+  const { data: { user }, error } = await supabase.auth.getUser();
+  
+  if (error || !user) return false;
+
+  // Check if user email is in the authorized admin allowlist
+  const { data: adminUser } = await supabase
+    .from("admin_users")
+    .select("id")
+    .eq("email", user.email)
+    .eq("is_active", true)
+    .single();
+
+  return !!adminUser;
 }
 
-export function isAdminRequest(req: NextRequest): boolean {
-  const key = process.env.ADMIN_KEY;
-  const token = req.cookies.get(ADMIN_SESSION_COOKIE)?.value;
-  if (!key || !token) return false;
-
-  const [expiresAt, suppliedSignature, extra] = token.split(".");
-  if (!expiresAt || !suppliedSignature || extra || !/^\d+$/.test(expiresAt)) return false;
-  if (Number(expiresAt) <= Math.floor(Date.now() / 1000)) return false;
-
-  return safeEqual(suppliedSignature, signature(expiresAt, key));
+export function createSupabaseServerClientForRequest(req: NextRequest) {
+  return createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return req.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value, options }) => {
+            req.cookies.set(name, value);
+          });
+        },
+      },
+    }
+  );
 }
 
-export function setAdminSession(res: NextResponse): void {
-  const key = process.env.ADMIN_KEY;
-  if (!key) throw new Error("ADMIN_KEY is not configured.");
+export async function setAdminSession(res: NextResponse, userEmail: string): Promise<void> {
+  // The session is managed by Supabase Auth cookies
+  // We just need to ensure the user is authenticated
+  const supabase = await createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  
+  if (!user || user.email !== userEmail) {
+    throw new Error("User not authenticated");
+  }
+}
 
-  const expiresAt = String(Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS);
-  res.cookies.set(ADMIN_SESSION_COOKIE, `${expiresAt}.${signature(expiresAt, key)}`, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    path: "/",
-    maxAge: SESSION_TTL_SECONDS,
+export async function clearAdminSession(res: NextResponse): Promise<void> {
+  const supabase = await createSupabaseServerClient();
+  await supabase.auth.signOut();
+}
+
+export async function signInAdmin(email: string, password: string) {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
   });
+  
+  if (error) throw error;
+  
+  // Verify user is an authorized admin
+  const { data: adminUser } = await supabase
+    .from("admin_users")
+    .select("id, role")
+    .eq("email", email)
+    .eq("is_active", true)
+    .single();
+  
+  if (!adminUser) {
+    await supabase.auth.signOut();
+    throw new Error("Unauthorized: Email not in admin allowlist");
+  }
+  
+  // Update last_login timestamp
+  await supabase
+    .from("admin_users")
+    .update({ last_login: new Date().toISOString() })
+    .eq("email", email);
+  
+  return { user: data.user, admin: adminUser };
 }
 
-export function clearAdminSession(res: NextResponse): void {
-  res.cookies.set(ADMIN_SESSION_COOKIE, "", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    path: "/",
-    maxAge: 0,
+export async function requestPasswordReset(email: string) {
+  const supabase = await createSupabaseServerClient();
+  
+  // Verify email is in admin allowlist before sending reset
+  const { data: adminUser } = await supabase
+    .from("admin_users")
+    .select("id")
+    .eq("email", email)
+    .eq("is_active", true)
+    .single();
+  
+  if (!adminUser) {
+    // Don't reveal if email exists - return success silently for security
+    return { success: true };
+  }
+  
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/admin/reset-password`,
   });
+  
+  if (error) throw error;
+  return { success: true };
+}
+
+export async function updatePassword(newPassword: string) {
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.updateUser({
+    password: newPassword,
+  });
+  
+  if (error) throw error;
+  return { success: true };
 }

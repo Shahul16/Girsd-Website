@@ -10,7 +10,7 @@ import { getSupabaseSetupHint } from "@/lib/server/supabase-admin";
 export const runtime = "nodejs";
 
 export async function GET(req: NextRequest) {
-  if (!isAdminRequest(req)) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  if (!(await isAdminRequest(req))) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
 
   const collection = req.nextUrl.searchParams.get("collection");
   if (collection) {

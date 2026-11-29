@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
   const admin = getAdminClient();
   if (!admin) return NextResponse.json({ error: "Document storage is unavailable." }, { status: 503 });
 
-  const isAdmin = isAdminRequest(req);
+  const isAdmin = await isAdminRequest(req);
   const user = isAdmin ? null : await getUserFromRequest(req);
   const userId = user?.id;
 

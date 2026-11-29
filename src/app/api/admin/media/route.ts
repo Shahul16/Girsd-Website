@@ -5,7 +5,7 @@ import { getAdminClient } from "@/lib/server/supabase-admin";
 export const runtime = "nodejs";
 
 export async function GET(req: NextRequest) {
-  if (!isAdminRequest(req)) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  if (!(await isAdminRequest(req))) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   const admin = getAdminClient();
   if (!admin) return NextResponse.json({ error: "Supabase is not configured." }, { status: 503 });
 
@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  if (!isAdminRequest(req)) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  if (!(await isAdminRequest(req))) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   const admin = getAdminClient();
   if (!admin) return NextResponse.json({ error: "Supabase is not configured." }, { status: 503 });
 
