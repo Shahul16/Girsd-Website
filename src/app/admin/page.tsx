@@ -59,24 +59,51 @@ export default function AdminPage() {
   const [publishing, setPublishing] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [userEmail, setUserEmail] = useState<string>("");
+  // Loading error state to prevent infinite loading
+  const [sessionCheckError, setSessionCheckError] = useState(false);
+  const [sessionErrorMessage, setSessionErrorMessage] = useState("");
 
   useEffect(() => {
     let active = true;
-    fetch("/api/admin/session")
+    
+    // Add timeout to prevent hanging
+    const timeoutId = setTimeout(() => {
+      if (active) {
+        setSessionCheckError(true);
+        setSessionErrorMessage("The request timed out. Please try again.");
+      }
+    }, 10000);
+
+    fetch("/api/admin/session", { 
+      cache: "no-store",
+      headers: {
+        "Accept": "application/json"
+      }
+    })
       .then((res) => res.json())
       .then((data) => {
         if (active && data.authenticated) {
           setUserEmail(data.user?.email || "");
+        } else if (active) {
+          setSessionCheckError(true);
+          setSessionErrorMessage(data.error || "Authentication check failed. Please log in again.");
         }
       })
-      .catch(() => {
-        // Session check failed - middleware will redirect to login
+      .catch((error) => {
+        if (active) {
+          setSessionCheckError(true);
+          setSessionErrorMessage(error instanceof Error ? error.message : "Failed to verify session. Please try again.");
+        }
+      })
+      .finally(() => {
+        clearTimeout(timeoutId);
       });
+    
     return () => {
       active = false;
+      clearTimeout(timeoutId);
     };
   }, []);
-
   useEffect(() => {
     if (userEmail) {
       fetchMedia();
@@ -243,7 +270,7 @@ export default function AdminPage() {
   }
 
   // Render loading state while checking session (middleware handles auth redirects)
-  if (!userEmail) {
+  if (!userEmail && !sessionCheckError) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-900">
         <div className="flex flex-col items-center gap-4 text-white">
@@ -253,6 +280,26 @@ export default function AdminPage() {
       </div>
     );
   }
+  if (sessionCheckError) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-900 text-white">
+        <div className="text-center">
+          <p className="mb-4 text-rose-400">{sessionErrorMessage}</p>
+          <button
+            onClick={() => {
+              setSessionCheckError(false);
+              setSessionErrorMessage("");
+              // Trigger re-render to show loading again
+            }}
+            className="rounded border border-rose-500 px-4 py-2 bg-rose-900/50 hover:bg-rose-900 transition"
+          >
+            Try Again
+          </button>
+        </div>
+      </div>
+    );
+  }
+
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col">
