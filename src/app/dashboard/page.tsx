@@ -9,6 +9,7 @@ import { events as defaultEvents, type Event } from "@/lib/data/events";
 import { courses as defaultCourses, type Course } from "@/lib/data/courses";
 import { openings, type JobOpening } from "@/lib/data/careers";
 import { AWARDS_REGISTRATION_FEE_GBP } from "@/lib/awards";
+// Removed import of global Header to avoid duplicate navigation; the layout already provides the site-wide header.
 
 const WHATSAPP_COMMUNITY_URL = "https://chat.whatsapp.com/Hzz8bB36if83vGNL9PFoRE?mode=gi_t";
 
@@ -379,8 +380,8 @@ export default function DashboardPage() {
       .filter(Boolean).length / 6 * 100
   );
 
-  return (
-    <div className="min-h-screen bg-[#F8FAFC] font-sans antialiased text-slate-800">
+   return (
+     <div className="min-h-screen bg-gray-50 font-sans antialiased text-slate-800">
       
       {/* Toast Notification */}
       {toastMessage && (
@@ -390,58 +391,7 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* TOP COMMAND SUB-BAR (Refined & Uncluttered) */}
-      <div className="border-b border-slate-200/80 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-          
-          {/* Breadcrumb & Portal Identifier */}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50 lg:hidden"
-              aria-label="Toggle Sidebar"
-            >
-              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
-            </button>
-            <div className="flex items-center gap-2 text-xs">
-              <span className="font-bold text-navy">Portal</span>
-              <span className="text-slate-300">/</span>
-              <span className="capitalize font-medium text-slate-500">
-                {activeTab === "profile" ? "Research Profile (CV)" : activeTab}
-              </span>
-            </div>
-          </div>
-
-          {/* Right Header Actions */}
-          <div className="flex items-center gap-3">
-            {/* OFFICIAL WHATSAPP COMMUNITY CHIP */}
-            <a
-              href={WHATSAPP_COMMUNITY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/70 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100 hover:border-emerald-300 shadow-2xs"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              <svg className="h-3.5 w-3.5 fill-current text-emerald-600" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.954 2.896.954 3.181 0 5.768-2.587 5.768-5.766.001-3.187-2.575-5.77-5.868-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.698.077-1.127-.061-.758-.242-1.743-.889-2.586-1.733-.844-.844-1.491-1.829-1.734-2.587-.138-.429-.106-.815-.06-1.127.049-.333.418-1.026.823-1.17.135-.045.27-.03.361.015.09.045.18.135.225.225.225.45.675 1.62.721 1.755.045.135.03.27-.045.361-.075.09-.135.15-.225.225-.09.09-.18.18-.09.36.18.361.54 1.036 1.171 1.576.63.54 1.261.765 1.576.855.18.045.27-.045.36-.135.09-.09.18-.225.27-.315.09-.09.225-.09.36-.045.135.045 1.305.63 1.53.765.225.135.27.225.27.315 0 .09-.045.54-.18.945zM12 2C6.477 2 2 6.477 2 12c0 1.82.487 3.53 1.338 5L2.05 22l5.165-1.355A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" /></svg>
-              <span>WhatsApp Community (2.5k+)</span>
-            </a>
-
-            {/* Candidate Identity Pill */}
-            <div className="flex items-center gap-2.5 rounded-full border border-slate-200/80 bg-slate-50 py-1 pl-1 pr-3">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-navy font-display text-xs font-bold text-white shadow-2xs">
-                {user.name.charAt(0).toUpperCase()}
-              </span>
-              <div className="text-left text-xs leading-none">
-                <p className="font-semibold text-navy">{user.name.split(" ")[0]}</p>
-                <p className="text-[10px] text-slate-400 font-mono mt-0.5">{candidateId}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+        {/* The global site Header is rendered via the layout component, so no extra header is needed here. */}
 
       {/* DASHBOARD WORKSPACE */}
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
