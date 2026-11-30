@@ -55,7 +55,7 @@ export const SITE = {
     address: formatAddress(siteJson.address),
   },
   social: {
-    linkedin: (siteJson.social as any)?.linkedin || "https://www.linkedin.com/company/globalrsd",
+    linkedin: (siteJson.social as any)?.linkedin || "https://www.linkedin.com/company/girsd",
     instagram: (siteJson.social as any)?.instagram || "https://www.instagram.com/girsd_official/",
   },
   stats: (siteJson as any).stats || {
