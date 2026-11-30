@@ -93,6 +93,22 @@ Database setup: run [`supabase/schema.sql`](./supabase/schema.sql), then apply e
 
 The platform deploys as a single Railway service connected to this repository; source-code pushes build and release automatically. CMS content updates are stored in Supabase and do not require a deployment. Custom-domain and DNS steps, provider console configuration (Supabase, Stripe, Resend, Google Cloud, Microsoft Entra) and go-live verification are covered in [SETUP_GUIDE.md](./SETUP_GUIDE.md).
 
+## 12. Development tooling & CI/CD
+
+The repository now includes a **full development pipeline**:
+
+* **GitHub Actions CI** – runs on every push and pull‑request. The workflow (`.github/workflows/ci.yml`) performs:
+  - ESLint linting (`npm run lint`)
+  - TypeScript type‑checking (`npm run typecheck`)
+  - Unit‑test placeholder (`npm test` – easy to replace with real tests)
+  - Production build (`npm run build`)
+  - Caches `node_modules` for faster runs.
+* **Vercel deploy workflow** – (`.github/workflows/deploy.yml`) automatically triggers a production deployment to Vercel when `main` is updated.
+* **Pre‑commit hooks** – Husky + lint‑staged enforce formatting (`prettier`) and lint‑fixes before any commit is created, keeping the codebase consistently styled.
+* **PR template & auto‑labeler** – a pull‑request template ensures every PR includes a description, related issue links, and a checklist. The auto‑labeler workflow automatically adds labels based on changed paths.
+
+These additions streamline onboarding, guarantee that every change passes lint/type checks, and keep the repository clean.
+
 ## 7. Content & Data Management
 
 | Task | Where |
