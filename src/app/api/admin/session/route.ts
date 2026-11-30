@@ -1,11 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isAdminRequest, clearAdminSession, createSupabaseServerClientForRequest } from "@/lib/server/admin-auth";
-
-export const runtime = "nodejs";
+import { createSupabaseServerClientForRequest } from "@/lib/server/admin-auth";
 
 export async function GET(req: NextRequest) {
   const supabase = createSupabaseServerClientForRequest(req);
   const { data: { user }, error } = await supabase.auth.getUser();
+  
+  console.log("Session API Debug:", {
+    hasError: !!error,
+    errorMessage: error?.message,
+    hasUser: !!user,
+    userEmail: user?.email,
+    requestCookies: req.cookies.getAll().length,
+    requestCookieNames: req.cookies.getAll().map(c => c.name),
+  });
   
   if (error || !user) {
     return NextResponse.json({ authenticated: false }, { status: 401 });
@@ -29,10 +36,3 @@ export async function GET(req: NextRequest) {
   });
 }
 
-export async function DELETE(req: NextRequest) {
-  const supabase = createSupabaseServerClientForRequest(req);
-  await supabase.auth.signOut();
-  
-  const response = NextResponse.json({ ok: true });
-  return response;
-}

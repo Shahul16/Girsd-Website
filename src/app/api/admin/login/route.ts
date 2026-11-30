@@ -35,12 +35,15 @@ export async function POST(req: NextRequest) {
       adminRole: admin.role,
     });
     
+    // Get cookies that were set during the session creation
+    const cookieHeader = req.headers.get("cookie");
+    console.log("Login request had cookies:", cookieHeader ? cookieHeader.substring(0, 100) : "none");
+
+    // The session is now stored in Supabase Auth cookies (HTTP-only)
     // Return success response
-    // Note: Supabase handles session cookies automatically via createServerClient
-    // The client should be redirected or refreshed to pick up the new session
-    
     const response = NextResponse.json({ 
       ok: true, 
+      message: "Login successful",
       user: { 
         email: user.email,
         id: user.id,
@@ -48,6 +51,8 @@ export async function POST(req: NextRequest) {
       } 
     });
     
+    console.log("Login response sent. Cookies should be set automatically by Supabase.");
+
     return response;
   } catch (error) {
     const message = error instanceof Error ? error.message : "Authentication failed";
@@ -135,3 +140,4 @@ export async function GET(req: NextRequest) {
     );
   }
 }
+

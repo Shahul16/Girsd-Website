@@ -56,8 +56,7 @@ export const SITE = {
   },
   social: {
     linkedin: (siteJson.social as any)?.linkedin || "https://www.linkedin.com/company/globalrsd",
-    instagram: (siteJson.social as any)?.instagram || "https://www.instagram.com/globalrsd",
-    youtube: (siteJson.social as any)?.youtube || "https://www.youtube.com/globalrsd",
+    instagram: (siteJson.social as any)?.instagram || "https://www.instagram.com/girsd_official/",
   },
   stats: (siteJson as any).stats || {
     members: "2,500+",

@@ -106,7 +106,7 @@ export default function RootLayout({
                   streetAddress: SITE.company.address,
                   addressCountry: "GB",
                 },
-                sameAs: [SITE.social.linkedin, SITE.social.instagram, SITE.social.youtube],
+                sameAs: [SITE.social.linkedin, SITE.social.instagram],
               },
               {
                 "@context": "https://schema.org",

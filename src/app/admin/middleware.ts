@@ -22,6 +22,14 @@ export async function middleware(req: NextRequest) {
   try {
     const { data: { user }, error } = await supabase.auth.getUser();
     
+    console.log("Middleware Debug:", {
+      path: req.nextUrl.pathname,
+      hasError: !!error,
+      errorMessage: error?.message,
+      hasUser: !!user,
+      userEmail: user?.email,
+    });
+
     if (error || !user) {
       const loginUrl = new URL("/admin/login", req.url);
       return NextResponse.redirect(loginUrl);

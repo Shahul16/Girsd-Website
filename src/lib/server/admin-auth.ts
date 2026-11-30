@@ -57,22 +57,43 @@ export async function isAdminRequest(req: NextRequest): Promise<boolean> {
  * This is used in middleware and API routes to properly extract cookies from the request
  */
 export function createSupabaseServerClientForRequest(req: NextRequest) {
-  return createServerClient(
+  const client = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       cookies: {
         getAll() {
-          return req.cookies.getAll();
+          const cookies = req.cookies.getAll();
+          console.log(`[Supabase Client] Extracted ${cookies.length} cookies from request`);
+          if (process.env.NODE_ENV === "development") {
+            cookies.forEach(c => {
+              if (c.name.includes("sb-") || c.name.includes("supabase")) {
+                console.log(`[Supabase Cookie] ${c.name}=${c.value.substring(0, 20)}...`);
+              }
+            });
+          }
+          return cookies;
         },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => {
-            req.cookies.set(name, value);
-          });
+          // In API routes, we can't modify the request cookies directly
+          // The Supabase client will work with just getting cookies from the request
+          // This prevents errors from trying to use req.cookies.set() which doesn't exist
+          // Cookie updates are handled by the response in middleware, not in API routes
+          try {
+            cookiesToSet.forEach(({ name, value, options }) => {
+              // Log for debugging, but don't try to set on request
+              if (name.includes("sb-") || name.includes("supabase")) {
+                console.log(`[API Cookie] ${name}=${value ? value.substring(0, 20) + '...' : 'null'}`);
+              }
+            });
+  } catch (error) {
+            console.warn("Failed to process cookies in API route:", error);
+  }
         },
       },
     }
   );
+  return client;
 }
 
 export async function setAdminSession(res: NextResponse, userEmail: string): Promise<void> {
@@ -135,8 +156,8 @@ export async function signInAdmin(email: string, password: string) {
       console.warn("Unauthorized admin login attempt for email:", email);
       await supabase.auth.signOut();
       throw new Error("Unauthorized: Email not in admin allowlist");
-    }
-    
+  }
+
     // Update last_login timestamp
     try {
       await supabase

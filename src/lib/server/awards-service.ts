@@ -64,7 +64,6 @@ function renderAwardsEmailFooter(): string {
   const socialLinks = [
     { label: "LinkedIn", url: SITE.social.linkedin, icon: "in", color: "#0A66C2" },
     { label: "Instagram", url: SITE.social.instagram, icon: "◎", color: "#C13584" },
-    { label: "YouTube", url: SITE.social.youtube, icon: "▶", color: "#FF0033" },
   ];
 
   return `
