@@ -74,12 +74,13 @@ export default function AdminPage() {
       }
     }, 10000);
 
-    fetch("/api/admin/session", { 
-      cache: "no-store",
-      headers: {
-        "Accept": "application/json"
-      }
-    })
+   fetch("/api/admin/session", {
+     cache: "no-store",
+     credentials: "include", // Ensure Supabase auth cookies are sent with the request
+     headers: {
+       "Accept": "application/json"
+     }
+   })
       .then((res) => res.json())
       .then((data) => {
         if (active && data.authenticated) {
@@ -111,9 +112,9 @@ export default function AdminPage() {
     }
   }, [userEmail]);
 
-  async function fetchContent() {
-    try {
-      const res = await fetch("/api/admin/content");
+   async function fetchContent() {
+     try {
+       const res = await fetch("/api/admin/content", { credentials: "include" });
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || "Could not load content.");
       const content = body.content ?? {};
@@ -136,10 +137,10 @@ export default function AdminPage() {
     }
   }
 
-  async function fetchMedia() {
-    setMediaLoading(true);
-    try {
-      const res = await fetch("/api/admin/media");
+   async function fetchMedia() {
+     setMediaLoading(true);
+     try {
+       const res = await fetch("/api/admin/media", { credentials: "include" });
       const d = await res.json();
       if (d.ok && Array.isArray(d.media)) {
         setMediaList(d.media);
