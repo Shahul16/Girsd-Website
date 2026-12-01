@@ -1,16 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 export default function ForgotPasswordPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [serverBusy, setServerBusy] = useState(false);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -32,9 +29,15 @@ export default function ForgotPasswordPage() {
 
       const data = await res.json();
 
-      // Always set success regardless of response to prevent email enumeration
       if (!res.ok) {
-        console.warn("Password reset request failed, but not revealing details:", data);
+        if (res.status === 503) {
+          setError("Password reset is temporarily unavailable. Please try again later.");
+        } else if (res.status === 429) {
+          setError(data.error || "Too many attempts. Please try again later.");
+        } else {
+          setError(data.error || "We couldn't process the request. Please try again.");
+        }
+        return;
       }
 
       setSuccess(true);
@@ -122,7 +125,7 @@ export default function ForgotPasswordPage() {
                 If {email} is an authorized admin account, you will receive a password reset link shortly.
               </p>
               <p className="text-sm text-slate-500">
-                The link will expire in 1 hour. Please check your spam folder if you don't see it.
+                The link will expire in 1 hour. Please check your spam folder if you do not see it.
               </p>
             </div>
           )}
