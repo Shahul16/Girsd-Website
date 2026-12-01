@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint . --ext .tsx,.ts,.js",
+    "lint": "eslint src --ext .tsx,.ts,.js",
     "typecheck": "tsc --noEmit",
     "test": "echo \"No tests defined\" && exit 0",
     "format": "prettier --write .",
@@ -27,14 +27,22 @@
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
     "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.17",
-    "typescript": "^5.7.0",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.5.29",
     "husky": "^9.0.0",
-    "lint-staged": "^15.2.2"
+    "lint-staged": "^15.2.2",
+    "postcss": "^8.4.49",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.0"
   },
   "lint-staged": {
-    "*.{js,ts,tsx}": ["eslint --fix", "prettier --write"]
+    "*.{js,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ]
   }
 }
