@@ -1,6 +1,8 @@
 import "server-only";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { Resend } from "resend";
+import { SITE } from "@/lib/site";
 import { getAdminClient } from "@/lib/server/supabase-admin";
 import type { NextRequest, NextResponse } from "next/server";
 
@@ -205,16 +207,6 @@ export async function checkAdminAuth(): Promise<{ isAdmin: boolean; user: any | 
  * Only sends email if the address is in the admin allowlist
  */
 export async function requestPasswordReset(email: string) {
-  // Validate environment configuration
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  
-  if (!supabaseUrl || !supabaseKey || supabaseUrl.includes("your-project") || supabaseKey.includes("xxxx")) {
-    throw new Error("Supabase is not properly configured. Please contact support.");
-  }
-  
-  const supabase = await createSupabaseServerClient();
-  
   // Verify email is in admin allowlist before sending reset
   // Don't reveal if email exists - return success silently for security
   if (!(await getActiveAdminByEmail(email))) {
@@ -222,24 +214,52 @@ export async function requestPasswordReset(email: string) {
   }
   
   try {
+    const resendApiKey = process.env.RESEND_API_KEY?.trim();
+    if (!resendApiKey) {
+      throw new Error("RESEND_API_KEY is not configured.");
+    }
+
     const siteUrl = (
       process.env.NEXT_PUBLIC_SITE_URL || "https://www.globalrsd.co.uk"
     ).replace(/\/+$/, "");
-    
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${siteUrl}/admin/reset-password`,
+
+    const adminClient = getRequiredAdminClient();
+    const { data, error: linkError } = await adminClient.auth.admin.generateLink({
+      type: "recovery",
+      email,
+      options: { redirectTo: `${siteUrl}/admin/reset-password` },
     });
-    
-    if (error) {
-      console.error("Password reset email error:", error.message);
-      throw error;
+    if (linkError) throw linkError;
+
+    const actionLink = data.properties.action_link;
+    const resend = new Resend(resendApiKey);
+    const from = process.env.LEAD_FROM_EMAIL?.trim() || `GIRSD <${SITE.noreplyEmail}>`;
+    const siteName = escapeHtml(SITE.shortName);
+    const { error: emailError } = await resend.emails.send({
+      from,
+      to: [email],
+      replyTo: SITE.email,
+      subject: `${SITE.shortName} CMS password reset`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#0B192C;line-height:1.6"><h1 style="color:#0B192C">${siteName} CMS password reset</h1><p>We received a request to reset the password for your administrator account.</p><p><a href="${escapeHtml(actionLink)}" style="display:inline-block;background:#DDA853;color:#0B192C;padding:12px 20px;text-decoration:none;border-radius:6px;font-weight:bold">Reset password</a></p><p>This link expires in one hour. If you did not request a password reset, you can ignore this email.</p></div>`,
+      text: `We received a request to reset the password for your ${SITE.shortName} administrator account. Use this link within one hour: ${actionLink}\n\nIf you did not request this, you can ignore this email.`,
+    });
+    if (emailError) {
+      throw emailError;
     }
-    
+
     return { success: true };
   } catch (error) {
     console.error("Password reset request failed:", error);
     throw error;
   }
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 /**
