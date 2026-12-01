@@ -192,6 +192,7 @@ export async function POST(req: NextRequest) {
     const stripe = new Stripe(secretKey);
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
+      allow_promotion_codes: true,
       customer_email: user.email ?? undefined,
       line_items: [
         {
