@@ -62,49 +62,70 @@ export default function AdminPage() {
   // Loading error state to prevent infinite loading
   const [sessionCheckError, setSessionCheckError] = useState(false);
   const [sessionErrorMessage, setSessionErrorMessage] = useState("");
+  const [sessionCheckAttempt, setSessionCheckAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
-    
-    // Add timeout to prevent hanging
-    const timeoutId = setTimeout(() => {
+    const controller = new AbortController();
+
+    setSessionCheckError(false);
+    setSessionErrorMessage("");
+
+    const timeoutId = window.setTimeout(() => {
       if (active) {
         setSessionCheckError(true);
         setSessionErrorMessage("The request timed out. Please try again.");
+        controller.abort();
       }
     }, 10000);
 
-   fetch("/api/admin/session", {
-     cache: "no-store",
-     credentials: "include", // Ensure Supabase auth cookies are sent with the request
-     headers: {
-       "Accept": "application/json"
-     }
-   })
-      .then((res) => res.json())
-      .then((data) => {
-        if (active && data.authenticated) {
-          setUserEmail(data.user?.email || "");
-        } else if (active) {
-          setSessionCheckError(true);
-          setSessionErrorMessage(data.error || "Authentication check failed. Please log in again.");
+    async function checkSession() {
+      try {
+        const res = await fetch("/api/admin/session", {
+          cache: "no-store",
+          credentials: "include",
+          headers: { Accept: "application/json" },
+          signal: controller.signal,
+        });
+        const data = await res.json();
+
+        if (!active) return;
+        if (res.status === 401) {
+          window.location.replace("/admin/login?error=expired");
+          return;
         }
-      })
-      .catch((error) => {
-        if (active) {
-          setSessionCheckError(true);
-          setSessionErrorMessage(error instanceof Error ? error.message : "Failed to verify session. Please try again.");
+        if (res.status === 403) {
+          window.location.replace("/admin/login?error=unauthorized");
+          return;
         }
-      })
-      .finally(() => {
+
+        if (!res.ok) {
+          throw new Error(data.error || `Session check failed (${res.status}).`);
+        }
+        if (!data.authenticated) {
+          throw new Error("Could not verify the administrator session.");
+        }
+
+        setUserEmail(data.user?.email || "");
+      } catch (error) {
+        if (!active || controller.signal.aborted) return;
+        setSessionCheckError(true);
+        setSessionErrorMessage(
+          error instanceof Error ? error.message : "Failed to verify session. Please try again."
+        );
+      } finally {
         clearTimeout(timeoutId);
-      });
-    
+      }
+    }
+
+    void checkSession();
+
     return () => {
       active = false;
+      controller.abort();
       clearTimeout(timeoutId);
     };
-  }, []);
+  }, [sessionCheckAttempt]);
   useEffect(() => {
     if (userEmail) {
       fetchMedia();
@@ -270,7 +291,7 @@ export default function AdminPage() {
     }
   }
 
-  // Render loading state while checking session (middleware handles auth redirects)
+  // Render loading state while checking the admin session.
   if (!userEmail && !sessionCheckError) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-900">
@@ -290,12 +311,17 @@ export default function AdminPage() {
             onClick={() => {
               setSessionCheckError(false);
               setSessionErrorMessage("");
-              // Trigger re-render to show loading again
+              setSessionCheckAttempt((attempt) => attempt + 1);
             }}
             className="rounded border border-rose-500 px-4 py-2 bg-rose-900/50 hover:bg-rose-900 transition"
           >
             Try Again
           </button>
+          <p className="mt-4">
+            <Link href="/admin/login" className="text-gold underline hover:text-gold-light">
+              Go to admin sign in
+            </Link>
+          </p>
         </div>
       </div>
     );

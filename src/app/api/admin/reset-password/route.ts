@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const supabase = createSupabaseServerClientForRequest(req);
+  const supabase = await createSupabaseServerClientForRequest(req);
 
   try {
     // Update the user's password

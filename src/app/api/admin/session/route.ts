@@ -2,18 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClientForRequest } from "@/lib/server/admin-auth";
 
 export async function GET(req: NextRequest) {
-  const supabase = createSupabaseServerClientForRequest(req);
+  const supabase = await createSupabaseServerClientForRequest(req);
   const { data: { user }, error } = await supabase.auth.getUser();
-  
-  console.log("Session API Debug:", {
-    hasError: !!error,
-    errorMessage: error?.message,
-    hasUser: !!user,
-    userEmail: user?.email,
-    requestCookies: req.cookies.getAll().length,
-    requestCookieNames: req.cookies.getAll().map(c => c.name),
-  });
-  
+
   if (error || !user) {
     return NextResponse.json({ authenticated: false }, { status: 401 });
   }

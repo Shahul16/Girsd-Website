@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { signInAdmin } from "@/lib/server/admin-auth";
+import {
+  createSupabaseServerClientForRequest,
+  signInAdmin,
+} from "@/lib/server/admin-auth";
 import { enforceRateLimit } from "@/lib/server/rate-limit";
-import { cookies } from "next/headers";
 
 export const runtime = "nodejs";
 
@@ -28,19 +30,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const { user, admin } = await signInAdmin(email, password);
-    
-    console.log("Admin login successful:", {
-      email: user.email,
-      userId: user.id,
-      adminRole: admin.role,
-    });
-    
-    // Get cookies that were set during the session creation
-    const cookieHeader = req.headers.get("cookie");
-    console.log("Login request had cookies:", cookieHeader ? cookieHeader.substring(0, 100) : "none");
 
-    // The session is now stored in Supabase Auth cookies (HTTP-only)
-    // Return success response
     const response = NextResponse.json({ 
       ok: true, 
       message: "Login successful",
@@ -51,8 +41,6 @@ export async function POST(req: NextRequest) {
       } 
     });
     
-    console.log("Login response sent. Cookies should be set automatically by Supabase.");
-
     return response;
   } catch (error) {
     const message = error instanceof Error ? error.message : "Authentication failed";
@@ -92,7 +80,7 @@ export async function POST(req: NextRequest) {
  */
 export async function GET(req: NextRequest) {
   try {
-    const supabase = require("@/lib/server/admin-auth").createSupabaseServerClientForRequest(req);
+    const supabase = await createSupabaseServerClientForRequest(req);
     const { data: { user }, error } = await supabase.auth.getUser();
     
     if (error || !user) {
