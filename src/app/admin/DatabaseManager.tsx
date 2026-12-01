@@ -77,6 +77,9 @@ export default function DatabaseManager() {
   const [busyId, setBusyId] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [sortColumn, setSortColumn] = useState("");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
+  const [exporting, setExporting] = useState(false);
   const [editingNomination, setEditingNomination] = useState<RecordRow | null>(null);
   const [editValues, setEditValues] = useState<NominationEditValues>(emptyNominationEdit);
   const [editError, setEditError] = useState("");
@@ -85,7 +88,12 @@ export default function DatabaseManager() {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch(`/api/admin/database?table=${table}&page=${page}`);
+      const params = new URLSearchParams({ table, page: String(page) });
+      if (sortColumn) {
+        params.set("sort", sortColumn);
+        params.set("direction", sortDirection);
+      }
+      const response = await fetch(`/api/admin/database?${params.toString()}`);
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || "Could not load database records.");
       setRecords(Array.isArray(body.records) ? body.records : []);
@@ -95,7 +103,7 @@ export default function DatabaseManager() {
     } finally {
       setLoading(false);
     }
-  }, [page, table]);
+  }, [page, sortColumn, sortDirection, table]);
 
   useEffect(() => {
     void loadRecords();
@@ -103,13 +111,81 @@ export default function DatabaseManager() {
 
   const visibleRecords = useMemo(() => {
     const query = search.trim().toLowerCase();
-    if (!query) return records;
-    return records.filter((row) => JSON.stringify(row).toLowerCase().includes(query));
-  }, [records, search]);
+    const searched = query
+      ? records.filter((row) => JSON.stringify(row).toLowerCase().includes(query))
+      : [...records];
+    if (!sortColumn) return searched;
+    return searched.sort((left, right) => {
+      const leftValue = left[sortColumn];
+      const rightValue = right[sortColumn];
+      if (leftValue == null && rightValue == null) return 0;
+      if (leftValue == null) return sortDirection === "asc" ? -1 : 1;
+      if (rightValue == null) return sortDirection === "asc" ? 1 : -1;
+      const comparison = String(leftValue).localeCompare(String(rightValue), undefined, { numeric: true, sensitivity: "base" });
+      return sortDirection === "asc" ? comparison : -comparison;
+    });
+  }, [records, search, sortColumn, sortDirection]);
 
   const columns = useMemo(() => {
     return [...new Set(records.flatMap((row) => Object.keys(row)))];
   }, [records]);
+
+  function changeSort(column: string) {
+    if (sortColumn === column) {
+      setSortDirection((current) => (current === "asc" ? "desc" : "asc"));
+    } else {
+      setSortColumn(column);
+      setSortDirection("asc");
+    }
+  }
+
+  async function exportExcel() {
+    setExporting(true);
+    setError("");
+    setNotice("");
+    try {
+      const params = new URLSearchParams({
+        table,
+        export: "1",
+        direction: sortDirection,
+      });
+      if (sortColumn) params.set("sort", sortColumn);
+
+      const response = await fetch(`/api/admin/database?${params.toString()}`);
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error || "Could not export records.");
+
+      const exportRows = (Array.isArray(body.records) ? body.records : []).map((row: RecordRow) =>
+        Object.fromEntries(
+          Object.entries(row).map(([key, value]) => [
+            key.replace(/_/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase()),
+            value && typeof value === "object" ? JSON.stringify(value) : displayValue(value),
+          ]),
+        ),
+      );
+      if (exportRows.length === 0) {
+        throw new Error("There are no records to export.");
+      }
+
+      const XLSX = await import("xlsx");
+      const worksheet = XLSX.utils.json_to_sheet(exportRows);
+      worksheet["!freeze"] = { xSplit: 0, ySplit: 1 };
+      const columnWidths = Object.keys(exportRows[0]).map((key) => ({
+        wch: Math.min(45, Math.max(key.length, 16)),
+      }));
+      worksheet["!cols"] = columnWidths;
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Records");
+      const label = TABLES.find((item) => item.id === table)?.label ?? table;
+      const date = new Date().toISOString().slice(0, 10);
+      XLSX.writeFile(workbook, `GIRSD_${label.replace(/[^a-z0-9]+/gi, "_")}_${date}.xlsx`);
+      setNotice(`${exportRows.length.toLocaleString()} records exported to Excel.`);
+    } catch (exportError) {
+      setError(exportError instanceof Error ? exportError.message : "Could not export records.");
+    } finally {
+      setExporting(false);
+    }
+  }
 
   function startEditingNomination(record: RecordRow) {
     setEditingNomination(record);
@@ -289,14 +365,24 @@ export default function DatabaseManager() {
             Browse business records and process membership or award decisions. Payment records remain read-only and are sourced from verified provider events.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => void loadRecords()}
-          disabled={loading}
-          className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-50"
-        >
-          {loading ? "Refreshing…" : "Refresh"}
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => void exportExcel()}
+            disabled={loading || exporting}
+            className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-50"
+          >
+            {exporting ? "Preparing Excel…" : "Download Excel"}
+          </button>
+          <button
+            type="button"
+            onClick={() => void loadRecords()}
+            disabled={loading}
+            className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-50"
+          >
+            {loading ? "Refreshing…" : "Refresh"}
+          </button>
+        </div>
       </header>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -308,6 +394,8 @@ export default function DatabaseManager() {
               setTable(item.id);
               setPage(1);
               setSearch("");
+              setSortColumn("");
+              setSortDirection("desc");
             }}
             aria-pressed={table === item.id}
             className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold ${
@@ -349,7 +437,21 @@ export default function DatabaseManager() {
           <table className="w-full min-w-[960px] border-collapse text-left text-xs text-slate-300">
             <thead className="bg-white/[0.05] text-[10px] uppercase tracking-wider text-slate-400">
               <tr>
-                {columns.map((column) => <th key={column} scope="col" className="max-w-64 px-3 py-3 font-semibold">{column.replace(/_/g, " ")}</th>)}
+                {columns.map((column) => (
+                  <th key={column} scope="col" className="max-w-64 px-3 py-3 font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => changeSort(column)}
+                      className="inline-flex items-center gap-1.5 text-left hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+                      aria-label={`Sort by ${column.replace(/_/g, " ")}`}
+                    >
+                      {column.replace(/_/g, " ")}
+                      {sortColumn === column && (
+                        <span aria-hidden="true">{sortDirection === "asc" ? "▲" : "▼"}</span>
+                      )}
+                    </button>
+                  </th>
+                ))}
                 <th scope="col" className="sticky right-0 bg-slate-900 px-3 py-3 text-right">Actions</th>
               </tr>
             </thead>
