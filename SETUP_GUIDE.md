@@ -22,6 +22,7 @@ to make it live. Total hands-on time: roughly 60–90 minutes (plus DNS wait).
 | 11 | `RECAPTCHA_SECRET_KEY` | Google reCAPTCHA console (server-side secret) | optional |
 | 12 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Dashboard → Turnstile | optional |
 | 13 | `TURNSTILE_SECRET_KEY` | Cloudflare Dashboard → Turnstile (server-side secret) | optional |
+| 14 | `NEXT_PUBLIC_SITE_URL` | `https://www.globalrsd.co.uk` | ✅ for password-reset links |
 
 > After adding/changing variables, Railway redeploys automatically.
 > `NEXT_PUBLIC_*` variables are baked in at build time — a redeploy is required.
@@ -48,7 +49,9 @@ to make it live. Total hands-on time: roughly 60–90 minutes (plus DNS wait).
    `supabase/migrations/20261127_site_management.sql`,
    `supabase/migrations/20261127_awards_admin_review.sql`,
    `supabase/migrations/20261127_awards_registration_fee_update.sql`, and
-   `supabase/migrations/20261128_cto_workflow_hardening.sql` in that order. For an
+   `supabase/migrations/20261128_cto_workflow_hardening.sql`,
+   `supabase/migrations/20261129_admin_authentication.sql`, and
+   `supabase/migrations/20261201_admin_allowlist.sql` in that order. For an
    existing project, apply only migrations that have not already run; `schema.sql` does
    not add columns to existing tables. The hardening migration is required before deploying
    code that uses its private storage buckets, verification RPCs, rate-limit RPC, or
@@ -65,8 +68,11 @@ to make it live. Total hands-on time: roughly 60–90 minutes (plus DNS wait).
    to Railway. Keep the service-role key server-side only.
 6. **Authentication → URL Configuration**:
    - Site URL: `https://www.globalrsd.co.uk` (or your railway.app URL until DNS is done)
-   - Redirect URLs: add both `https://www.globalrsd.co.uk/**` and `https://xxxx.up.railway.app/**`
-7. Email/password login now works. (Authentication → Providers → Email:
+   - Redirect URLs: add `https://www.globalrsd.co.uk/admin/reset-password`, `https://www.globalrsd.co.uk/**`, and `https://xxxx.up.railway.app/**`
+   - Set Railway variable `NEXT_PUBLIC_SITE_URL=https://www.globalrsd.co.uk`.
+7. Create the two approved admin accounts in **Authentication → Users** using invite or password setup, with email addresses matching the active rows seeded in `admin_users`. The migration only controls authorization; it does not create Auth users or passwords.
+8. **Authentication email delivery**: password-reset mail is sent by Supabase Auth, not the website's `RESEND_API_KEY`. Configure a working SMTP sender under Supabase Authentication → SMTP Settings, verify the sender domain, and check Supabase Auth logs and spam folders when delivery fails.
+9. Email/password login now works. (Authentication → Providers → Email:
    you may turn OFF "Confirm email" for instant sign-up, or leave ON for verified emails —
    the register page handles both.)
 

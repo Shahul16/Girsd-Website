@@ -1,9 +1,30 @@
 import "server-only";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { getAdminClient } from "@/lib/server/supabase-admin";
 import type { NextRequest, NextResponse } from "next/server";
 
 export const ADMIN_SESSION_COOKIE = "girsd_admin_session";
+
+function getRequiredAdminClient() {
+  const client = getAdminClient();
+  if (!client) {
+    throw new Error("Supabase service role is not configured.");
+  }
+  return client;
+}
+
+export async function getActiveAdminByEmail(email: string) {
+  const { data, error } = await getRequiredAdminClient()
+    .from("admin_users")
+    .select("id, role")
+    .eq("email", email)
+    .eq("is_active", true)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+}
 
 /**
  * Creates a Supabase server client for server-side operations
@@ -42,14 +63,8 @@ export async function isAdminRequest(req: NextRequest): Promise<boolean> {
   if (error || !user) return false;
 
   // Check if user email is in the authorized admin allowlist
-  const { data: adminUser } = await supabase
-    .from("admin_users")
-    .select("id")
-    .eq("email", user.email)
-    .eq("is_active", true)
-    .single();
-
-  return !!adminUser;
+  if (!user.email) return false;
+  return !!(await getActiveAdminByEmail(user.email));
 }
 
 /**
@@ -125,23 +140,26 @@ export async function signInAdmin(email: string, password: string) {
       throw error;
     }
     
-    // Verify user is an authorized admin
-    const { data: adminUser, error: adminError } = await supabase
+    // Verify admin authorization through the server-only service-role client;
+    // the allowlist table intentionally has no anon-user RLS policies.
+    const adminClient = getRequiredAdminClient();
+    const { data: adminUser, error: adminError } = await adminClient
       .from("admin_users")
       .select("id, role")
       .eq("email", email)
       .eq("is_active", true)
-      .single();
+      .maybeSingle();
     
-    if (adminError || !adminUser) {
-      console.warn("Unauthorized admin login attempt for email:", email);
+    if (adminError) throw adminError;
+    if (!adminUser) {
+      console.warn("Unauthorized admin login attempt.");
       await supabase.auth.signOut();
       throw new Error("Unauthorized: Email not in admin allowlist");
-  }
+    }
 
     // Update last_login timestamp
     try {
-      await supabase
+      await adminClient
         .from("admin_users")
         .update({ last_login: new Date().toISOString() })
         .eq("email", email);
@@ -171,14 +189,7 @@ export async function checkAdminAuth(): Promise<{ isAdmin: boolean; user: any | 
       return { isAdmin: false, user: null, error: "Not authenticated" };
     }
 
-    const { data: adminUser, error: adminError } = await supabase
-      .from("admin_users")
-      .select("id, role, is_active")
-      .eq("email", user.email)
-      .eq("is_active", true)
-      .single();
-
-    if (adminError || !adminUser) {
+    if (!user.email || !(await getActiveAdminByEmail(user.email))) {
       return { isAdmin: false, user, error: "Not authorized" };
     }
 
@@ -205,21 +216,15 @@ export async function requestPasswordReset(email: string) {
   const supabase = await createSupabaseServerClient();
   
   // Verify email is in admin allowlist before sending reset
-  const { data: adminUser, error: checkError } = await supabase
-    .from("admin_users")
-    .select("id")
-    .eq("email", email)
-    .eq("is_active", true)
-    .single();
-
   // Don't reveal if email exists - return success silently for security
-  if (checkError || !adminUser) {
-    console.log("Password reset requested for non-admin email:", email);
+  if (!(await getActiveAdminByEmail(email))) {
     return { success: true };
   }
   
   try {
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://your-site.com";
+    const siteUrl = (
+      process.env.NEXT_PUBLIC_SITE_URL || "https://www.globalrsd.co.uk"
+    ).replace(/\/+$/, "");
     
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${siteUrl}/admin/reset-password`,

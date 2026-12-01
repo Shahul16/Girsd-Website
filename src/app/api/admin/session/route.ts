@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createSupabaseServerClientForRequest } from "@/lib/server/admin-auth";
+import {
+  createSupabaseServerClientForRequest,
+  getActiveAdminByEmail,
+} from "@/lib/server/admin-auth";
 
 export async function GET(req: NextRequest) {
   const supabase = await createSupabaseServerClientForRequest(req);
@@ -9,14 +12,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ authenticated: false }, { status: 401 });
   }
   
-  // Check if user email is in the authorized admin allowlist
-  const { data: adminUser } = await supabase
-    .from("admin_users")
-    .select("id, role")
-    .eq("email", user.email)
-    .eq("is_active", true)
-    .single();
-
+  const adminUser = user.email ? await getActiveAdminByEmail(user.email) : null;
   if (!adminUser) {
     return NextResponse.json({ authenticated: false }, { status: 403 });
   }

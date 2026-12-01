@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createSupabaseServerClient } from "@/lib/server/admin-auth";
+import {
+  createSupabaseServerClient,
+  getActiveAdminByEmail,
+} from "@/lib/server/admin-auth";
 
 export async function middleware(req: NextRequest) {
   // Skip middleware for API routes (they have their own auth checks)
@@ -36,15 +39,10 @@ export async function middleware(req: NextRequest) {
     }
 
     // Check if user email is in the authorized admin allowlist
-    const { data: adminUser, error: adminError } = await supabase
-      .from("admin_users")
-      .select("id, role, is_active")
-      .eq("email", user.email)
-      .eq("is_active", true)
-      .maybeSingle();
+    const adminUser = user.email ? await getActiveAdminByEmail(user.email) : null;
 
-    if (adminError || !adminUser) {
-      console.warn("Unauthorized admin access attempt by:", user.email);
+    if (!adminUser) {
+      console.warn("Unauthorized admin access attempt.");
       // Sign out unauthorized user
       await supabase.auth.signOut();
       const loginUrl = new URL("/admin/login", req.url);

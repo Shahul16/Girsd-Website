@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   createSupabaseServerClientForRequest,
+  getActiveAdminByEmail,
   signInAdmin,
 } from "@/lib/server/admin-auth";
 import { enforceRateLimit } from "@/lib/server/rate-limit";
@@ -93,14 +94,7 @@ export async function GET(req: NextRequest) {
       );
     }
     
-    // Check if user is in admin allowlist
-    const { data: adminUser } = await supabase
-      .from("admin_users")
-      .select("id, role, is_active")
-      .eq("email", user.email)
-      .eq("is_active", true)
-      .single();
-    
+    const adminUser = user.email ? await getActiveAdminByEmail(user.email) : null;
     if (!adminUser) {
       return NextResponse.json(
         {
