@@ -37,6 +37,39 @@ create index if not exists orders_user_id_idx on public.orders (user_id);
 create index if not exists orders_kind_idx on public.orders (kind);
 
 -- ============================================================
+-- CONFERENCE REGISTRATIONS: one row per delegate, confirmed by Stripe webhook
+-- No client-facing policies: only authenticated admin/service-role routes read or write.
+-- ============================================================
+create table if not exists public.conference_registrations (
+  id uuid primary key default gen_random_uuid(),
+  stripe_session_id text not null,
+  attendee_number integer not null check (attendee_number between 1 and 5),
+  user_id uuid references auth.users (id) on delete set null,
+  event_slug text not null,
+  event_title text not null,
+  ticket_tier text not null,
+  full_name text not null,
+  email text not null,
+  affiliation text,
+  country text,
+  payment_status text not null default 'pending'
+    check (payment_status in ('pending', 'paid', 'cancelled')),
+  created_at timestamptz not null default now(),
+  paid_at timestamptz,
+  unique (stripe_session_id, attendee_number)
+);
+
+alter table public.conference_registrations enable row level security;
+revoke all on public.conference_registrations from anon, authenticated;
+grant all on public.conference_registrations to service_role;
+create index if not exists conference_registrations_session_idx
+  on public.conference_registrations (stripe_session_id);
+create index if not exists conference_registrations_event_idx
+  on public.conference_registrations (event_slug, payment_status);
+create index if not exists conference_registrations_email_idx
+  on public.conference_registrations (email);
+
+-- ============================================================
 -- CERTIFICATES: public verification lookup (/verify-certificate)
 -- Add rows via Supabase Table Editor as you issue certificates.
 -- ============================================================

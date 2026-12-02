@@ -14,7 +14,7 @@ export const membershipTiers: MembershipTier[] = [
     price: 55,
     audience: "Undergraduate and postgraduate students with valid enrolment",
     benefits: [
-      "25% discount on all conference registrations",
+      "10% discount on all conference registrations",
       "1 free academic writing webinar per year",
       "Digital membership certificate & member badge",
       "Members-only quarterly briefings",
@@ -29,6 +29,7 @@ export const membershipTiers: MembershipTier[] = [
     featured: true,
     benefits: [
       "1 free virtual conference paper presentation ticket (worth £245–£275)",
+      "10% discount on all conference registrations",
       "Priority double-blind peer-review queue",
       "Formal post-nominal designation (MGIRSD)",
       "20% discount on all certified CPD courses",
@@ -45,6 +46,7 @@ export const membershipTiers: MembershipTier[] = [
     audience: "Industry professionals, consultants and organisational representatives",
     benefits: [
       "2 delegate passes to any in-person UK or Dubai event per year",
+      "10% discount on all conference registrations",
       "Corporate profile in the GIRSD Global Scholar Directory",
       "Automatic eligibility to join the Editorial / Scientific Advisory Board",
       "20% discount on all certified CPD courses",

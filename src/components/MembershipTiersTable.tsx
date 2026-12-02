@@ -19,7 +19,7 @@ function Cross() {
 }
 
 const ROWS: [string, boolean, boolean, boolean][] = [
-  ["25% discount on all conference registrations", true, false, false],
+  ["10% discount on all conference registrations", true, true, true],
   ["1 free virtual conference paper presentation ticket", false, true, false],
   ["20% discount on certified CPD courses", false, true, true],
   ["Members-only quarterly briefings", true, true, true],

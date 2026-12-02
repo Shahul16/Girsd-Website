@@ -25,6 +25,8 @@ export type RegistrationDeadlines = {
   earlyBirdEnds: string; // ISO date — Early Bird pricing applies up to and including this date
   normalEnds: string; // ISO date — Normal pricing applies up to and including this date
   lateFee: boolean; // whether a Late Registration surcharge tier applies after normalEnds
+  earlyBirdDiscount?: number;
+  lateFeeSurcharge?: number;
 };
 
 export type Event = {
@@ -71,7 +73,8 @@ export type RegistrationPhase = "early" | "normal" | "late";
  */
 export function getRegistrationPhase(event: Event, now: Date = new Date()) {
   const rd = event.registrationDeadlines;
-  const { earlyBirdDiscount, lateFeeSurcharge } = SITE.registrationPricing;
+  const earlyBirdDiscount = rd?.earlyBirdDiscount ?? SITE.registrationPricing.earlyBirdDiscount;
+  const lateFeeSurcharge = rd?.lateFeeSurcharge ?? SITE.registrationPricing.lateFeeSurcharge;
 
   if (!rd) {
     return { phase: "normal" as RegistrationPhase, label: "Registration", multiplier: 1 };

@@ -118,6 +118,24 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  if (event.type === "checkout.session.expired") {
+    const session = event.data.object as Stripe.Checkout.Session;
+    if (session.metadata?.kind === "ticket") {
+      const admin = getAdminClient();
+      if (!admin) return NextResponse.json({ error: "Database not configured." }, { status: 503 });
+      const { error } = await admin
+        .from("conference_registrations")
+        .update({ payment_status: "cancelled" })
+        .eq("stripe_session_id", session.id)
+        .eq("payment_status", "pending");
+      if (error) {
+        console.error("Could not cancel expired conference registrations:", error);
+        return NextResponse.json({ error: "Could not update expired registrations." }, { status: 500 });
+      }
+    }
+    return NextResponse.json({ received: true });
+  }
+
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
     if (session.payment_status === "paid") {
@@ -200,6 +218,39 @@ export async function POST(req: NextRequest) {
         console.error("Failed to record order:", error);
         // Return 500 so Stripe retries the webhook
         return NextResponse.json({ error: "Could not record order." }, { status: 500 });
+      }
+
+      if (m.kind === "ticket") {
+        const expectedCount = Number(m.quantity);
+        const declaredAttendeeCount = Number(m.attendee_count);
+        const { data: attendees, error: attendeeReadError } = await admin
+          .from("conference_registrations")
+          .select("id, payment_status")
+          .eq("stripe_session_id", session.id);
+        if (
+          attendeeReadError ||
+          !Number.isSafeInteger(expectedCount) ||
+          expectedCount < 1 ||
+          declaredAttendeeCount !== expectedCount ||
+          !attendees ||
+          attendees.length !== expectedCount ||
+          attendees.some((attendee) => !["pending", "paid"].includes(attendee.payment_status))
+        ) {
+          console.error("Conference registration rows do not match the paid checkout:", attendeeReadError ?? session.id);
+          return NextResponse.json({ error: "Conference attendee records could not be verified." }, { status: 500 });
+        }
+        const pendingIds = attendees.filter((attendee) => attendee.payment_status === "pending").map((attendee) => attendee.id);
+        if (pendingIds.length > 0) {
+          const { data: updatedAttendees, error: attendeeUpdateError } = await admin
+            .from("conference_registrations")
+            .update({ payment_status: "paid", paid_at: new Date().toISOString() })
+            .in("id", pendingIds)
+            .select("id");
+          if (attendeeUpdateError || updatedAttendees?.length !== pendingIds.length) {
+            console.error("Could not mark conference registrations as paid:", attendeeUpdateError ?? session.id);
+            return NextResponse.json({ error: "Could not confirm conference registrations." }, { status: 500 });
+          }
+        }
       }
 
       // If this is a membership payment, update the application record to PAYMENT_COMPLETED / UNDER_REVIEW

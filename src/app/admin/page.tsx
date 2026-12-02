@@ -27,6 +27,18 @@ type MediaItem = {
   mtime: number;
 };
 
+type EventEditorTicket = { id: string; name: string; price: number; includes: string[] };
+type EventEditorAgendaItem = { time: string; title: string; speaker?: string };
+type EventEditorAgendaDay = { day: string; items: EventEditorAgendaItem[] };
+type EventEditorSpeaker = { name: string; title: string; affiliation: string; bio: string };
+
+function dateTimeLocalValue(value: unknown): string {
+  if (typeof value !== "string") return "";
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return "";
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+}
+
 export default function AdminPage() {
   // Active Tab
   const [activeTab, setActiveTab] = useState<TabKey>("database");
@@ -1005,6 +1017,13 @@ export default function AdminPage() {
                       description: "Detailed description of the conference.",
                       themes: ["Theme 1", "Theme 2"],
                       tickets: [{ id: "standard", name: "Standard Delegate", price: 150, includes: ["Conference access", "Proceedings"] }],
+                      registrationDeadlines: {
+                        earlyBirdEnds: "2027-02-28T23:59:59Z",
+                        normalEnds: "2027-05-31T23:59:59Z",
+                        lateFee: true,
+                        earlyBirdDiscount: 0.15,
+                        lateFeeSurcharge: 0.15,
+                      },
                       agenda: [{ day: "Day 1", items: [{ time: "09:00", title: "Registration" }] }],
                       speakers: [],
                     };
@@ -1173,21 +1192,21 @@ export default function AdminPage() {
 
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
-                        <label className="text-xs font-semibold text-slate-300">Start Date & Time (ISO)</label>
+                        <label className="text-xs font-semibold text-slate-300">Start date & time (your local timezone)</label>
                         <input
                           type="datetime-local"
                           className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
-                          value={editItem.date ? editItem.date.slice(0, 16) : ""}
-                          onChange={(e) => setEditItem({ ...editItem, date: new Date(e.target.value).toISOString() })}
+                          value={dateTimeLocalValue(editItem.date)}
+                          onChange={(e) => setEditItem({ ...editItem, date: e.target.value ? new Date(e.target.value).toISOString() : "" })}
                         />
                       </div>
                       <div>
-                        <label className="text-xs font-semibold text-slate-300">End Date & Time (ISO)</label>
+                        <label className="text-xs font-semibold text-slate-300">End date & time (your local timezone)</label>
                         <input
                           type="datetime-local"
                           className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
-                          value={editItem.endDate ? editItem.endDate.slice(0, 16) : ""}
-                          onChange={(e) => setEditItem({ ...editItem, endDate: new Date(e.target.value).toISOString() })}
+                          value={dateTimeLocalValue(editItem.endDate)}
+                          onChange={(e) => setEditItem({ ...editItem, endDate: e.target.value ? new Date(e.target.value).toISOString() : "" })}
                         />
                       </div>
                     </div>
@@ -1247,6 +1266,391 @@ export default function AdminPage() {
                         }
                       />
                     </div>
+
+                    <section className="space-y-4 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <div>
+                          <h4 className="font-display font-bold text-white">Ticket tiers & pricing</h4>
+                          <p className="text-xs text-slate-400">Prices are in GBP before any phase pricing or member discount.</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setEditItem({
+                            ...editItem,
+                            tickets: [...(Array.isArray(editItem.tickets) ? editItem.tickets : []), {
+                              id: `ticket-${Date.now()}`,
+                              name: "New ticket",
+                              price: 150,
+                              includes: [],
+                            }],
+                          })}
+                          className="rounded border border-white/20 px-3 py-2 text-xs font-semibold text-gold"
+                        >
+                          + Add tier
+                        </button>
+                      </div>
+                      {(Array.isArray(editItem.tickets) ? editItem.tickets : []).map((ticket: EventEditorTicket, ticketIndex: number) => (
+                        <div key={`${ticket.id}-${ticketIndex}`} className="space-y-3 rounded-md border border-white/10 p-3">
+                          <div className="grid gap-3 sm:grid-cols-[1fr_1fr_130px_auto]">
+                            <label className="text-xs font-semibold text-slate-300">
+                              Tier ID
+                              <input
+                                required
+                                className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                                value={ticket.id || ""}
+                                onChange={(e) => setEditItem({
+                                  ...editItem,
+                                  tickets: editItem.tickets.map((row: EventEditorTicket, index: number) =>
+                                    index === ticketIndex ? { ...row, id: e.target.value } : row
+                                  ),
+                                })}
+                              />
+                            </label>
+                            <label className="text-xs font-semibold text-slate-300">
+                              Public tier name
+                              <input
+                                required
+                                className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                                value={ticket.name || ""}
+                                onChange={(e) => setEditItem({
+                                  ...editItem,
+                                  tickets: editItem.tickets.map((row: EventEditorTicket, index: number) =>
+                                    index === ticketIndex ? { ...row, name: e.target.value } : row
+                                  ),
+                                })}
+                              />
+                            </label>
+                            <label className="text-xs font-semibold text-slate-300">
+                              Price (£)
+                              <input
+                                required
+                                min="1"
+                                type="number"
+                                className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                                value={ticket.price ?? ""}
+                                onChange={(e) => setEditItem({
+                                  ...editItem,
+                                  tickets: editItem.tickets.map((row: EventEditorTicket, index: number) =>
+                                    index === ticketIndex ? { ...row, price: Number(e.target.value) } : row
+                                  ),
+                                })}
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              disabled={editItem.tickets.length <= 1}
+                              onClick={() => setEditItem({
+                                ...editItem,
+                                tickets: editItem.tickets.filter((_: EventEditorTicket, index: number) => index !== ticketIndex),
+                              })}
+                              className="self-end rounded border border-rose-400/30 px-3 py-2 text-xs text-rose-300 disabled:opacity-40"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                          <label className="block text-xs font-semibold text-slate-300">
+                            Inclusions (one per line)
+                            <textarea
+                              rows={2}
+                              className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                              value={Array.isArray(ticket.includes) ? ticket.includes.join("\n") : ""}
+                              onChange={(e) => setEditItem({
+                                ...editItem,
+                                tickets: editItem.tickets.map((row: EventEditorTicket, index: number) =>
+                                  index === ticketIndex
+                                    ? { ...row, includes: e.target.value.split("\n").map((line) => line.trim()).filter(Boolean) }
+                                    : row
+                                ),
+                              })}
+                            />
+                          </label>
+                        </div>
+                      ))}
+                    </section>
+
+                    <section className="space-y-4 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <h4 className="font-display font-bold text-white">Registration phases</h4>
+                          <p className="text-xs text-slate-400">Optional early-bird and late-registration pricing.</p>
+                        </div>
+                        <label className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(editItem.registrationDeadlines)}
+                            onChange={(e) => setEditItem({
+                              ...editItem,
+                              registrationDeadlines: e.target.checked
+                                ? {
+                                    earlyBirdEnds: "",
+                                    normalEnds: "",
+                                    lateFee: false,
+                                    earlyBirdDiscount: 0.15,
+                                    lateFeeSurcharge: 0.15,
+                                  }
+                                : undefined,
+                            })}
+                          />
+                          Enable phase pricing
+                        </label>
+                      </div>
+                      {editItem.registrationDeadlines && (
+                        <>
+                          <div className="grid gap-3 sm:grid-cols-2">
+                            {(["earlyBirdEnds", "normalEnds"] as const).map((field) => (
+                              <label key={field} className="text-xs font-semibold text-slate-300">
+                                {field === "earlyBirdEnds" ? "Early-bird deadline" : "Standard-price deadline"}
+                                <input
+                                  required
+                                  type="datetime-local"
+                                  className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                                  value={dateTimeLocalValue(editItem.registrationDeadlines[field])}
+                                  onChange={(e) => setEditItem({
+                                    ...editItem,
+                                    registrationDeadlines: {
+                                      ...editItem.registrationDeadlines,
+                                      [field]: e.target.value ? new Date(e.target.value).toISOString() : "",
+                                    },
+                                  })}
+                                />
+                              </label>
+                            ))}
+                          </div>
+                          <div className="grid gap-3 sm:grid-cols-3">
+                            <label className="text-xs font-semibold text-slate-300">
+                              Early-bird discount (%)
+                              <input
+                                min="0"
+                                max="99"
+                                type="number"
+                                className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                                value={Math.round((editItem.registrationDeadlines.earlyBirdDiscount ?? 0.15) * 100)}
+                                onChange={(e) => setEditItem({
+                                  ...editItem,
+                                  registrationDeadlines: {
+                                    ...editItem.registrationDeadlines,
+                                    earlyBirdDiscount: Number(e.target.value) / 100,
+                                  },
+                                })}
+                              />
+                            </label>
+                            <label className="flex items-center gap-2 self-end pb-3 text-xs font-semibold text-slate-300">
+                              <input
+                                type="checkbox"
+                                checked={Boolean(editItem.registrationDeadlines.lateFee)}
+                                onChange={(e) => setEditItem({
+                                  ...editItem,
+                                  registrationDeadlines: { ...editItem.registrationDeadlines, lateFee: e.target.checked },
+                                })}
+                              />
+                              Apply late surcharge
+                            </label>
+                            <label className="text-xs font-semibold text-slate-300">
+                              Late surcharge (%)
+                              <input
+                                min="0"
+                                max="100"
+                                type="number"
+                                disabled={!editItem.registrationDeadlines.lateFee}
+                                className="input mt-1 w-full bg-slate-950 border-white/20 text-white disabled:opacity-50"
+                                value={Math.round((editItem.registrationDeadlines.lateFeeSurcharge ?? 0.15) * 100)}
+                                onChange={(e) => setEditItem({
+                                  ...editItem,
+                                  registrationDeadlines: {
+                                    ...editItem.registrationDeadlines,
+                                    lateFeeSurcharge: Number(e.target.value) / 100,
+                                  },
+                                })}
+                              />
+                            </label>
+                          </div>
+                        </>
+                      )}
+                    </section>
+
+                    <section className="space-y-4 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <div>
+                          <h4 className="font-display font-bold text-white">Agenda</h4>
+                          <p className="text-xs text-slate-400">Add programme days and session times.</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setEditItem({
+                            ...editItem,
+                            agenda: [...(Array.isArray(editItem.agenda) ? editItem.agenda : []), { day: "Day", items: [] }],
+                          })}
+                          className="rounded border border-white/20 px-3 py-2 text-xs font-semibold text-gold"
+                        >
+                          + Add day
+                        </button>
+                      </div>
+                      {(Array.isArray(editItem.agenda) ? editItem.agenda : []).map((day: EventEditorAgendaDay, dayIndex: number) => (
+                        <div key={`agenda-${dayIndex}`} className="space-y-3 rounded-md border border-white/10 p-3">
+                          <div className="flex gap-2">
+                            <input
+                              aria-label={`Agenda day ${dayIndex + 1}`}
+                              className="input flex-1 bg-slate-950 border-white/20 text-white"
+                              value={day.day || ""}
+                              onChange={(e) => setEditItem({
+                                ...editItem,
+                                agenda: editItem.agenda.map((row: EventEditorAgendaDay, index: number) =>
+                                  index === dayIndex ? { ...row, day: e.target.value } : row
+                                ),
+                              })}
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setEditItem({
+                                ...editItem,
+                                agenda: editItem.agenda.filter((_: EventEditorAgendaDay, index: number) => index !== dayIndex),
+                              })}
+                              className="rounded border border-rose-400/30 px-3 text-xs text-rose-300"
+                            >
+                              Remove day
+                            </button>
+                          </div>
+                          {(Array.isArray(day.items) ? day.items : []).map((agendaItem: EventEditorAgendaItem, itemIndex: number) => (
+                            <div key={`agenda-${dayIndex}-${itemIndex}`} className="grid gap-2 sm:grid-cols-[110px_1fr_1fr_auto]">
+                              <input
+                                aria-label="Session time"
+                                placeholder="09:00"
+                                className="input bg-slate-950 border-white/20 text-white"
+                                value={agendaItem.time || ""}
+                                onChange={(e) => setEditItem({
+                                  ...editItem,
+                                  agenda: editItem.agenda.map((row: EventEditorAgendaDay, index: number) =>
+                                    index === dayIndex
+                                      ? { ...row, items: row.items.map((entry: EventEditorAgendaItem, entryIndex: number) => entryIndex === itemIndex ? { ...entry, time: e.target.value } : entry) }
+                                      : row
+                                  ),
+                                })}
+                              />
+                              <input
+                                aria-label="Session title"
+                                placeholder="Session title"
+                                className="input bg-slate-950 border-white/20 text-white"
+                                value={agendaItem.title || ""}
+                                onChange={(e) => setEditItem({
+                                  ...editItem,
+                                  agenda: editItem.agenda.map((row: EventEditorAgendaDay, index: number) =>
+                                    index === dayIndex
+                                      ? { ...row, items: row.items.map((entry: EventEditorAgendaItem, entryIndex: number) => entryIndex === itemIndex ? { ...entry, title: e.target.value } : entry) }
+                                      : row
+                                  ),
+                                })}
+                              />
+                              <input
+                                aria-label="Session speaker"
+                                placeholder="Speaker (optional)"
+                                className="input bg-slate-950 border-white/20 text-white"
+                                value={agendaItem.speaker || ""}
+                                onChange={(e) => setEditItem({
+                                  ...editItem,
+                                  agenda: editItem.agenda.map((row: EventEditorAgendaDay, index: number) =>
+                                    index === dayIndex
+                                      ? { ...row, items: row.items.map((entry: EventEditorAgendaItem, entryIndex: number) => entryIndex === itemIndex ? { ...entry, speaker: e.target.value } : entry) }
+                                      : row
+                                  ),
+                                })}
+                              />
+                              <button
+                                type="button"
+                                aria-label="Remove agenda item"
+                                onClick={() => setEditItem({
+                                  ...editItem,
+                                  agenda: editItem.agenda.map((row: EventEditorAgendaDay, index: number) =>
+                                    index === dayIndex ? { ...row, items: row.items.filter((_: EventEditorAgendaItem, entryIndex: number) => entryIndex !== itemIndex) } : row
+                                  ),
+                                })}
+                                className="rounded border border-rose-400/30 px-3 text-xs text-rose-300"
+                              >
+                                ×
+                              </button>
+                            </div>
+                          ))}
+                          <button
+                            type="button"
+                            onClick={() => setEditItem({
+                              ...editItem,
+                              agenda: editItem.agenda.map((row: EventEditorAgendaDay, index: number) =>
+                                index === dayIndex ? { ...row, items: [...(row.items ?? []), { time: "09:00", title: "" }] } : row
+                              ),
+                            })}
+                            className="text-xs font-semibold text-gold hover:underline"
+                          >
+                            + Add session
+                          </button>
+                        </div>
+                      ))}
+                    </section>
+
+                    <section className="space-y-4 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <div>
+                          <h4 className="font-display font-bold text-white">Speakers</h4>
+                          <p className="text-xs text-slate-400">Manage speaker names, roles, affiliations and biographies.</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setEditItem({
+                            ...editItem,
+                            speakers: [...(Array.isArray(editItem.speakers) ? editItem.speakers : []), {
+                              name: "",
+                              title: "",
+                              affiliation: "",
+                              bio: "",
+                            }],
+                          })}
+                          className="rounded border border-white/20 px-3 py-2 text-xs font-semibold text-gold"
+                        >
+                          + Add speaker
+                        </button>
+                      </div>
+                      {(Array.isArray(editItem.speakers) ? editItem.speakers : []).map((speaker: EventEditorSpeaker, speakerIndex: number) => (
+                        <div key={`speaker-${speakerIndex}`} className="grid gap-3 rounded-md border border-white/10 p-3 sm:grid-cols-2">
+                          {(["name", "title", "affiliation"] as const).map((field) => (
+                            <label key={field} className="text-xs font-semibold capitalize text-slate-300">
+                              {field === "affiliation" ? "Institution / organisation" : field}
+                              <input
+                                className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                                value={speaker[field] || ""}
+                                onChange={(e) => setEditItem({
+                                  ...editItem,
+                                  speakers: editItem.speakers.map((row: EventEditorSpeaker, index: number) =>
+                                    index === speakerIndex ? { ...row, [field]: e.target.value } : row
+                                  ),
+                                })}
+                              />
+                            </label>
+                          ))}
+                          <label className="text-xs font-semibold text-slate-300">
+                            Biography
+                            <textarea
+                              rows={2}
+                              className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                              value={speaker.bio || ""}
+                              onChange={(e) => setEditItem({
+                                ...editItem,
+                                speakers: editItem.speakers.map((row: EventEditorSpeaker, index: number) =>
+                                  index === speakerIndex ? { ...row, bio: e.target.value } : row
+                                ),
+                              })}
+                            />
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => setEditItem({
+                              ...editItem,
+                              speakers: editItem.speakers.filter((_: EventEditorSpeaker, index: number) => index !== speakerIndex),
+                            })}
+                            className="justify-self-start rounded border border-rose-400/30 px-3 py-2 text-xs text-rose-300"
+                          >
+                            Remove speaker
+                          </button>
+                        </div>
+                      ))}
+                    </section>
                   </div>
 
                   <div className="mt-6 flex justify-end gap-3 border-t border-white/10 pt-4">
@@ -1258,6 +1662,32 @@ export default function AdminPage() {
                     </button>
                     <button
                       onClick={() => {
+                        const tiers = Array.isArray(editItem.tickets) ? editItem.tickets : [];
+                        const tierIds = tiers.map((tier: EventEditorTicket) => String(tier.id ?? "").trim());
+                        const invalidTiers = tiers.length === 0 || tiers.some((tier: EventEditorTicket) =>
+                          !String(tier.id ?? "").trim() ||
+                          !String(tier.name ?? "").trim() ||
+                          !Number.isFinite(Number(tier.price)) ||
+                          Number(tier.price) <= 0 ||
+                          !Array.isArray(tier.includes)
+                        ) || new Set(tierIds).size !== tierIds.length;
+                        const deadlines = editItem.registrationDeadlines;
+                        const invalidDeadlines = deadlines && (
+                          !Number.isFinite(Date.parse(deadlines.earlyBirdEnds)) ||
+                          !Number.isFinite(Date.parse(deadlines.normalEnds)) ||
+                          Date.parse(deadlines.earlyBirdEnds) > Date.parse(deadlines.normalEnds) ||
+                          deadlines.earlyBirdDiscount < 0 ||
+                          deadlines.earlyBirdDiscount >= 1 ||
+                          deadlines.lateFeeSurcharge < 0 ||
+                          deadlines.lateFeeSurcharge > 1
+                        );
+                        if (!String(editItem.title ?? "").trim() || invalidTiers || invalidDeadlines) {
+                          setStatus({
+                            kind: "err",
+                            msg: "Check the event title, ticket IDs/prices, and registration deadlines before applying changes.",
+                          });
+                          return;
+                        }
                         const updated = [...eventsData];
                         updated[editingIndex] = editItem;
                         setEventsData(updated);

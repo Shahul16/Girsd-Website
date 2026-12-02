@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="1 July 2026">
+    <LegalPage title="Privacy Policy" updated="2 December 2026">
       <h2>1. Introduction</h2>
       <p>
         This Privacy Policy explains how Q Tech Private Ltd, trading as GIRSD
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
 
       <h2>2. Data we collect</h2>
       <ul>
-        <li><strong>Identity and contact data</strong> — name, email address, telephone number, organisation and role, provided when you register, book, enrol, join or contact us.</li>
+        <li><strong>Identity and contact data</strong> — name and email address for each conference delegate, plus optional organisation and country details, provided by the purchaser during ticket registration; account, telephone, organisation and role details you provide when you register, enrol, join or contact us.</li>
         <li><strong>Transaction data</strong> — details of purchases and payments. Card details are processed by our payment provider (Stripe) and are not stored on our systems.</li>
         <li><strong>Academic and professional data</strong> — affiliations, biographies, submitted papers and nomination statements, where you provide them.</li>
         <li><strong>Technical data</strong> — IP address, browser type and usage data collected through server logs and any cookies described in section 8.</li>
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
 
       <h2>3. How and why we use your data</h2>
       <ul>
-        <li><strong>To perform our contract with you</strong> — administering event registrations, course enrolments, memberships, certificates and payments.</li>
+        <li><strong>To perform our contract with you</strong> — administering event registrations, verifying delegate lists, sending event information, arranging access or catering, issuing certificates, managing course enrolments and memberships, and processing payments.</li>
         <li><strong>Legitimate interests</strong> — running peer review, publishing proceedings, improving our services, preventing fraud, and sending service communications about bookings you hold.</li>
         <li><strong>Consent</strong> — sending marketing emails about future events and courses. You can withdraw consent at any time using the unsubscribe link or by emailing us.</li>
         <li><strong>Legal obligation</strong> — retaining accounting records and responding to lawful requests from authorities.</li>

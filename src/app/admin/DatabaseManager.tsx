@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 
 const TABLES = [
   { id: "orders", label: "Paid Orders" },
+  { id: "conference_registrations", label: "Conference Attendees" },
   { id: "user_accounts", label: "User Accounts" },
   { id: "certificates", label: "Certificates" },
   { id: "membership_applications", label: "Membership Applications" },

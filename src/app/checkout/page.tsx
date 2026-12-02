@@ -15,8 +15,17 @@ type LineItem = {
   title: string;
   detail: string;
   unitPrice: number;
-  discountRate: number; // 0, 0.1 (courses) or 0.2 (tickets)
+  discountRate: number; // 0, 0.1 for conference tickets or the configured course discount
 };
+
+type AttendeeDetails = {
+  fullName: string;
+  email: string;
+  affiliation: string;
+  country: string;
+};
+
+const emptyAttendee: AttendeeDetails = { fullName: "", email: "", affiliation: "", country: "" };
 
 /** Display-only pricing. The authoritative price is recomputed server-side in /api/checkout. */
 function buildItem(
@@ -70,6 +79,7 @@ function CheckoutInner() {
   const { user, ready } = useAuth();
   const isMember = Boolean(user?.membership);
   const [qty, setQty] = useState(1);
+  const [attendees, setAttendees] = useState<AttendeeDetails[]>([{ ...emptyAttendee }]);
   const [paying, setPaying] = useState(false);
   const [error, setError] = useState("");
   const [contentReady, setContentReady] = useState(false);
@@ -140,12 +150,27 @@ function CheckoutInner() {
   }
 
   const quantity = item.kind === "ticket" ? qty : 1;
+  const isTicket = item.kind === "ticket";
+  const selectedEvent = item.kind === "ticket"
+    ? currentEvents.find((event) => event.slug === params.get("event"))
+    : undefined;
+  const registrationClosed = Boolean(selectedEvent && Date.parse(selectedEvent.date) <= Date.now());
   const subtotal = item.unitPrice * quantity;
   const discount = Math.round(subtotal * item.discountRate);
   const total = subtotal - discount;
 
   async function onPay() {
     setError("");
+    if (
+      isTicket &&
+      attendees.slice(0, quantity).some((attendee) =>
+        !attendee.fullName.trim() ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(attendee.email.trim())
+      )
+    ) {
+      setError("Enter each delegate’s name and a valid email address before continuing.");
+      return;
+    }
     setPaying(true);
     try {
       const token = await getAccessToken();
@@ -167,6 +192,7 @@ function CheckoutInner() {
           tier: params.get("tier"),
           application_id: params.get("application_id"),
           quantity,
+          attendees: isTicket ? attendees.slice(0, quantity) : undefined,
           returnTo: `/checkout?${params.toString()}`,
         }),
       });
@@ -202,13 +228,89 @@ function CheckoutInner() {
                 id="qty"
                 className="input max-w-[120px]"
                 value={qty}
-                onChange={(e) => setQty(Number(e.target.value))}
+                onChange={(e) => {
+                  const nextQuantity = Number(e.target.value);
+                  setQty(nextQuantity);
+                  setAttendees((current) =>
+                    Array.from({ length: nextQuantity }, (_, index) => current[index] ?? { ...emptyAttendee })
+                  );
+                }}
               >
                 {[1, 2, 3, 4, 5].map((n) => (
                   <option key={n} value={n}>{n}</option>
                 ))}
               </select>
             </div>
+          )}
+          {item.kind === "ticket" && (
+            <section aria-labelledby="delegate-details-heading" className="space-y-4">
+              <div>
+                <h2 id="delegate-details-heading" className="font-display text-lg font-bold text-navy">Delegate details</h2>
+                <p className="mt-1 text-xs text-slate-500">
+                  Add details for every ticket. Payment receipts go to the purchaser; each delegate is registered separately.
+                </p>
+              </div>
+              {attendees.slice(0, quantity).map((attendee, index) => (
+                <fieldset key={index} className="grid gap-3 rounded-lg border border-slate-200 bg-white p-4 sm:grid-cols-2">
+                  <legend className="px-1 text-sm font-semibold text-navy">Delegate {index + 1}</legend>
+                  <label className="text-xs font-semibold text-slate-600">
+                    Full name *
+                    <input
+                      required
+                      maxLength={160}
+                      autoComplete="name"
+                      className="input mt-1"
+                      value={attendee.fullName}
+                      onChange={(event) => setAttendees((current) => current.map((item, itemIndex) =>
+                        itemIndex === index ? { ...item, fullName: event.target.value } : item
+                      ))}
+                    />
+                  </label>
+                  <label className="text-xs font-semibold text-slate-600">
+                    Delegate email *
+                    <input
+                      required
+                      type="email"
+                      maxLength={254}
+                      autoComplete="email"
+                      className="input mt-1"
+                      value={attendee.email}
+                      onChange={(event) => setAttendees((current) => current.map((item, itemIndex) =>
+                        itemIndex === index ? { ...item, email: event.target.value } : item
+                      ))}
+                    />
+                  </label>
+                  <label className="text-xs font-semibold text-slate-600">
+                    Institution / organisation
+                    <input
+                      maxLength={160}
+                      autoComplete="organization"
+                      className="input mt-1"
+                      value={attendee.affiliation}
+                      onChange={(event) => setAttendees((current) => current.map((item, itemIndex) =>
+                        itemIndex === index ? { ...item, affiliation: event.target.value } : item
+                      ))}
+                    />
+                  </label>
+                  <label className="text-xs font-semibold text-slate-600">
+                    Country
+                    <input
+                      maxLength={100}
+                      autoComplete="country-name"
+                      className="input mt-1"
+                      value={attendee.country}
+                      onChange={(event) => setAttendees((current) => current.map((item, itemIndex) =>
+                        itemIndex === index ? { ...item, country: event.target.value } : item
+                      ))}
+                    />
+                  </label>
+                </fieldset>
+              ))}
+              <p className="text-xs text-slate-500">
+                Delegate details are used to administer this event. See our{" "}
+                <Link href="/legal/privacy" className="font-semibold underline">privacy notice</Link>.
+              </p>
+            </section>
           )}
           <div className="rounded-lg bg-cream p-4 text-sm text-slate-600">
             <p>
@@ -221,11 +323,16 @@ function CheckoutInner() {
           <button
             type="button"
             onClick={onPay}
-            disabled={paying}
+            disabled={paying || registrationClosed}
             className="btn-gold w-full disabled:opacity-60"
           >
-            {paying ? "Redirecting to Stripe…" : `Pay £${total} securely`}
+            {registrationClosed ? "Registration closed" : paying ? "Redirecting to Stripe…" : `Pay £${total} securely`}
           </button>
+          {registrationClosed && (
+            <p className="text-center text-sm text-slate-500" role="status">
+              This event has started and ticket registration is no longer available.
+            </p>
+          )}
           <p className="flex items-center justify-center gap-1.5 text-xs text-slate-400">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a5 5 0 00-5 5v3H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2h-1V6a5 5 0 00-5-5zm3 8H9V6a3 3 0 116 0v3z"/></svg>
             256-bit TLS · Card details are handled by Stripe, never by our servers

@@ -13,12 +13,14 @@ function RegistrationFeeBreakdown({ event, tiers }: { event: Event; tiers: Ticke
   if (!rd) return null;
 
   const current = getRegistrationPhase(event);
+  const earlyBirdDiscount = rd.earlyBirdDiscount ?? SITE.registrationPricing.earlyBirdDiscount;
+  const lateFeeSurcharge = rd.lateFeeSurcharge ?? SITE.registrationPricing.lateFeeSurcharge;
   const rows: { key: "early" | "normal" | "late"; label: string; window: string; multiplier: number }[] = [
     {
       key: "early",
       label: "Early Bird Registration",
       window: `Until ${dateFmt(rd.earlyBirdEnds)}`,
-      multiplier: 1 - SITE.registrationPricing.earlyBirdDiscount,
+      multiplier: 1 - earlyBirdDiscount,
     },
     {
       key: "normal",
@@ -34,7 +36,7 @@ function RegistrationFeeBreakdown({ event, tiers }: { event: Event; tiers: Ticke
       key: "late",
       label: "Late Registration",
       window: `From ${dateFmt(rd.normalEnds)}`,
-      multiplier: 1 + SITE.registrationPricing.lateFeeSurcharge,
+      multiplier: 1 + lateFeeSurcharge,
     });
   }
 
@@ -97,9 +99,15 @@ export default function TicketSelector({
   const { user, ready } = useAuth();
   const isMember = Boolean(user?.membership);
   const phase = getRegistrationPhase(event);
+  const registrationClosed = Date.parse(event.date) <= Date.now();
 
   return (
     <div>
+      {registrationClosed && (
+        <p className="mb-5 rounded-md bg-slate-100 px-4 py-3 text-sm font-medium text-slate-600" role="status">
+          Registration for this event has closed.
+        </p>
+      )}
       <RegistrationFeeBreakdown event={event} tiers={tiers} />
       {ready && (
         <p
@@ -151,12 +159,18 @@ export default function TicketSelector({
                   </li>
                 ))}
               </ul>
-              <Link
-                href={`/checkout?type=ticket&event=${event.slug}&tier=${t.id}`}
-                className="btn-navy mt-6 w-full"
-              >
-                Book — {t.name}
-              </Link>
+              {registrationClosed ? (
+                <span className="mt-6 block rounded-md bg-slate-200 px-4 py-3 text-center text-sm font-semibold text-slate-500">
+                  Registration closed
+                </span>
+              ) : (
+                <Link
+                  href={`/checkout?type=ticket&event=${event.slug}&tier=${t.id}`}
+                  className="btn-navy mt-6 w-full"
+                >
+                  Book — {t.name}
+                </Link>
+              )}
             </li>
           );
         })}

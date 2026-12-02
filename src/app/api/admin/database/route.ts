@@ -6,6 +6,7 @@ export const runtime = "nodejs";
 
 const DATABASE_TABLES = [
   "orders",
+  "conference_registrations",
   "certificates",
   "membership_applications",
   "award_nominations",

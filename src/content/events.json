@@ -4,8 +4,8 @@
     "category": "Research Conferences",
     "title": "GIRSD International Excellence Awards & Research Summit 2026",
     "acronym": "GIEAR 2026",
-    "date": "0026-02-04T23:42:48.000Z",
-    "endDate": "2027-06-16T17:00:00Z",
+    "date": "2026-12-05T10:00:00Z",
+    "endDate": "2026-12-05T15:30:00Z",
     "venue": "Virtual Event — Online",
     "city": "London, United Kingdom (virtual; international participation)",
     "image": "/uploads/girsd-international-excellence-awards-20-1791574134601.png",
@@ -368,7 +368,7 @@
       {
         "id": "icash-virtual",
         "name": "Virtual Delegate",
-        "price": 225,
+        "price": 149,
         "includes": [
           "Live-stream access to all sessions",
           "Digital abstract book",
@@ -378,7 +378,7 @@
       {
         "id": "icash-student",
         "name": "Student Author (In-person)",
-        "price": 275,
+        "price": 249,
         "includes": [
           "Full-day access",
           "Lunch and refreshments",
@@ -390,7 +390,7 @@
       {
         "id": "icash-presenter",
         "name": "Regular Author / Presenter",
-        "price": 395,
+        "price": 349,
         "includes": [
           "Full-day access",
           "Lunch and refreshments",

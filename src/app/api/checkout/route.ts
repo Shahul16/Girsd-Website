@@ -48,7 +48,7 @@ function getAllowedCheckoutOrigin(req: NextRequest): string | null {
 /**
  * Creates a real Stripe Checkout Session. Prices are computed SERVER-SIDE
  * from the site's data files (never trusted from the client), and the member
- * discount (10% tickets / 5% courses) is verified against the orders table.
+ * discount (10% tickets / configured course discount) is verified server-side.
  *
  * Env (Railway → Variables): STRIPE_SECRET_KEY (+ Supabase vars for auth).
  */
@@ -93,17 +93,65 @@ export async function POST(req: NextRequest) {
   let discountRate = 0;
   let slug = "";
   let tierName = "";
+  let eventTitle = "";
+  let ticketAttendees: Array<{
+    full_name: string;
+    email: string;
+    affiliation: string | null;
+    country: string | null;
+  }> = [];
+  let ticketAdmin: ReturnType<typeof getAdminClient> = null;
 
   if (type === "ticket") {
     const event = currentEvents.find((item) => item.slug === String(body.event ?? ""));
     const tier = event?.tickets.find((t: { id: string }) => t.id === String(body.tier ?? ""));
     if (!event || !tier) return NextResponse.json({ error: "Unknown event or ticket tier." }, { status: 400 });
+    const startsAt = Date.parse(event.date);
+    if (!Number.isFinite(startsAt)) {
+      console.error("Event checkout has an invalid start date:", event.slug, event.date);
+      return NextResponse.json({ error: "This event is not configured for registration." }, { status: 503 });
+    }
+    if (startsAt <= Date.now()) {
+      return NextResponse.json({ error: "Registration for this event has closed." }, { status: 409 });
+    }
+    if (!Array.isArray(body.attendees) || body.attendees.length !== quantity) {
+      return NextResponse.json({ error: "Enter the details for every delegate." }, { status: 400 });
+    }
+    ticketAttendees = body.attendees.map((attendee: unknown) => {
+      if (!isRecord(attendee)) return { full_name: "", email: "", affiliation: null, country: null };
+      const fullName = typeof attendee.fullName === "string" ? attendee.fullName.trim() : "";
+      const email = typeof attendee.email === "string" ? attendee.email.trim().toLowerCase() : "";
+      const affiliation = typeof attendee.affiliation === "string" ? attendee.affiliation.trim() : "";
+      const country = typeof attendee.country === "string" ? attendee.country.trim() : "";
+      return {
+        full_name: fullName,
+        email,
+        affiliation: affiliation || null,
+        country: country || null,
+      };
+    });
+    const validAttendees = ticketAttendees.every((attendee) =>
+      attendee.full_name.length > 0 &&
+      attendee.full_name.length <= 160 &&
+      attendee.email.length <= 254 &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(attendee.email) &&
+      (!attendee.affiliation || attendee.affiliation.length <= 160) &&
+      (!attendee.country || attendee.country.length <= 100)
+    );
+    if (!validAttendees) {
+      return NextResponse.json({ error: "Check each delegate’s name, email, organisation, and country." }, { status: 400 });
+    }
+    ticketAdmin = getAdminClient();
+    if (!ticketAdmin) {
+      return NextResponse.json({ error: "Conference registration is temporarily unavailable." }, { status: 503 });
+    }
     const isMember = await hasActiveMembership(user.id);
     const phase = getRegistrationPhase(event);
     title = `${event.acronym} — ${tier.name}`;
     description = `${event.title} · ${phase.label}`;
+    eventTitle = event.title;
     unitPrice = phasePrice(tier.price, phase.multiplier);
-    discountRate = isMember ? site.memberDiscount : 0;
+    discountRate = isMember ? SITE.memberDiscount : 0;
     slug = event.slug;
     tierName = tier.name;
   } else if (type === "course") {
@@ -152,19 +200,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Unknown item type." }, { status: 400 });
   }
 
-  const memberDiscount = typeof site.memberDiscount === "number" &&
-    Number.isFinite(site.memberDiscount) &&
-    site.memberDiscount >= 0 &&
-    site.memberDiscount < 1
-    ? site.memberDiscount
-    : SITE.memberDiscount;
   const courseMemberDiscount = typeof site.courseMemberDiscount === "number" &&
     Number.isFinite(site.courseMemberDiscount) &&
     site.courseMemberDiscount >= 0 &&
     site.courseMemberDiscount < 1
     ? site.courseMemberDiscount
     : SITE.courseMemberDiscount;
-  if (type === "ticket" && discountRate !== 0) discountRate = memberDiscount;
   if (type === "course" && discountRate !== 0) discountRate = courseMemberDiscount;
 
   const qty = type === "ticket" ? quantity : 1;
@@ -212,10 +253,37 @@ export async function POST(req: NextRequest) {
         quantity: String(qty),
         title,
         application_id: applicationId,
+        attendee_count: type === "ticket" ? String(ticketAttendees.length) : "",
       },
       success_url: `${origin}/checkout/confirmation?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: returnTo,
     });
+    if (!session.url) {
+      return NextResponse.json({ error: "Could not start the payment. Please try again in a moment." }, { status: 503 });
+    }
+    if (type === "ticket" && ticketAdmin) {
+      const { error: registrationError } = await ticketAdmin.from("conference_registrations").insert(
+        ticketAttendees.map((attendee, index) => ({
+          ...attendee,
+          attendee_number: index + 1,
+          user_id: user.id,
+          event_slug: slug,
+          event_title: eventTitle,
+          ticket_tier: tierName,
+          stripe_session_id: session.id,
+          payment_status: "pending",
+        }))
+      );
+      if (registrationError) {
+        console.error("Could not save pending conference attendee registrations:", registrationError);
+        try {
+          await stripe.checkout.sessions.expire(session.id);
+        } catch (expireError) {
+          console.error("Could not expire checkout after registration write failed:", expireError);
+        }
+        return NextResponse.json({ error: "Could not save delegate details. Please try again." }, { status: 503 });
+      }
+    }
     return NextResponse.json({ url: session.url });
   } catch (err) {
     console.error("Stripe session error:", err);

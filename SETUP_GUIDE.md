@@ -57,6 +57,8 @@ to make it live. Total hands-on time: roughly 60–90 minutes (plus DNS wait).
    not add columns to existing tables. The hardening migration is required before deploying
    code that uses its private storage buckets, verification RPCs, rate-limit RPC, or
    physical fulfillment invoice workflow.
+   The conference registration migration, `20261204_conference_registrations.sql`,
+   should also be run after `20261127_site_management.sql`.
 3. Before changing the award fee, expire any still-open £1 Stripe Checkout Sessions.
    If a completed old session is later reported, the webhook flags that registration for
    manual review instead of treating it as a paid £255 registration.
@@ -107,11 +109,13 @@ to make it live. Total hands-on time: roughly 60–90 minutes (plus DNS wait).
 2. Developers → API keys → copy **Secret key** (`sk_test_…`) → set `STRIPE_SECRET_KEY` in Railway.
 3. Developers → **Webhooks → Add endpoint**:
    - URL: `https://www.globalrsd.co.uk/api/stripe/webhook` (or railway.app URL for now)
-   - Events: `checkout.session.completed` and `invoice.paid`
+   - Events: `checkout.session.completed`, `checkout.session.expired`, and `invoice.paid`
    - Copy the **Signing secret** (`whsec_…`) → set `STRIPE_WEBHOOK_SECRET` in Railway.
 4. Test the full flow: buy a ticket with card `4242 4242 4242 4242`, any future
    expiry, any CVC → you land on the confirmation page → the order appears on
-   the member dashboard (written by the webhook).
+   the member dashboard (written by the webhook). Ticket checkout collects a
+   name and email for each delegate; paid attendee registrations appear in Admin →
+   Database & Approvals → Conference Attendees and can be exported to Excel.
 5. **Going live** (when ready): complete Stripe's business activation
    (company number 15754767, bank account, ID). Then update `STRIPE_SECRET_KEY`
    to the `sk_live_…` key and create a live-mode webhook with its new
