@@ -98,12 +98,17 @@ export default function MembershipVerificationModal({
       setStep(2);
       await triggerSendCode();
     } else {
-      // University Verification: move to Step 2 for Document Proof & optional email verification
+      // University Verification: move to Step 2 for document proof.
       setStep(2);
     }
   }
 
   async function triggerSendCode() {
+    if (classifyEmailDomain(email).requiresDocumentProof) {
+      setError("This email uses document-based verification. Upload your academic proof to continue; an email code is not required.");
+      return;
+    }
+
     setSendingCode(true);
     setError("");
     setCodeNotice("");
@@ -571,51 +576,59 @@ export default function MembershipVerificationModal({
                 </label>
               </div>
 
-              {/* Optional Email Verification code trigger */}
-              <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-3 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-slate-300 text-[11px]">
-                    Verify Email ID ({email})
-                  </span>
-                  {!codeSent && !emailVerified && (
-                    <button
-                      type="button"
-                      onClick={triggerSendCode}
-                      disabled={sendingCode}
-                      className="text-gold text-[11px] hover:underline"
-                    >
-                      {sendingCode ? "Sending…" : "Send verification code"}
-                    </button>
+              {classification.requiresDocumentProof ? (
+                <div className="rounded-xl border border-amber-500/30 bg-amber-950/20 p-3 text-[11px] leading-relaxed text-amber-100">
+                  <p className="font-semibold text-amber-300">Document verification required</p>
+                  <p className="mt-1 text-slate-300">
+                    This email address uses document-based verification. An email code is not required; upload your academic proof to continue.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-slate-300 text-[11px]">
+                      Verify Email ID ({email})
+                    </span>
+                    {!codeSent && !emailVerified && (
+                      <button
+                        type="button"
+                        onClick={triggerSendCode}
+                        disabled={sendingCode}
+                        className="text-gold text-[11px] hover:underline"
+                      >
+                        {sendingCode ? "Sending…" : "Send verification code"}
+                      </button>
+                    )}
+                  </div>
+
+                  {codeSent && !emailVerified && (
+                    <div className="flex gap-2 items-center pt-1">
+                      <input
+                        type="text"
+                        maxLength={6}
+                        value={emailCode}
+                        onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, ""))}
+                        placeholder="6-digit code"
+                        className="input bg-slate-900 border-slate-700 text-white font-mono text-xs py-1 px-3 w-32"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleConfirmCode()}
+                        disabled={verifyingCode || emailCode.length < 6}
+                        className="rounded-lg bg-gold text-navy font-bold text-xs py-1 px-3 disabled:opacity-50"
+                      >
+                        {verifyingCode ? "Verifying…" : "Confirm Code"}
+                      </button>
+                    </div>
+                  )}
+
+                  {emailVerified && (
+                    <p className="text-emerald-400 font-semibold text-[11px]">
+                      ✓ Email ID verified
+                    </p>
                   )}
                 </div>
-
-                {codeSent && !emailVerified && (
-                  <div className="flex gap-2 items-center pt-1">
-                    <input
-                      type="text"
-                      maxLength={6}
-                      value={emailCode}
-                      onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, ""))}
-                      placeholder="6-digit code"
-                      className="input bg-slate-900 border-slate-700 text-white font-mono text-xs py-1 px-3 w-32"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => handleConfirmCode()}
-                      disabled={verifyingCode || emailCode.length < 6}
-                      className="rounded-lg bg-gold text-navy font-bold text-xs py-1 px-3 disabled:opacity-50"
-                    >
-                      {verifyingCode ? "Verifying…" : "Confirm Code"}
-                    </button>
-                  </div>
-                )}
-
-                {emailVerified && (
-                  <p className="text-emerald-400 font-semibold text-[11px]">
-                    ✓ Email ID verified
-                  </p>
-                )}
-              </div>
+              )}
 
               <div className="pt-3 flex justify-between gap-3 border-t border-slate-800">
                 <button
