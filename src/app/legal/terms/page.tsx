@@ -15,9 +15,10 @@ export default function TermsPage() {
         The website globalrsd.co.uk (the &ldquo;Site&rdquo;) is operated by Q
         Tech Private Ltd, a company registered in England and Wales under
         company number 15754767. The company trades as the Global Institute of
-        Research &amp; Skills Development (&ldquo;GIRSD&rdquo;, &ldquo;we&rdquo; or
-        &ldquo;us&rdquo;). Our registered office is 23 Kinnaird Avenue, Bromley
-        BR1 4HG, England. You can contact us at info@globalrsd.co.uk.
+        Research &amp; Skills Development (&ldquo;GIRSD&rdquo;). In these terms,
+        &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;our&rdquo; refer to Q Tech
+        Private Ltd. Our registered office is 23 Kinnaird Avenue, Bromley BR1
+        4HG, England. You can contact us at info@globalrsd.co.uk.
       </p>
 
       <h2>2. Acceptance of these terms</h2>
