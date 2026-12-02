@@ -11,7 +11,7 @@ export const membershipTiers: MembershipTier[] = [
   {
     id: "member-student",
     name: "Student",
-    price: 55,
+    price: 29,
     audience: "Undergraduate and postgraduate students with valid enrolment",
     benefits: [
       "10% discount on all conference registrations",
@@ -24,7 +24,7 @@ export const membershipTiers: MembershipTier[] = [
   {
     id: "member-academic",
     name: "Academic Member (MGIRSD)",
-    price: 185,
+    price: 69,
     audience: "Lecturers, researchers and academic professionals",
     featured: true,
     benefits: [
@@ -42,7 +42,7 @@ export const membershipTiers: MembershipTier[] = [
   {
     id: "member-industry",
     name: "Industry Fellow (FGIRSD)",
-    price: 395,
+    price: 99,
     audience: "Industry professionals, consultants and organisational representatives",
     benefits: [
       "2 delegate passes to any in-person UK or Dubai event per year",

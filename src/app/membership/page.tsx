@@ -9,7 +9,7 @@ import MembershipTiersSection from "@/components/MembershipTiersSection";
 export const metadata: Metadata = {
   title: "Membership",
   description:
-    "Join GIRSD from £55 per year. Choose a Student, Academic (MGIRSD) or Industry Fellow (FGIRSD) membership with chartered-body benchmark benefits, event discounts and committee opportunities.",
+    "Join GIRSD from £29 per year. Choose a Student, Academic (MGIRSD) or Industry Fellow (FGIRSD) membership with chartered-body benchmark benefits, event discounts and committee opportunities.",
   alternates: { canonical: "/membership" },
 };
 

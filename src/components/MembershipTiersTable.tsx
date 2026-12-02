@@ -52,9 +52,18 @@ export default function MembershipTiersTable() {
           <thead>
             <tr className="bg-navy text-white">
               <th scope="col" className="rounded-tl-lg p-4 text-left font-display">Benefit</th>
-              <th scope="col" className="p-4 text-center font-display">Student<br /><span className="text-gold">£55/yr</span></th>
-              <th scope="col" className="border-x-2 border-gold bg-navy-light p-4 text-center font-display">Academic (MGIRSD)<br /><span className="text-gold">£185/yr</span></th>
-              <th scope="col" className="rounded-tr-lg p-4 text-center font-display">Industry (FGIRSD)<br /><span className="text-gold">£395/yr</span></th>
+              {membershipTiers.map((tier, index) => (
+                <th
+                  key={tier.id}
+                  scope="col"
+                  className={`p-4 text-center font-display ${
+                    tier.featured ? "border-x-2 border-gold bg-navy-light" : ""
+                  } ${index === 0 ? "rounded-tl-lg" : index === membershipTiers.length - 1 ? "rounded-tr-lg" : ""}`}
+                >
+                  {tier.name}<br />
+                  <span className="text-gold">£{tier.price}/yr</span>
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>

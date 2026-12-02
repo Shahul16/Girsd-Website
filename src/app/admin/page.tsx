@@ -11,12 +11,14 @@ import awardsJson from "@/content/awards.json";
 import newsJson from "@/content/news.json";
 import pagesJson from "@/content/pages.json";
 import promotionsJson from "@/content/promotions.json";
-import { openings as defaultCareers } from "@/lib/data/careers";
-import { membershipTiers as defaultMembershipTiers } from "@/lib/data/memberships";
+import { openings as defaultCareers, type JobOpening } from "@/lib/data/careers";
+import { membershipTiers as defaultMembershipTiers, type MembershipTier } from "@/lib/data/memberships";
 import AdminVerificationQueue from "@/components/AdminVerificationQueue";
 import DatabaseManager from "./DatabaseManager";
 import PromotionManager from "./PromotionManager";
 import AdminUsersManager from "./AdminUsersManager";
+import CareersManager from "./CareersManager";
+import MembershipTiersManager from "./MembershipTiersManager";
 
 type TabKey = "database" | "members" | "site" | "hero" | "events" | "courses" | "awards" | "news" | "pages" | "careers" | "membership_tiers" | "promotions" | "media" | "admin_users";
 
@@ -52,8 +54,8 @@ export default function AdminPage() {
   const [newsData, setNewsData] = useState<any[]>(newsJson);
   const [pagesData, setPagesData] = useState<any>(pagesJson);
   const [promotionsData, setPromotionsData] = useState<any[]>(promotionsJson);
-  const [careersEditor, setCareersEditor] = useState(JSON.stringify(defaultCareers, null, 2));
-  const [membershipTiersEditor, setMembershipTiersEditor] = useState(JSON.stringify(defaultMembershipTiers, null, 2));
+  const [careersData, setCareersData] = useState<JobOpening[]>(defaultCareers);
+  const [membershipTiersData, setMembershipTiersData] = useState<MembershipTier[]>(defaultMembershipTiers);
 
   // Media Library
   const [mediaList, setMediaList] = useState<MediaItem[]>([]);
@@ -159,10 +161,10 @@ export default function AdminPage() {
       if (Array.isArray(content.news)) setNewsData(content.news);
       if (content.pages) setPagesData(content.pages);
       if (Array.isArray(content.careers)) {
-        setCareersEditor(JSON.stringify(content.careers, null, 2));
+        setCareersData(content.careers);
       }
       if (Array.isArray(content.membership_tiers)) {
-        setMembershipTiersEditor(JSON.stringify(content.membership_tiers, null, 2));
+        setMembershipTiersData(content.membership_tiers);
       }
       if (Array.isArray(content.promotions)) setPromotionsData(content.promotions);
     } catch (e) {
@@ -216,27 +218,12 @@ export default function AdminPage() {
     }
   }
 
-  async function saveJsonCollection(collection: "careers" | "membership_tiers", value: string) {
-    try {
-      const parsed: unknown = JSON.parse(value);
-      if (!Array.isArray(parsed)) throw new Error("Content must be a JSON array.");
-      await saveCollection(collection, parsed);
-    } catch (error) {
-      setStatus({ kind: "err", msg: error instanceof Error ? error.message : "Invalid JSON content." });
-    }
-  }
-
   // Publish All changes
   async function publishAll() {
     if (!confirm("Publish all pending changes to the live site? This will update your live website.")) return;
     setPublishing(true);
     setStatus(null);
     try {
-      const careers = JSON.parse(careersEditor);
-      const membershipTiers = JSON.parse(membershipTiersEditor);
-      if (!Array.isArray(careers) || !Array.isArray(membershipTiers)) {
-        throw new Error("Careers and membership tiers must be JSON arrays.");
-      }
       const saves = [
         await saveCollection("site", siteData),
         await saveCollection("hero", heroData),
@@ -245,8 +232,8 @@ export default function AdminPage() {
         await saveCollection("awards", awardsData),
         await saveCollection("news", newsData),
         await saveCollection("pages", pagesData),
-        await saveCollection("careers", careers),
-        await saveCollection("membership_tiers", membershipTiers),
+        await saveCollection("careers", careersData),
+        await saveCollection("membership_tiers", membershipTiersData),
         await saveCollection("promotions", promotionsData),
       ];
       setStatus(saves.every(Boolean)
@@ -2367,45 +2354,21 @@ export default function AdminPage() {
         )}
 
         {activeTab === "careers" && (
-          <section className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
-              <div>
-                <h2 className="text-xl font-bold font-display text-white">Career Listings</h2>
-                <p className="text-sm text-slate-400">Edit the published job openings as a JSON array. Changes appear on the Careers page after saving.</p>
-              </div>
-              <button onClick={() => saveJsonCollection("careers", careersEditor)} disabled={saving} className="btn-gold text-xs py-2 px-5">
-                {saving ? "Saving..." : "Save Careers"}
-              </button>
-            </div>
-            <textarea
-              aria-label="Career listings JSON"
-              spellCheck={false}
-              className="input min-h-[32rem] w-full bg-slate-950 font-mono text-xs leading-relaxed text-slate-100"
-              value={careersEditor}
-              onChange={(event) => setCareersEditor(event.target.value)}
-            />
-          </section>
+          <CareersManager
+            openings={careersData}
+            saving={saving}
+            onChange={setCareersData}
+            onSave={() => saveCollection("careers", careersData)}
+          />
         )}
 
         {activeTab === "membership_tiers" && (
-          <section className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
-              <div>
-                <h2 className="text-xl font-bold font-display text-white">Membership Tiers</h2>
-                <p className="text-sm text-slate-400">Edit tier names, fees, audience descriptions and benefits. Keep each tier ID stable for existing applications.</p>
-              </div>
-              <button onClick={() => saveJsonCollection("membership_tiers", membershipTiersEditor)} disabled={saving} className="btn-gold text-xs py-2 px-5">
-                {saving ? "Saving..." : "Save Membership Tiers"}
-              </button>
-            </div>
-            <textarea
-              aria-label="Membership tiers JSON"
-              spellCheck={false}
-              className="input min-h-[32rem] w-full bg-slate-950 font-mono text-xs leading-relaxed text-slate-100"
-              value={membershipTiersEditor}
-              onChange={(event) => setMembershipTiersEditor(event.target.value)}
-            />
-          </section>
+          <MembershipTiersManager
+            tiers={membershipTiersData}
+            saving={saving}
+            onChange={setMembershipTiersData}
+            onSave={() => saveCollection("membership_tiers", membershipTiersData)}
+          />
         )}
 
         {activeTab === "promotions" && (
