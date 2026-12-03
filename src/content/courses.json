@@ -12,7 +12,7 @@
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-    "image": "/co-ciba.png",
+        "image": "/co-generic.png",
     "summary": "Master executive business analysis aligned with the IIBA BABOK\u00ae Guide v3.0 and BCS standards. Deliver strategic elicitation, Porter\u2019s Value Chain analysis, RACI governance, BPMN 2.0 process modelling, agile user stories with Gherkin syntax, and defensible financial business cases.",
     "description": "The Executive Certificate in Business Analysis (CIBA) strictly aligns with the approved CIBA Participant Workbook, drawing directly upon the IIBA BABOK\u00ae Guide v3.0 and BCS (The Chartered Institute for IT) professional frameworks. Structured for senior analysts, strategy leads, and enterprise consultants, CIBA delivers comprehensive mastery across the business analysis lifecycle: strategic alignment using Porter\u2019s Value Chain and Five Forces, stakeholder governance with RACI matrices, advanced cognitive-bias-aware elicitation, BPMN 2.0 enterprise process modelling, agile requirements engineering using Gherkin Given-When-Then syntax, and rigorous financial justification (ROI, NPV, and benefits realisation). Across 20 CPD-accredited hours, learners complete 4 core modules and a practical capstone assessment evaluated by seasoned practitioners.",
     "businessCaseIntro": "In 2026, enterprise technology modernisation and digital transformation initiatives are under unprecedented financial and regulatory scrutiny. Organisations cannot afford ambiguous requirements, scope creep, or misaligned technological investments.",
@@ -151,7 +151,83 @@
         "question": "How are assessments graded?",
         "answer": "Your theoretical knowledge is assessed via a 30% online MCQ examination, while your practical applied skills are evaluated through a 70% Capstone deliverable pack reviewed personally by our senior academic and practitioner faculty."
       }
-    ]
+  ,
+    {
+      "slug": "cipcs-certificate-in-clinical-infection-prevention-control",
+      "code": "CIPCS",
+      "title": "CIPCS \u2014 Certificate in Clinical Infection Prevention & Control",
+      "subtitle": "Clinical Governance: Standard Precautions, Outbreak Containment & Antimicrobial Stewardship",
+      "level": "Executive",
+      "duration": "20 Hours (Guided Learning)",
+      "effort": "4-6 weeks self-paced (3-5 hours / week)",
+      "format": "100% Online \u00b7 Self-Paced Modules \u00b7 Clinical Masterclasses \u00b7 1-on-1 Senior Tutor Review",
+      "price": 350,
+      "category": "Executive Certificates",
+      "cpdCredits": 20,
+      "cpdProviderNumber": "788000",
+      "image": "/co-generic.png",
+      "summary": "Master clinical infection prevention and control aligned with the UK National Infection Prevention and Control Manual (NIPCM), Health and Social Care Act, and WHO IPC Core Components.",
+      "description": "The Executive Certificate in Clinical Infection Prevention & Control (CIPCS) provides healthcare leaders, infection control practitioners, and clinical governance officers with authoritative knowledge to implement Standard Precautions, Transmission-Based Precautions, outbreak containment, and antimicrobial stewardship across acute and community settings. Curriculum covers regulatory frameworks, risk assessment, audit-ready governance, and hands-on labs for decontamination and data protection.",
+      "businessCaseIntro": "In 2026, healthcare organisations face heightened statutory inspections, rising antimicrobial resistance, and stringent respiratory pathogen preparedness, demanding robust IPC governance.",
+      "whoIsThisFor": [
+        "Registered Nurses, Midwives & Allied Health Professionals stepping into IPC roles",
+        "Care Home Managers & Directors leading CQC‑compliant infection control",
+        "Clinical Governance, Quality & Risk Officers overseeing patient safety audits",
+        "Dental, Primary Care & Outpatient Leads managing instrument decontamination",
+        "Hospital Operations & Facilities Managers directing clinical waste and hygiene"
+      ],
+      "keyTakeaways": [
+        "Implement and audit all 10 Standard Infection Control Precautions (SICPs) and Transmission‑Based Precautions (TBPs)",
+        "Lead rapid outbreak investigations, contact tracing, and isolation protocols",
+        "Architect defensible decontamination, clinical waste segregation, and terminal cleaning schedules",
+        "Design multimodal hand‑hygiene programmes and antimicrobial stewardship frameworks",
+        "Produce verifiable digital CPD certificates registered with The CPD Group"
+      ],
+      "learningExperience": {
+        "harvardCaseMethod": "Analysis of real‑world hospital outbreak case studies and regulatory enforcement actions.",
+        "handsOnLabs": "Interactive labs covering clinical waste segregation, equipment decontamination, and IPC audit tools.",
+        "tutorSupport": "1‑on‑1 mentorship from senior infection control specialists and clinical governance faculty."
+      },
+      "assessmentBreakdown": {
+        "passRequirement": "70% overall pass mark required for UK CPD certification",
+        "theoryMcq": "30% Theory MCQ Examination – testing IPC frameworks, regulatory statutes, and hygiene standards",
+        "practicalCapstone": "70% Practical Capstone – develop a Healthcare Information Governance & Patient Data Security Deliverable Pack",
+        "description": "Graduates must achieve 70% overall across the MCQ exam and the capstone project to earn the certified credential."
+      },
+      "support": [
+        "1‑on‑1 tutor review and feedback",
+        "Live interactive masterclasses and cohort Q&A",
+        "Healthcare IPC Toolkit (audit checklists, decontamination protocols, hand‑hygiene templates)",
+        "Lifetime access to programme materials and case study repositories",
+        "Dedicated Programme Advisor guidance"
+      ],
+      "assessment": [
+        "Formative knowledge checks after each module",
+        "Timed online MCQ examination (30% weighting)",
+        "Practical Capstone Deliverable Pack (70% weighting)",
+        "Strict 70% combined benchmark for CPD certification"
+      ],
+      "certification": "Executive Certificate in Clinical Infection Prevention & Control (CIPCS) accredited by The CPD Group (Provider No. 788000), carrying 20 CPD Hours / 20 CPD Credits. Includes verifiable digital credential and physical embossed parchment upon request.",
+      "faqs": [
+        {
+          "question": "Is this programme suitable for NHS and private healthcare professionals?",
+          "answer": "Yes. Content covers NHS‑specific governance (Data Security and Protection Toolkit, Caldicott Principles) as well as private sector infection control standards."
+        },
+        {
+          "question": "What is the expected time commitment?",
+          "answer": "The programme comprises 20 guided learning hours, typically completed over 4‑6 weeks with a weekly commitment of 3‑5 hours."
+        },
+        {
+          "question": "Can our hospital enrol a cohort of staff?",
+          "answer": "Yes. Corporate and healthcare cohort packages are available for teams of three or more, including tailored case studies and consolidated invoicing."
+        },
+        {
+          "question": "How and when is the digital certificate delivered?",
+          "answer": "Upon achieving the 70% pass standard, the verifiable digital certificate is issued within 48 hours and is instantly searchable via globalrsd.co.uk/verify."
+        }
+      ]
+    }
+]
   },
   {
     "slug": "caig-certificate-in-ai-governance",
@@ -166,7 +242,7 @@
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-    "image": "/co-caig.png",
+        "image": "/co-generic.png",
     "summary": "Master the legal, operational, and ethical governance of artificial intelligence. Implement the EU AI Act, NIST AI RMF, and ISO/IEC 42001 while driving responsible, high-velocity enterprise innovation.",
     "description": "The Executive Certificate in AI Governance (CAIG) provides corporate leaders, compliance officers, and technology executives with the authoritative framework needed to govern artificial intelligence across modern enterprises. As binding regulatory enforcement under the EU AI Act and UK AI Safety Framework takes hold in 2026, organisations face unprecedented operational, ethical, and legal liability. This 20-CPD-credit executive programme covers algorithmic risk classification, data provenance and copyright in foundation models, bias auditing, shadow AI prevention, and board-level risk reporting. Learn to safeguard your organisation against catastrophic liabilities while unlocking safe, scalable AI-driven productivity.",
     "businessCaseIntro": "In 2026, AI is no longer an unregulated experimental playground. Uncontrolled artificial intelligence deployments expose corporations to multi-million-euro regulatory penalties, intellectual property loss, and catastrophic reputational damage.",
@@ -319,7 +395,7 @@
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-    "image": "/co-ccrm.png",
+        "image": "/co-generic.png",
     "summary": "Quantify enterprise cyber risks in financial terms, build resilient incident response playbooks, and lead executive crisis governance aligned with NIST CSF 2.0, ISO 27001, DORA, and NIS2.",
     "description": "The Executive Certificate in Cybersecurity Risk Management (CCRM) transforms technical security challenges into strategic boardroom risk management. In 2026, global cybercrime losses exceed $10.5 trillion, and regulatory regimes like the EU Digital Operational Resilience Act (DORA), NIS2, and UK Cyber Assessment Framework (CAF) enforce personal liability on corporate directors. Cybersecurity can no longer be quarantined in the IT basement. This 20-CPD-credit programme equips leaders to quantify cyber risk in monetary terms (FAIR methodology), govern third-party supply chain vulnerabilities, orchestrate executive crisis incident response, and direct regulatory notifications under intense operational pressure.",
     "businessCaseIntro": "In 2026, cybersecurity is recognized as an existential enterprise business risk. Leaders who cannot translate threat intelligence into financial exposure leave their organisations vulnerable to catastrophic breach liabilities and regulatory sanctions.",
@@ -472,7 +548,7 @@
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-    "image": "/co-csl.png",
+        "image": "/co-generic.png",
     "summary": "Lead enterprise-wide transformation, align executive stakeholders, and foster adaptive cultures in volatile markets through proven strategic frameworks, change psychology, and execution governance.",
     "description": "The Executive Certificate in Strategic Leadership (CSL) is engineered for ambitious directors, functional heads, and rising C-suite executives tasked with navigating strategic inflection points and large-scale organisational change. Grounded in advanced management research and executive coaching principles, this 20-CPD-credit programme equips leaders to formulate competitive market strategies, dismantle entrenched organisational silos, overcome change resistance, and build high-performing, psychologically safe teams in turbulent operating environments. Master the art of board-level storytelling, dynamic scenario planning, and strategy execution governance.",
     "businessCaseIntro": "In 2026, accelerating technological disruption and macroeconomic volatility demand agile, decisive executive leadership. Traditional hierarchical management models are failing to deliver organizational resilience.",
@@ -625,7 +701,7 @@
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-    "image": "/co-cesg.png",
+        "image": "/co-generic.png",
     "summary": "Formulate auditable corporate sustainability strategies, navigate double materiality, quantify Scope 1-3 carbon emissions, and lead statutory reporting under CSRD, ISSB, and TCFD mandates.",
     "description": "The Executive Certificate in ESG and Corporate Sustainability (CESG) provides senior professionals with the authoritative competencies required to embed sustainability into enterprise strategy and statutory financial disclosures. In 2026, ESG has shifted decisively from public relations philanthropy to binding statutory compliance, investor capital allocation, and enterprise risk management. This 20-CPD-credit executive programme teaches leaders how to conduct double materiality assessments, calculate greenhouse gas (GHG) inventories across Scope 1, 2, and 3, align with ISSB (IFRS S1/S2) and EU CSRD standards, and drive authentic decarbonisation across global supply chains.",
     "businessCaseIntro": "In 2026, mandatory sustainability disclosure frameworks enforce rigorous audit standards globally. Non-compliance risks severe statutory penalties, exclusion from capital markets, and catastrophic greenwashing accusations.",
