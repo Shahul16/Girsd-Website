@@ -14,6 +14,8 @@ export const SITE = {
   shortName: siteJson.shortName || "GIRSD",
   domain: "https://www.globalrsd.co.uk",
   domainDisplay: "www.globalrsd.co.uk",
+  awardsDomain: "awards.globalrsd.co.uk",
+  conferencesDomain: "conferences.globalrsd.co.uk",
   tagline: siteJson.tagline || "Advancing Research. Developing Skills.",
   logoHeader: siteJson.logoHeader || "/logo-header.png",
   logoWhite: siteJson.logoWhite || "/logo-white.png",

@@ -341,7 +341,7 @@ export async function sendNominationEmails(
     </table>
 
     <div style="margin-top:24px;text-align:center">
-      <a href="https://${SITE.domainDisplay}/awards/register?ref=${escapeHtml(nomination.nomination_ref)}" style="display:inline-block;background:#0B192C;color:#DDA853;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:13px;font-weight:700;border:1px solid #DDA853">
+      <a href="https://${SITE.awardsDomain}/register?ref=${escapeHtml(nomination.nomination_ref)}" style="display:inline-block;background:#0B192C;color:#DDA853;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:13px;font-weight:700;border:1px solid #DDA853">
         View Direct Registration Form Link
       </a>
     </div>

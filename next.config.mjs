@@ -96,6 +96,30 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "awards.globalrsd.co.uk",
+          },
+        ],
+        destination: "/awards/:path*",
+      },
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "conferences.globalrsd.co.uk",
+          },
+        ],
+        destination: "/events/conferences/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;
