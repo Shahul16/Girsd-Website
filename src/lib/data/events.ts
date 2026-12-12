@@ -44,7 +44,7 @@ export type Event = {
   tickets: TicketTier[];
   registrationDeadlines?: RegistrationDeadlines;
   agenda: { day: string; items: AgendaItem[] }[];
-  speakers: Speaker[];
+  speakers?: Speaker[];
   image?: string;
 };
 
