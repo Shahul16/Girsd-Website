@@ -97,13 +97,13 @@ h4 {
      Gold hover uses navy text to keep WCAG AA contrast. */
   .btn-gold,
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-navy px-5 py-2.5 font-semibold text-white transition-colors hover:bg-gold hover:text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-5 py-2.5 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-gold hover:text-navy hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
   }
   .btn-navy {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-navy px-5 py-2.5 font-semibold text-white transition-colors hover:bg-navy-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-5 py-2.5 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-navy-light hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-navy bg-white px-5 py-2.5 font-semibold text-navy transition-colors hover:bg-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-navy/25 bg-white px-5 py-2.5 font-semibold text-navy shadow-sm transition-all duration-200 hover:border-navy hover:bg-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2;
   }
 
   .input {
@@ -113,9 +113,9 @@ h4 {
     @apply mb-1.5 block text-sm font-semibold text-navy;
   }
 
-  /* Cards — white, small radius, subtle border, very soft shadow */
+  /* Cards — elevated modern surface */
   .card {
-    @apply rounded-md border border-line bg-white shadow-card transition-shadow hover:shadow-card-hover;
+    @apply rounded-xl border border-slate-200/80 bg-white shadow-card transition-all duration-300 hover:shadow-card-hover;
   }
 
   /* Restrained hover-lift */
@@ -124,7 +124,7 @@ h4 {
   }
   .card-lift:hover {
     transform: translateY(-4px);
-    @apply shadow-card-hover border-navy/20;
+    @apply shadow-xl border-gold/35;
   }
 
   /* Card cover images zoom softly on hover */
