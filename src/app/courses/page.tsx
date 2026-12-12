@@ -85,7 +85,7 @@ export default async function CoursesPage() {
               CPD-Accredited Executive Portfolio
             </span>
             <h2 className="mt-2 font-display text-3xl font-extrabold text-navy sm:text-4xl">
-              Five Critical Disciplines for 2026
+              Five Critical Disciplines for 2027
             </h2>
             <p className="mt-2 text-sm text-slate-600 max-w-2xl">
               Each executive certificate delivers 20 verifiable UK CPD credits under Provider #788000. Assessment requires achieving 70% across a 30% Theory MCQ exam and a 70% practical capstone deliverable.

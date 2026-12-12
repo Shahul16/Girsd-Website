@@ -28,7 +28,7 @@ export default async function HomePage() {
   const currentCourses = Array.isArray(courseContent) ? courseContent as Course[] : courses;
   const services = Array.isArray(heroContent) ? heroContent as HeroSlide[] : [];
   const site = siteContent && typeof siteContent === "object" ? siteContent as typeof SITE : SITE;
-  const upcoming = currentEvents.find((e) => e.slug === "icmdr-2026") ??
+  const upcoming =
     currentEvents.filter((e) => new Date(e.date) > new Date()).sort((a, b) => +new Date(a.date) - +new Date(b.date))[0] ??
     currentEvents[0] ?? nextEvent();
   const featuredCourses = currentCourses.slice(0, 3);
@@ -80,7 +80,7 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-20">
         <Reveal className="text-center">
           <h2 className="flourish font-display text-3xl font-bold sm:text-4xl">What We Do</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-justify text-slate-600">
+          <p className="mx-auto mt-4 max-w-2xl text-center text-slate-600">
             Seven programmes, one purpose: connecting rigorous research with
             practical capability for academics, students and industry.
           </p>
@@ -88,16 +88,16 @@ export default async function HomePage() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={i * 80}>
-              <Link href={s.href} className="card card-lift group block h-full p-6">
-                <span className="inline-flex rounded-lg bg-navy p-3 text-gold transition group-hover:bg-gold group-hover:text-navy">
+              <Link href={s.href} className="card card-lift group flex h-full flex-col p-6">
+                <span className="inline-flex w-fit rounded-lg bg-navy p-3 text-gold transition group-hover:bg-gold group-hover:text-navy">
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d={s.icon} />
                   </svg>
                 </span>
                 <h3 className="mt-4 font-display text-xl font-bold">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.description}</p>
-                <span className="mt-4 inline-block text-sm font-semibold text-gold-dark group-hover:underline">
-                  Learn more
+                <span className="mt-auto pt-4 inline-block text-sm font-semibold text-gold-dark group-hover:underline">
+                  Learn more →
                 </span>
               </Link>
             </Reveal>
@@ -133,16 +133,18 @@ export default async function HomePage() {
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {featuredCourses.map((c, i) => (
             <Reveal key={c.slug} delay={i * 100}>
-              <Link href={`/courses/${c.slug}`} className="card card-lift group block h-full overflow-hidden">
-                <div className="img-zoom h-40">
+              <Link href={`/courses/${c.slug}`} className="card card-lift group flex h-full flex-col overflow-hidden">
+                <div className="img-zoom h-40 shrink-0">
                   <img src={c.image ?? courseImage(c.category)} alt="" loading="lazy" width={500} height={300} className="w-full h-full object-cover" />
                 </div>
-                <div className="p-6">
+                <div className="flex flex-1 flex-col p-6">
                 <p className="text-xs font-semibold uppercase tracking-widest text-gold-dark">{c.category} · {c.level}</p>
                 <h3 className="mt-3 font-display text-xl font-bold group-hover:text-gold-dark">{c.title}</h3>
                 <p className="mt-2 line-clamp-3 text-sm text-slate-600">{c.summary}</p>
-                <p className="mt-4 text-sm text-slate-500">{c.duration} · {c.effort}</p>
-                <p className="mt-1 font-display text-lg font-bold text-navy">£{c.price}</p>
+                <div className="mt-auto pt-4">
+                  <p className="text-sm text-slate-500">{c.duration} · {c.effort}</p>
+                  <p className="mt-1 font-display text-lg font-bold text-navy">£{c.price}</p>
+                </div>
                 </div>
               </Link>
             </Reveal>

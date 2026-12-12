@@ -160,7 +160,7 @@ export default function AwardRegisterSuccessPage() {
   return (
     <>
       <PageHero
-        eyebrow="GIRSD Global Awards 2026"
+        eyebrow="GIRSD Global Awards 2027"
         title="Award Registration Status"
         intro="Your payment and award registration are verified before confirmation is shown."
       />

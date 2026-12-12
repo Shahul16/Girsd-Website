@@ -1416,7 +1416,7 @@ export default function DashboardPage() {
             {activeTab === "awards" && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-navy">GIRSD Global Awards 2026</h2>
+                  <h2 className="font-display text-xl font-bold text-navy">GIRSD Global Awards 2027</h2>
                   <p className="text-xs text-slate-500 mt-0.5">Nominate exceptional researchers, faculty innovators, and emerging scholars.</p>
                 </div>
 

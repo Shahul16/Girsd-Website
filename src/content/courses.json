@@ -2,19 +2,19 @@
   {
     "slug": "ciba-certificate-in-business-analysis",
     "code": "CIBA",
-    "title": "CIBA \u2014 Certificate in Business Analysis",
+    "title": "CIBA — Certificate in Business Analysis",
     "subtitle": "Strategic Business Analysis: Requirements Elicitation and Solution Design",
     "level": "Executive",
     "duration": "20 Hours (20 CPD Credits)",
-    "effort": "4\u20136 weeks self-paced (3\u20135 hours / week)",
-    "format": "100% Online \u00b7 Self-Paced Modules \u00b7 Executive Masterclasses \u00b7 1-on-1 Senior Tutor Review",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · Executive Masterclasses · 1-on-1 Senior Tutor Review",
     "price": 350,
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-        "image": "/co-generic.png",
-    "summary": "Master executive business analysis aligned with the IIBA BABOK\u00ae Guide v3.0 and BCS standards. Deliver strategic elicitation, Porter\u2019s Value Chain analysis, RACI governance, BPMN 2.0 process modelling, agile user stories with Gherkin syntax, and defensible financial business cases.",
-    "description": "The Executive Certificate in Business Analysis (CIBA) strictly aligns with the approved CIBA Participant Workbook, drawing directly upon the IIBA BABOK\u00ae Guide v3.0 and BCS (The Chartered Institute for IT) professional frameworks. Structured for senior analysts, strategy leads, and enterprise consultants, CIBA delivers comprehensive mastery across the business analysis lifecycle: strategic alignment using Porter\u2019s Value Chain and Five Forces, stakeholder governance with RACI matrices, advanced cognitive-bias-aware elicitation, BPMN 2.0 enterprise process modelling, agile requirements engineering using Gherkin Given-When-Then syntax, and rigorous financial justification (ROI, NPV, and benefits realisation). Across 20 CPD-accredited hours, learners complete 4 core modules and a practical capstone assessment evaluated by seasoned practitioners.",
+    "image": "/co-generic.png",
+    "summary": "Master executive business analysis aligned with the IIBA BABOK® Guide v3.0 and BCS standards. Deliver strategic elicitation, Porter’s Value Chain analysis, RACI governance, BPMN 2.0 process modelling, agile user stories with Gherkin syntax, and defensible financial business cases.",
+    "description": "The Executive Certificate in Business Analysis (CIBA) strictly aligns with the approved CIBA Participant Workbook, drawing directly upon the IIBA BABOK® Guide v3.0 and BCS (The Chartered Institute for IT) professional frameworks. Structured for senior analysts, strategy leads, and enterprise consultants, CIBA delivers comprehensive mastery across the business analysis lifecycle: strategic alignment using Porter’s Value Chain and Five Forces, stakeholder governance with RACI matrices, advanced cognitive-bias-aware elicitation, BPMN 2.0 enterprise process modelling, agile requirements engineering using Gherkin Given-When-Then syntax, and rigorous financial justification (ROI, NPV, and benefits realisation). Across 20 CPD-accredited hours, learners complete 4 core modules and a practical capstone assessment evaluated by seasoned practitioners.",
     "businessCaseIntro": "In 2026, enterprise technology modernisation and digital transformation initiatives are under unprecedented financial and regulatory scrutiny. Organisations cannot afford ambiguous requirements, scope creep, or misaligned technological investments.",
     "businessCase": [
       {
@@ -28,7 +28,7 @@
         "detail": "Of Chief Information Officers and enterprise leaders rank strategic business analysis as a top-3 competitive competency in high-stakes technology modernisation."
       },
       {
-        "stat": "\u00a368,500+",
+        "stat": "£68,500+",
         "label": "Market Benchmark",
         "detail": "Median benchmark salary in the UK for senior business analysts and strategy consultants holding accredited CPD executive credentials."
       }
@@ -49,10 +49,10 @@
     ],
     "syllabus": [
       {
-        "module": "Module 1 \u2014 Strategic Context, Business Architecture & Requirements Elicitation",
-        "subtitle": "BABOK\u00ae v3.0 Knowledge Areas, Porter's Value Chain & Stakeholder RACI",
+        "module": "Module 1 — Strategic Context, Business Architecture & Requirements Elicitation",
+        "subtitle": "BABOK® v3.0 Knowledge Areas, Porter's Value Chain & Stakeholder RACI",
         "topics": [
-          "BABOK\u00ae Guide v3.0 foundational knowledge areas and BCS business analysis standards",
+          "BABOK® Guide v3.0 foundational knowledge areas and BCS business analysis standards",
           "Strategic alignment: Porter's Value Chain, Porter's Five Forces, and PESTLE analysis",
           "Stakeholder political mapping, RACI matrix formulation, and executive influence",
           "Advanced elicitation workshops, cognitive bias mitigation, and consensus building",
@@ -61,7 +61,7 @@
         "caseStudy": "Harvard Business Case: Tier-1 Bank Core Banking Platform Transformation"
       },
       {
-        "module": "Module 2 \u2014 Enterprise Process Architecture & BPMN 2.0 Modelling",
+        "module": "Module 2 — Enterprise Process Architecture & BPMN 2.0 Modelling",
         "subtitle": "Mapping As-Is vs. To-Be Operating Models with Precision",
         "topics": [
           "BPMN 2.0 notation standards: events, gateways, pools, lanes, and message flows",
@@ -72,7 +72,7 @@
         "caseStudy": "Hands-on Lab: Multinational Logistics Order-to-Cash Workflow Re-engineering"
       },
       {
-        "module": "Module 3 \u2014 Agile Requirements Engineering, User Stories & Solution Architecture",
+        "module": "Module 3 — Agile Requirements Engineering, User Stories & Solution Architecture",
         "subtitle": "BCS Requirements Standards, Gherkin Syntax & Traceability",
         "topics": [
           "Deconstructing epics into agile user stories with Gherkin syntax (Given-When-Then)",
@@ -83,7 +83,7 @@
         "caseStudy": "Harvard Business Case: HealthTech Cloud Migration & Regulatory Compliance Architecture"
       },
       {
-        "module": "Module 4 \u2014 Financial Business Cases, Vendor Selection & Benefit Governance",
+        "module": "Module 4 — Financial Business Cases, Vendor Selection & Benefit Governance",
         "subtitle": "Financial Modelling, Procurement RFP Scoring & Benefits Realisation",
         "topics": [
           "Quantitative financial business cases: CapEx vs. OpEx, Net Present Value (NPV), and ROI",
@@ -94,7 +94,7 @@
         "caseStudy": "Executive Simulation: Multi-Vendor ERP Replacement Procurement Defense"
       },
       {
-        "module": "Module 5 \u2014 Practical Capstone Assessment",
+        "module": "Module 5 — Practical Capstone Assessment",
         "subtitle": "Comprehensive Strategic Business Analysis Deliverable Pack & Blueprint",
         "topics": [
           "Formulation of an authentic, boardroom-ready Business Analysis Deliverable Pack",
@@ -112,8 +112,8 @@
     },
     "assessmentBreakdown": {
       "passRequirement": "70% overall pass mark required for UK CPD certification",
-      "theoryMcq": "30% Theory MCQ Examination \u2014 timed online examination evaluating core frameworks, BPMN syntax, and elicitation methodology",
-      "practicalCapstone": "70% Practical Capstone Project \u2014 submission of a boardroom-ready Business Analysis Deliverable Pack and Financial Justification",
+      "theoryMcq": "30% Theory MCQ Examination — timed online examination evaluating core frameworks, BPMN syntax, and elicitation methodology",
+      "practicalCapstone": "70% Practical Capstone Project — submission of a boardroom-ready Business Analysis Deliverable Pack and Financial Justification",
       "description": "To maintain uncompromising academic and professional standards, candidates must achieve a combined score of at least 70% across both the theoretical examination and the practical capstone dossier."
     },
     "support": [
@@ -150,99 +150,98 @@
       {
         "question": "How are assessments graded?",
         "answer": "Your theoretical knowledge is assessed via a 30% online MCQ examination, while your practical applied skills are evaluated through a 70% Capstone deliverable pack reviewed personally by our senior academic and practitioner faculty."
+      },
+      {
+        "slug": "cipcs-certificate-in-clinical-infection-prevention-control",
+        "code": "CIPCS",
+        "title": "CIPCS — Certificate in Clinical Infection Prevention & Control",
+        "subtitle": "Clinical Governance: Standard Precautions, Outbreak Containment & Antimicrobial Stewardship",
+        "level": "Executive",
+        "duration": "20 Hours (Guided Learning)",
+        "effort": "4-6 weeks self-paced (3-5 hours / week)",
+        "format": "100% Online · Self-Paced Modules · Clinical Masterclasses · 1-on-1 Senior Tutor Review",
+        "price": 350,
+        "category": "Executive Certificates",
+        "cpdCredits": 20,
+        "cpdProviderNumber": "788000",
+        "image": "/co-generic.png",
+        "summary": "Master clinical infection prevention and control aligned with the UK National Infection Prevention and Control Manual (NIPCM), Health and Social Care Act, and WHO IPC Core Components.",
+        "description": "The Executive Certificate in Clinical Infection Prevention & Control (CIPCS) provides healthcare leaders, infection control practitioners, and clinical governance officers with authoritative knowledge to implement Standard Precautions, Transmission-Based Precautions, outbreak containment, and antimicrobial stewardship across acute and community settings. Curriculum covers regulatory frameworks, risk assessment, audit-ready governance, and hands-on labs for decontamination and data protection.",
+        "businessCaseIntro": "In 2026, healthcare organisations face heightened statutory inspections, rising antimicrobial resistance, and stringent respiratory pathogen preparedness, demanding robust IPC governance.",
+        "whoIsThisFor": [
+          "Registered Nurses, Midwives & Allied Health Professionals stepping into IPC roles",
+          "Care Home Managers & Directors leading CQC‑compliant infection control",
+          "Clinical Governance, Quality & Risk Officers overseeing patient safety audits",
+          "Dental, Primary Care & Outpatient Leads managing instrument decontamination",
+          "Hospital Operations & Facilities Managers directing clinical waste and hygiene"
+        ],
+        "keyTakeaways": [
+          "Implement and audit all 10 Standard Infection Control Precautions (SICPs) and Transmission‑Based Precautions (TBPs)",
+          "Lead rapid outbreak investigations, contact tracing, and isolation protocols",
+          "Architect defensible decontamination, clinical waste segregation, and terminal cleaning schedules",
+          "Design multimodal hand‑hygiene programmes and antimicrobial stewardship frameworks",
+          "Produce verifiable digital CPD certificates registered with The CPD Group"
+        ],
+        "learningExperience": {
+          "harvardCaseMethod": "Analysis of real‑world hospital outbreak case studies and regulatory enforcement actions.",
+          "handsOnLabs": "Interactive labs covering clinical waste segregation, equipment decontamination, and IPC audit tools.",
+          "tutorSupport": "1‑on‑1 mentorship from senior infection control specialists and clinical governance faculty."
+        },
+        "assessmentBreakdown": {
+          "passRequirement": "70% overall pass mark required for UK CPD certification",
+          "theoryMcq": "30% Theory MCQ Examination – testing IPC frameworks, regulatory statutes, and hygiene standards",
+          "practicalCapstone": "70% Practical Capstone – develop a Healthcare Information Governance & Patient Data Security Deliverable Pack",
+          "description": "Graduates must achieve 70% overall across the MCQ exam and the capstone project to earn the certified credential."
+        },
+        "support": [
+          "1‑on‑1 tutor review and feedback",
+          "Live interactive masterclasses and cohort Q&A",
+          "Healthcare IPC Toolkit (audit checklists, decontamination protocols, hand‑hygiene templates)",
+          "Lifetime access to programme materials and case study repositories",
+          "Dedicated Programme Advisor guidance"
+        ],
+        "assessment": [
+          "Formative knowledge checks after each module",
+          "Timed online MCQ examination (30% weighting)",
+          "Practical Capstone Deliverable Pack (70% weighting)",
+          "Strict 70% combined benchmark for CPD certification"
+        ],
+        "certification": "Executive Certificate in Clinical Infection Prevention & Control (CIPCS) accredited by The CPD Group (Provider No. 788000), carrying 20 CPD Hours / 20 CPD Credits. Includes verifiable digital credential and physical embossed parchment upon request.",
+        "faqs": [
+          {
+            "question": "Is this programme suitable for NHS and private healthcare professionals?",
+            "answer": "Yes. Content covers NHS‑specific governance (Data Security and Protection Toolkit, Caldicott Principles) as well as private sector infection control standards."
+          },
+          {
+            "question": "What is the expected time commitment?",
+            "answer": "The programme comprises 20 guided learning hours, typically completed over 4‑6 weeks with a weekly commitment of 3‑5 hours."
+          },
+          {
+            "question": "Can our hospital enrol a cohort of staff?",
+            "answer": "Yes. Corporate and healthcare cohort packages are available for teams of three or more, including tailored case studies and consolidated invoicing."
+          },
+          {
+            "question": "How and when is the digital certificate delivered?",
+            "answer": "Upon achieving the 70% pass standard, the verifiable digital certificate is issued within 48 hours and is instantly searchable via globalrsd.co.uk/verify."
+          }
+        ]
       }
-  ,
-    {
-      "slug": "cipcs-certificate-in-clinical-infection-prevention-control",
-      "code": "CIPCS",
-      "title": "CIPCS \u2014 Certificate in Clinical Infection Prevention & Control",
-      "subtitle": "Clinical Governance: Standard Precautions, Outbreak Containment & Antimicrobial Stewardship",
-      "level": "Executive",
-      "duration": "20 Hours (Guided Learning)",
-      "effort": "4-6 weeks self-paced (3-5 hours / week)",
-      "format": "100% Online \u00b7 Self-Paced Modules \u00b7 Clinical Masterclasses \u00b7 1-on-1 Senior Tutor Review",
-      "price": 350,
-      "category": "Executive Certificates",
-      "cpdCredits": 20,
-      "cpdProviderNumber": "788000",
-      "image": "/co-generic.png",
-      "summary": "Master clinical infection prevention and control aligned with the UK National Infection Prevention and Control Manual (NIPCM), Health and Social Care Act, and WHO IPC Core Components.",
-      "description": "The Executive Certificate in Clinical Infection Prevention & Control (CIPCS) provides healthcare leaders, infection control practitioners, and clinical governance officers with authoritative knowledge to implement Standard Precautions, Transmission-Based Precautions, outbreak containment, and antimicrobial stewardship across acute and community settings. Curriculum covers regulatory frameworks, risk assessment, audit-ready governance, and hands-on labs for decontamination and data protection.",
-      "businessCaseIntro": "In 2026, healthcare organisations face heightened statutory inspections, rising antimicrobial resistance, and stringent respiratory pathogen preparedness, demanding robust IPC governance.",
-      "whoIsThisFor": [
-        "Registered Nurses, Midwives & Allied Health Professionals stepping into IPC roles",
-        "Care Home Managers & Directors leading CQC‑compliant infection control",
-        "Clinical Governance, Quality & Risk Officers overseeing patient safety audits",
-        "Dental, Primary Care & Outpatient Leads managing instrument decontamination",
-        "Hospital Operations & Facilities Managers directing clinical waste and hygiene"
-      ],
-      "keyTakeaways": [
-        "Implement and audit all 10 Standard Infection Control Precautions (SICPs) and Transmission‑Based Precautions (TBPs)",
-        "Lead rapid outbreak investigations, contact tracing, and isolation protocols",
-        "Architect defensible decontamination, clinical waste segregation, and terminal cleaning schedules",
-        "Design multimodal hand‑hygiene programmes and antimicrobial stewardship frameworks",
-        "Produce verifiable digital CPD certificates registered with The CPD Group"
-      ],
-      "learningExperience": {
-        "harvardCaseMethod": "Analysis of real‑world hospital outbreak case studies and regulatory enforcement actions.",
-        "handsOnLabs": "Interactive labs covering clinical waste segregation, equipment decontamination, and IPC audit tools.",
-        "tutorSupport": "1‑on‑1 mentorship from senior infection control specialists and clinical governance faculty."
-      },
-      "assessmentBreakdown": {
-        "passRequirement": "70% overall pass mark required for UK CPD certification",
-        "theoryMcq": "30% Theory MCQ Examination – testing IPC frameworks, regulatory statutes, and hygiene standards",
-        "practicalCapstone": "70% Practical Capstone – develop a Healthcare Information Governance & Patient Data Security Deliverable Pack",
-        "description": "Graduates must achieve 70% overall across the MCQ exam and the capstone project to earn the certified credential."
-      },
-      "support": [
-        "1‑on‑1 tutor review and feedback",
-        "Live interactive masterclasses and cohort Q&A",
-        "Healthcare IPC Toolkit (audit checklists, decontamination protocols, hand‑hygiene templates)",
-        "Lifetime access to programme materials and case study repositories",
-        "Dedicated Programme Advisor guidance"
-      ],
-      "assessment": [
-        "Formative knowledge checks after each module",
-        "Timed online MCQ examination (30% weighting)",
-        "Practical Capstone Deliverable Pack (70% weighting)",
-        "Strict 70% combined benchmark for CPD certification"
-      ],
-      "certification": "Executive Certificate in Clinical Infection Prevention & Control (CIPCS) accredited by The CPD Group (Provider No. 788000), carrying 20 CPD Hours / 20 CPD Credits. Includes verifiable digital credential and physical embossed parchment upon request.",
-      "faqs": [
-        {
-          "question": "Is this programme suitable for NHS and private healthcare professionals?",
-          "answer": "Yes. Content covers NHS‑specific governance (Data Security and Protection Toolkit, Caldicott Principles) as well as private sector infection control standards."
-        },
-        {
-          "question": "What is the expected time commitment?",
-          "answer": "The programme comprises 20 guided learning hours, typically completed over 4‑6 weeks with a weekly commitment of 3‑5 hours."
-        },
-        {
-          "question": "Can our hospital enrol a cohort of staff?",
-          "answer": "Yes. Corporate and healthcare cohort packages are available for teams of three or more, including tailored case studies and consolidated invoicing."
-        },
-        {
-          "question": "How and when is the digital certificate delivered?",
-          "answer": "Upon achieving the 70% pass standard, the verifiable digital certificate is issued within 48 hours and is instantly searchable via globalrsd.co.uk/verify."
-        }
-      ]
-    }
-]
+    ]
   },
   {
     "slug": "caig-certificate-in-ai-governance",
     "code": "CAIG",
-    "title": "CAIG \u2014 Certificate in AI Governance",
+    "title": "CAIG — Certificate in AI Governance",
     "subtitle": "AI Governance: Risk Management and Responsible Practice",
     "level": "Executive",
     "duration": "20 Hours (20 CPD Credits)",
-    "effort": "4\u20136 weeks self-paced (3\u20135 hours / week)",
-    "format": "100% Online \u00b7 Self-Paced Modules \u00b7 Executive Masterclasses \u00b7 1-on-1 Senior Tutor Review",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · Executive Masterclasses · 1-on-1 Senior Tutor Review",
     "price": 495,
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-        "image": "/co-generic.png",
+    "image": "/co-generic.png",
     "summary": "Master the legal, operational, and ethical governance of artificial intelligence. Implement the EU AI Act, NIST AI RMF, and ISO/IEC 42001 while driving responsible, high-velocity enterprise innovation.",
     "description": "The Executive Certificate in AI Governance (CAIG) provides corporate leaders, compliance officers, and technology executives with the authoritative framework needed to govern artificial intelligence across modern enterprises. As binding regulatory enforcement under the EU AI Act and UK AI Safety Framework takes hold in 2026, organisations face unprecedented operational, ethical, and legal liability. This 20-CPD-credit executive programme covers algorithmic risk classification, data provenance and copyright in foundation models, bias auditing, shadow AI prevention, and board-level risk reporting. Learn to safeguard your organisation against catastrophic liabilities while unlocking safe, scalable AI-driven productivity.",
     "businessCaseIntro": "In 2026, AI is no longer an unregulated experimental playground. Uncontrolled artificial intelligence deployments expose corporations to multi-million-euro regulatory penalties, intellectual property loss, and catastrophic reputational damage.",
@@ -279,18 +278,18 @@
     ],
     "syllabus": [
       {
-        "module": "Module 1 \u2014 The Global AI Regulatory Landscape & Statutory Mandates",
+        "module": "Module 1 — The Global AI Regulatory Landscape & Statutory Mandates",
         "subtitle": "Navigating the EU AI Act, UK Regulatory Stance, and Global Treaties",
         "topics": [
           "EU AI Act enforcement: prohibited practices, high-risk systems, and transparency obligations",
           "UK pro-innovation regulatory framework, US Executive Orders, and ISO/IEC 42001 certification",
-          "Liability frameworks: corporate director responsibilities, statutory fines (up to \u20ac35m or 7% of turnover)",
+          "Liability frameworks: corporate director responsibilities, statutory fines (up to €35m or 7% of turnover)",
           "Harvard Case Analysis: Global Financial Insurer Fined for Unaudited Machine Learning Underwriting"
         ],
         "caseStudy": "Harvard Business Case: Algorithmic Discrimination Sanctions in Consumer Credit"
       },
       {
-        "module": "Module 2 \u2014 AI Risk Identification & NIST AI RMF Operationalisation",
+        "module": "Module 2 — AI Risk Identification & NIST AI RMF Operationalisation",
         "subtitle": "Taxonomy of Modern AI Vulnerabilities and Systemic Threats",
         "topics": [
           "NIST AI Risk Management Framework 1.0: Map, Measure, Manage, and Govern functions",
@@ -301,7 +300,7 @@
         "caseStudy": "Hands-on Lab: Constructing a Comprehensive Enterprise AI Risk Register"
       },
       {
-        "module": "Module 3 \u2014 Algorithmic Bias, Explainability & Privacy Governance",
+        "module": "Module 3 — Algorithmic Bias, Explainability & Privacy Governance",
         "subtitle": "Auditing Datasets, Model Transparency, and IP Integrity",
         "topics": [
           "Auditing training datasets for historical bias, demographic skew, and unrepresentative sampling",
@@ -312,7 +311,7 @@
         "caseStudy": "Harvard Business Case: Deep Learning Diagnostic Tool Bias Rectification"
       },
       {
-        "module": "Module 4 \u2014 Enterprise AI Governance Operating Models & Board Reporting",
+        "module": "Module 4 — Enterprise AI Governance Operating Models & Board Reporting",
         "subtitle": "Architecting Responsible AI Committees, Metrics, and Third-Party Oversight",
         "topics": [
           "Structuring the AI Ethics Committee: multidisciplinary charters, escalation protocols, and veto power",
@@ -323,7 +322,7 @@
         "caseStudy": "Executive Simulation: Emergency Board Committee on GenAI Intellectual Property Exposure"
       },
       {
-        "module": "Module 5 \u2014 Executive Practical Capstone Project",
+        "module": "Module 5 — Executive Practical Capstone Project",
         "subtitle": "Comprehensive Enterprise AI Governance Charter & Audit Dossier",
         "topics": [
           "Production of an exhaustive Enterprise AI Governance Charter for a high-risk AI deployment",
@@ -341,8 +340,8 @@
     },
     "assessmentBreakdown": {
       "passRequirement": "70% overall pass mark required for UK CPD certification",
-      "theoryMcq": "30% Theory MCQ Examination \u2014 testing global regulatory statutes, risk tiering, ISO/IEC 42001, and algorithmic bias metrics",
-      "practicalCapstone": "70% Practical Capstone Project \u2014 delivery of a comprehensive Enterprise AI Governance Charter, Risk Assessment, and Audit Plan",
+      "theoryMcq": "30% Theory MCQ Examination — testing global regulatory statutes, risk tiering, ISO/IEC 42001, and algorithmic bias metrics",
+      "practicalCapstone": "70% Practical Capstone Project — delivery of a comprehensive Enterprise AI Governance Charter, Risk Assessment, and Audit Plan",
       "description": "Graduation requires demonstrating both conceptual mastery via the 30% examination and executive operational competence through the 70% Capstone submission."
     },
     "support": [
@@ -385,17 +384,17 @@
   {
     "slug": "ccrm-certificate-in-cybersecurity-risk-management",
     "code": "CCRM",
-    "title": "CCRM \u2014 Certificate in Cybersecurity Risk Management",
+    "title": "CCRM — Certificate in Cybersecurity Risk Management",
     "subtitle": "Cybersecurity Risk Management: Assessment and Incident Response",
     "level": "Executive",
     "duration": "20 Hours (20 CPD Credits)",
-    "effort": "4\u20136 weeks self-paced (3\u20135 hours / week)",
-    "format": "100% Online \u00b7 Self-Paced Modules \u00b7 Executive Masterclasses \u00b7 1-on-1 Senior Tutor Review",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · Executive Masterclasses · 1-on-1 Senior Tutor Review",
     "price": 465,
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-        "image": "/co-generic.png",
+    "image": "/co-generic.png",
     "summary": "Quantify enterprise cyber risks in financial terms, build resilient incident response playbooks, and lead executive crisis governance aligned with NIST CSF 2.0, ISO 27001, DORA, and NIS2.",
     "description": "The Executive Certificate in Cybersecurity Risk Management (CCRM) transforms technical security challenges into strategic boardroom risk management. In 2026, global cybercrime losses exceed $10.5 trillion, and regulatory regimes like the EU Digital Operational Resilience Act (DORA), NIS2, and UK Cyber Assessment Framework (CAF) enforce personal liability on corporate directors. Cybersecurity can no longer be quarantined in the IT basement. This 20-CPD-credit programme equips leaders to quantify cyber risk in monetary terms (FAIR methodology), govern third-party supply chain vulnerabilities, orchestrate executive crisis incident response, and direct regulatory notifications under intense operational pressure.",
     "businessCaseIntro": "In 2026, cybersecurity is recognized as an existential enterprise business risk. Leaders who cannot translate threat intelligence into financial exposure leave their organisations vulnerable to catastrophic breach liabilities and regulatory sanctions.",
@@ -403,7 +402,7 @@
       {
         "stat": "$10.5T",
         "label": "Global Cybercrime Cost",
-        "detail": "Projected annual global cost of cybercrime damages in 2026, with the average enterprise breach recovery costing \u00a33.2 million (Cybersecurity Ventures)."
+        "detail": "Projected annual global cost of cybercrime damages in 2026, with the average enterprise breach recovery costing £3.2 million (Cybersecurity Ventures)."
       },
       {
         "stat": "68%",
@@ -432,7 +431,7 @@
     ],
     "syllabus": [
       {
-        "module": "Module 1 \u2014 The Modern Threat Landscape & Regulatory Accountability",
+        "module": "Module 1 — The Modern Threat Landscape & Regulatory Accountability",
         "subtitle": "Nation-State Actors, Ransomware Syndicates, and Legal Mandates",
         "topics": [
           "The modern cyber threat landscape: ransomware-as-a-service, supply-chain attacks, and insider threats",
@@ -443,7 +442,7 @@
         "caseStudy": "Harvard Business Case: Critical Infrastructure Ransomware Crisis and Executive Strategy"
       },
       {
-        "module": "Module 2 \u2014 Quantitative Cyber Risk Assessment & Threat Modelling",
+        "module": "Module 2 — Quantitative Cyber Risk Assessment & Threat Modelling",
         "subtitle": "Moving from Heatmaps to Probabilistic Financial Loss Models",
         "topics": [
           "Deficiencies of qualitative heatmaps and introduction to Factor Analysis of Information Risk (FAIR)",
@@ -454,7 +453,7 @@
         "caseStudy": "Hands-on Lab: Quantifying Annualised Loss Expectancy (ALE) for an Enterprise Asset"
       },
       {
-        "module": "Module 3 \u2014 Third-Party Vendor & Supply-Chain Risk Governance",
+        "module": "Module 3 — Third-Party Vendor & Supply-Chain Risk Governance",
         "subtitle": "Auditing Ecosystem Risk and Contractual Hardening",
         "topics": [
           "Evaluating third-party risk: SOC 2 Type II reports, ISO 27001 annexes, and questionnaire fatigue",
@@ -465,7 +464,7 @@
         "caseStudy": "Harvard Business Case: Tier-1 Supplier Compromise and Collateral Damage Control"
       },
       {
-        "module": "Module 4 \u2014 Incident Response Orchestration & Crisis Management",
+        "module": "Module 4 — Incident Response Orchestration & Crisis Management",
         "subtitle": "Leading Executive War-Rooms and Regulatory Communications",
         "topics": [
           "Computer Security Incident Response Teams (CSIRT): roles, escalations, and chain of custody",
@@ -476,7 +475,7 @@
         "caseStudy": "Executive Simulation: 72-Hour Live Tabletop Breach Notification Exercise"
       },
       {
-        "module": "Module 5 \u2014 Executive Practical Capstone Project",
+        "module": "Module 5 — Executive Practical Capstone Project",
         "subtitle": "Enterprise Cyber Risk Assessment & Executive Incident Playbook",
         "topics": [
           "Development of an end-to-end Enterprise Cyber Risk Assessment and financial loss quantification report",
@@ -494,8 +493,8 @@
     },
     "assessmentBreakdown": {
       "passRequirement": "70% overall pass mark required for UK CPD certification",
-      "theoryMcq": "30% Theory MCQ Examination \u2014 covering NIST CSF 2.0, FAIR mathematics, ISO 27001, and regulatory reporting mandates",
-      "practicalCapstone": "70% Practical Capstone Project \u2014 submission of a quantified Enterprise Cyber Risk Assessment and Incident Response Playbook",
+      "theoryMcq": "30% Theory MCQ Examination — covering NIST CSF 2.0, FAIR mathematics, ISO 27001, and regulatory reporting mandates",
+      "practicalCapstone": "70% Practical Capstone Project — submission of a quantified Enterprise Cyber Risk Assessment and Incident Response Playbook",
       "description": "Candidates must achieve a 70% overall benchmark to demonstrate both theoretical governance competence and executive crisis execution capability."
     },
     "support": [
@@ -538,17 +537,17 @@
   {
     "slug": "csl-certificate-in-strategic-leadership",
     "code": "CSL",
-    "title": "CSL \u2014 Certificate in Strategic Leadership",
+    "title": "CSL — Certificate in Strategic Leadership",
     "subtitle": "Strategic Leadership: Driving Organisational Change and Performance",
     "level": "Executive",
     "duration": "20 Hours (20 CPD Credits)",
-    "effort": "4\u20136 weeks self-paced (3\u20135 hours / week)",
-    "format": "100% Online \u00b7 Self-Paced Modules \u00b7 Executive Masterclasses \u00b7 1-on-1 Senior Tutor Review",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · Executive Masterclasses · 1-on-1 Senior Tutor Review",
     "price": 545,
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-        "image": "/co-generic.png",
+    "image": "/co-generic.png",
     "summary": "Lead enterprise-wide transformation, align executive stakeholders, and foster adaptive cultures in volatile markets through proven strategic frameworks, change psychology, and execution governance.",
     "description": "The Executive Certificate in Strategic Leadership (CSL) is engineered for ambitious directors, functional heads, and rising C-suite executives tasked with navigating strategic inflection points and large-scale organisational change. Grounded in advanced management research and executive coaching principles, this 20-CPD-credit programme equips leaders to formulate competitive market strategies, dismantle entrenched organisational silos, overcome change resistance, and build high-performing, psychologically safe teams in turbulent operating environments. Master the art of board-level storytelling, dynamic scenario planning, and strategy execution governance.",
     "businessCaseIntro": "In 2026, accelerating technological disruption and macroeconomic volatility demand agile, decisive executive leadership. Traditional hierarchical management models are failing to deliver organizational resilience.",
@@ -578,14 +577,14 @@
     ],
     "keyTakeaways": [
       "Synthesise complex market signals into high-clarity competitive strategies using dynamic scenario planning",
-      "Apply Kotter\u2019s 8-Step Model and ADKAR methodologies to dismantle organizational resistance to change",
+      "Apply Kotter’s 8-Step Model and ADKAR methodologies to dismantle organizational resistance to change",
       "Architect high-trust psychological safety and radical accountability within executive leadership teams",
       "Master high-stakes stakeholder influence, executive boardroom presence, and corporate storytelling",
       "Establish Balanced Scorecard and OKR cascades that connect overarching corporate vision to frontline execution"
     ],
     "syllabus": [
       {
-        "module": "Module 1 \u2014 Strategic Thinking & Competitive Positioning",
+        "module": "Module 1 — Strategic Thinking & Competitive Positioning",
         "subtitle": "Formulating Strategy Under Extreme Market Volatility",
         "topics": [
           "Strategic foresight: scenario planning, war-gaming, and weak signal detection in market trends",
@@ -596,29 +595,29 @@
         "caseStudy": "Harvard Business Case: Industrial Conglomerate Strategic Transformation Pivot"
       },
       {
-        "module": "Module 2 \u2014 The Psychology of Organisational Change",
+        "module": "Module 2 — The Psychology of Organisational Change",
         "subtitle": "Overcoming Cultural Inertia and Sustaining Momentum",
         "topics": [
           "Diagnosing systemic resistance: cognitive biases, status-quo bias, and loss aversion",
-          "Change architecture: integrating Kotter\u2019s 8-Step Model with Prosci ADKAR frameworks",
+          "Change architecture: integrating Kotter’s 8-Step Model with Prosci ADKAR frameworks",
           "Combatting change fatigue and designing quick-win milestones for sustained organizational energy",
           "Harvard Case Analysis: Failed Megamerger Integration and Cultural Clashes"
         ],
         "caseStudy": "Harvard Business Case: Post-Merger Cultural Integration Breakdown"
       },
       {
-        "module": "Module 3 \u2014 Executive Presence, Influence & Psychological Safety",
+        "module": "Module 3 — Executive Presence, Influence & Psychological Safety",
         "subtitle": "Leading Cross-Functional Matrix Teams Without Positional Coercion",
         "topics": [
           "Leading across matrix organisations: informal networks, coalition building, and stakeholder currency",
-          "Amy Edmondson\u2019s psychological safety framework: cultivating speaking-up cultures in high-risk environments",
+          "Amy Edmondson’s psychological safety framework: cultivating speaking-up cultures in high-risk environments",
           "Boardroom rhetoric: translating data into compelling narrative arcs for board and investor meetings",
           "Hands-on Lab: Executive Influence Simulation and Stakeholder Negotiation"
         ],
         "caseStudy": "Hands-on Lab: Resolving Executive Boardroom Impasse During Restructuring"
       },
       {
-        "module": "Module 4 \u2014 Strategy Execution Governance & Performance Cascades",
+        "module": "Module 4 — Strategy Execution Governance & Performance Cascades",
         "subtitle": "Bridging the Chasm Between Strategic Intent and Daily Operations",
         "topics": [
           "The Balanced Scorecard (BSC): financial, customer, internal process, and learning perspectives",
@@ -629,7 +628,7 @@
         "caseStudy": "Executive Simulation: Strategic Portfolio Allocation and Board Defense"
       },
       {
-        "module": "Module 5 \u2014 Executive Practical Capstone Project",
+        "module": "Module 5 — Executive Practical Capstone Project",
         "subtitle": "Strategic Transformation Roadmap & Executive Boardroom Dossier",
         "topics": [
           "Development of a comprehensive Strategic Transformation Roadmap for an enterprise organisation",
@@ -647,8 +646,8 @@
     },
     "assessmentBreakdown": {
       "passRequirement": "70% overall pass mark required for UK CPD certification",
-      "theoryMcq": "30% Theory MCQ Examination \u2014 evaluating strategic models, change frameworks, performance governance, and organizational psychology",
-      "practicalCapstone": "70% Practical Capstone Project \u2014 submission of an end-to-end Strategic Transformation Roadmap and Board Pitch Deck",
+      "theoryMcq": "30% Theory MCQ Examination — evaluating strategic models, change frameworks, performance governance, and organizational psychology",
+      "practicalCapstone": "70% Practical Capstone Project — submission of an end-to-end Strategic Transformation Roadmap and Board Pitch Deck",
       "description": "Graduation requires achieving at least 70% overall across theoretical examination and your strategic transformation capstone deliverable."
     },
     "support": [
@@ -691,17 +690,17 @@
   {
     "slug": "cesg-certificate-in-esg-and-corporate-sustainability",
     "code": "CESG",
-    "title": "CESG \u2014 Certificate in Environmental, Social, and Governance",
+    "title": "CESG — Certificate in Environmental, Social, and Governance",
     "subtitle": "ESG and Corporate Sustainability: Strategy, Risk, and Reporting",
     "level": "Executive",
     "duration": "20 Hours (20 CPD Credits)",
-    "effort": "4\u20136 weeks self-paced (3\u20135 hours / week)",
-    "format": "100% Online \u00b7 Self-Paced Modules \u00b7 Executive Masterclasses \u00b7 1-on-1 Senior Tutor Review",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · Executive Masterclasses · 1-on-1 Senior Tutor Review",
     "price": 395,
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-        "image": "/co-generic.png",
+    "image": "/co-generic.png",
     "summary": "Formulate auditable corporate sustainability strategies, navigate double materiality, quantify Scope 1-3 carbon emissions, and lead statutory reporting under CSRD, ISSB, and TCFD mandates.",
     "description": "The Executive Certificate in ESG and Corporate Sustainability (CESG) provides senior professionals with the authoritative competencies required to embed sustainability into enterprise strategy and statutory financial disclosures. In 2026, ESG has shifted decisively from public relations philanthropy to binding statutory compliance, investor capital allocation, and enterprise risk management. This 20-CPD-credit executive programme teaches leaders how to conduct double materiality assessments, calculate greenhouse gas (GHG) inventories across Scope 1, 2, and 3, align with ISSB (IFRS S1/S2) and EU CSRD standards, and drive authentic decarbonisation across global supply chains.",
     "businessCaseIntro": "In 2026, mandatory sustainability disclosure frameworks enforce rigorous audit standards globally. Non-compliance risks severe statutory penalties, exclusion from capital markets, and catastrophic greenwashing accusations.",
@@ -738,7 +737,7 @@
     ],
     "syllabus": [
       {
-        "module": "Module 1 \u2014 The New ESG Imperative & Global Regulatory Architecture",
+        "module": "Module 1 — The New ESG Imperative & Global Regulatory Architecture",
         "subtitle": "Navigating CSRD, ESRS, ISSB, and SEC Mandates",
         "topics": [
           "The evolution of ESG: from voluntary CSR to mandatory statutory disclosure",
@@ -749,7 +748,7 @@
         "caseStudy": "Harvard Business Case: CSRD Compliance Crisis in a Global Consumer Goods Conglomerate"
       },
       {
-        "module": "Module 2 \u2014 Double Materiality & Stakeholder Due Diligence",
+        "module": "Module 2 — Double Materiality & Stakeholder Due Diligence",
         "subtitle": "Scoring Financial Materiality and Impact Materiality",
         "topics": [
           "Double materiality conceptual framework: financial materiality (outside-in) vs. impact materiality (inside-out)",
@@ -760,18 +759,18 @@
         "caseStudy": "Hands-on Lab: Conducting a Double Materiality Assessment for an Industrial Enterprise"
       },
       {
-        "module": "Module 3 \u2014 Carbon Accounting, Scope 1\u20133 & Decarbonisation Pathways",
+        "module": "Module 3 — Carbon Accounting, Scope 1–3 & Decarbonisation Pathways",
         "subtitle": "Calculating GHG Inventories and Net-Zero Trajectories",
         "topics": [
           "GHG Protocol Corporate Accounting and Reporting Standard: direct Scope 1 and indirect Scope 2 accounting",
           "Scope 3 value chain emissions: evaluating upstream procurement, freight, and downstream product lifecycles",
-          "Science Based Targets initiative (SBTi) criteria: setting 1.5\u00b0C aligned short-term and long-term net-zero goals",
+          "Science Based Targets initiative (SBTi) criteria: setting 1.5°C aligned short-term and long-term net-zero goals",
           "Harvard Case Analysis: Energy Transition Decarbonisation and Green Capital Capex Allocation"
         ],
         "caseStudy": "Harvard Business Case: Decarbonising Upstream Supply Chains in Heavy Industry"
       },
       {
-        "module": "Module 4 \u2014 Sustainable Finance, Social Capital & Board Governance",
+        "module": "Module 4 — Sustainable Finance, Social Capital & Board Governance",
         "subtitle": "Green Bonds, DEI, Executive Remuneration, and Greenwashing Defense",
         "topics": [
           "Sustainable finance instruments: Green Bonds, Sustainability-Linked Loans (SLLs), and EU Green Taxonomy",
@@ -782,7 +781,7 @@
         "caseStudy": "Executive Simulation: Audit Defense Against Regulatory Greenwashing Allegations"
       },
       {
-        "module": "Module 5 \u2014 Executive Practical Capstone Project",
+        "module": "Module 5 — Executive Practical Capstone Project",
         "subtitle": "Corporate ESG Strategy & Double Materiality Disclosure Pack",
         "topics": [
           "Delivery of a complete, auditable Corporate ESG Strategy and Double Materiality Report for an enterprise",
@@ -795,13 +794,13 @@
     ],
     "learningExperience": {
       "harvardCaseMethod": "Examination of real-world corporate sustainability transformations, activist shareholder campaigns, and greenwashing regulatory actions.",
-      "handsOnLabs": "Practical spreadsheets and interactive toolkits for Scope 1\u20133 GHG emissions accounting and double materiality matrix scoring.",
+      "handsOnLabs": "Practical spreadsheets and interactive toolkits for Scope 1–3 GHG emissions accounting and double materiality matrix scoring.",
       "tutorSupport": "Direct personal reviews from certified sustainability auditors, environmental economists, and corporate governance specialists."
     },
     "assessmentBreakdown": {
       "passRequirement": "70% overall pass mark required for UK CPD certification",
-      "theoryMcq": "30% Theory MCQ Examination \u2014 testing international standards (CSRD, ISSB, GHG Protocol), materiality methodology, and regulatory mandates",
-      "practicalCapstone": "70% Practical Capstone Project \u2014 submission of an end-to-end Corporate ESG Strategy, Materiality Matrix, and Net-Zero Roadmap",
+      "theoryMcq": "30% Theory MCQ Examination — testing international standards (CSRD, ISSB, GHG Protocol), materiality methodology, and regulatory mandates",
+      "practicalCapstone": "70% Practical Capstone Project — submission of an end-to-end Corporate ESG Strategy, Materiality Matrix, and Net-Zero Roadmap",
       "description": "Candidates must achieve at least 70% across the theoretical exam and capstone dossier to receive the accredited executive certificate."
     },
     "support": [
@@ -840,5 +839,655 @@
         "answer": "Yes. The curriculum directly addresses both the EU CSRD (ESRS) and international standards including ISSB (IFRS S1 and S2), TCFD, and the GHG Protocol Corporate Standard."
       }
     ]
+  },
+  {
+    "slug": "cipcs-certificate-in-clinical-infection-prevention-control-ipc-standards",
+    "code": "CIPCS",
+    "title": "CIPCS — Certificate in Clinical Infection Prevention & Control (IPC) Standards",
+    "subtitle": "Clinical Governance: Standard Precautions, Outbreak Containment & Antimicrobial Stewardship",
+    "level": "Executive & Clinical Practitioner Level",
+    "duration": "20 Hours (Guided Learning)",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · Clinical Masterclasses · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/1.jpg",
+    "summary": "Master clinical infection prevention and control aligned with the UK National Infection Prevention and Control Manual (NIPCM), the Health and Social Care Act 2008 Code of Practice, and WHO IPC Core Components. Deliver evidence-based Standard Infection Control Precautions (SICPs), Transmission-Based Precautions (TBPs), healthcare-associated infection (HCAI) surveillance, root-cause outbreak containment, and audit-ready clinical governance.",
+    "description": "Master clinical infection prevention and control aligned with the UK National Infection Prevention and Control Manual (NIPCM), the Health and Social Care Act 2008 Code of Practice, and WHO IPC Core Components. Deliver evidence-based Standard Infection Control Precautions (SICPs), Transmission-Based Precautions (TBPs), healthcare-associated infection (HCAI) surveillance, root-cause outbreak containment, and audit-ready clinical governance.",
+    "businessCaseIntro": "In 2026, healthcare systems, acute hospitals, and adult social care providers face heightened statutory inspections, rising antimicrobial resistance (AMR), and stringent respiratory pathogen preparedness. Clinical teams cannot afford fragmented compliance, cross-contamination risks, or unverified decontamination workflows.",
+    "businessCase": [
+      {
+        "stat": "70%",
+        "label": "Preventable Burden",
+        "detail": "Up to 70% of healthcare-associated infections (HCAIs) are preventable through rigorous adherence to multimodal IPC frameworks and baseline standard precautions."
+      },
+      {
+        "stat": "91%",
+        "label": "Regulatory Priority",
+        "detail": "Of CQC-regulated care directors, clinical governance leads, and NHS trusts rank formal IPC audit readiness as a top-3 operational compliance priority."
+      },
+      {
+        "stat": "£48,000+",
+        "label": "Market Benchmark",
+        "detail": "Benchmark annual salary in the UK for Band 6–7 Infection Prevention & Control Specialist Nurses and Clinical Governance Leads holding specialist governance credentials."
+      }
+    ],
+    "whoIsThisFor": [
+      "Registered Nurses, Midwives & Allied Health Professionals (AHPs) stepping into IPC Link Practitioner or Specialist roles",
+      "Care Home Managers & Registered Managers leading CQC-compliant infection control in adult social care",
+      "Clinical Governance, Quality & Risk Officers overseeing patient safety and statutory compliance audits",
+      "Dental, Primary Care & Outpatient Practice Leads managing instrument decontamination and sterile workflows",
+      "Hospital Operations & Facilities Managers directing clinical waste, terminal cleaning, and environmental hygiene"
+    ],
+    "keyTakeaways": [
+      "Implement and audit all 10 Standard Infection Control Precautions (SICPs) and Transmission-Based Precautions (TBPs) across acute and community settings.",
+      "Lead rapid outbreak investigations, epidemiological contact tracing, and ward/unit isolation protocols during infectious surges.",
+      "Architect defensible decontamination, clinical waste segregation (UN3291), and terminal cleaning validation schedules.",
+      "Design multimodal hand hygiene and Antimicrobial Stewardship (AMS) behavioural compliance programmes.",
+      "Compile CQC and Health and Social Care Act 2008 Code of Practice audit dossiers with measurable KPIs and root-cause corrective actions."
+    ],
+    "syllabus": [
+      {
+        "module": "Module 1 — Regulatory Frameworks, Chain of Infection & Standard Precautions (SICPs)",
+        "subtitle": "NIPCM Standards, Health & Social Care Act 2008 & Baseline Clinical Controls",
+        "topics": [
+          "UK National Infection Prevention and Control Manual (NIPCM) and Health and Social Care Act 2008 Code of Practice criteria",
+          "Breaking the Chain of Infection: pathogen reservoirs, portals of exit/entry, and transmission vectors",
+          "The 10 Standard Infection Control Precautions (SICPs): WHO 5 Moments for Hand Hygiene, PPE risk assessment, respiratory/cough hygiene, and sharps safety",
+          "Alcohol-based hand rub limitations against non-enveloped viruses (Norovirus) and spore-forming bacteria (Clostridioides difficile)",
+          "Clinical Case Study: Multi-Ward Clostridioides difficile & Norovirus Containment in an Acute NHS Trust"
+        ]
+      },
+      {
+        "module": "Module 2 — Transmission-Based Precautions (TBPs), Isolation & High-Consequence Pathogens",
+        "subtitle": "Contact, Droplet & Airborne Controls, RPE Fit-Testing & Patient Placement",
+        "topics": [
+          "Contact, droplet, and airborne Transmission-Based Precautions (TBPs) and clinical triage algorithms",
+          "Patient placement, single-room isolation prioritisation, and documented cohorting risk assessments",
+          "Respiratory Protective Equipment (RPE) FFP3 fit-testing assurance, donning/doffing sequences, and High Consequence Infectious Disease (HCID) protocols",
+          "Outbreak management teams (OMT), case definitions, epi-curves, and statutory reporting pathways",
+          "Clinical Simulation: Carbapenemase-Producing Enterobacterales (CPE) & Respiratory Outbreak Escalation"
+        ]
+      },
+      {
+        "module": "Module 3 — Environmental Decontamination, Sterile Services & Clinical Waste Governance",
+        "subtitle": "Care Equipment Reprocessing, Terminal Cleaning & COSHH Compliance",
+        "topics": [
+          "Spaulding Classification for medical devices (critical, semi-critical, non-critical) and shared equipment decontamination",
+          "Environmental hygiene standards, high-touch surface schedules, and signed-off terminal discharge cleans",
+          "Safe management of infectious linen (water-soluble alginate bagging) and blood/body fluid spillage kits",
+          "Colour-coded clinical waste segregation, UN3291 sharps disposal, and occupational needlestick exposure protocols",
+          "Hands-on Lab: Endoscopy & Shared Diagnostic Equipment Decontamination Audit"
+        ]
+      },
+      {
+        "module": "Module 4 — HCAI Surveillance, Antimicrobial Stewardship (AMS) & CQC Audit Readiness",
+        "subtitle": "Epidemiological Monitoring, Sepsis/AMR Prevention & Board-Level Assurance",
+        "topics": [
+          "Active vs. passive HCAI surveillance: MRSA, MSSA, E. coli bacteraemia, Surgical Site Infections (SSI), and CAUTI/CLABSI bundles",
+          "Antimicrobial Stewardship (AMS): \"Start Smart – Then Focus\" principles and IPC-pharmacy collaboration",
+          "Conducting observational hand-hygiene and environmental cleanliness audits with statistical compliance scoring",
+          "Preparing annual IPC Board Assurance Frameworks (BAF) for CQC and regulatory inspections",
+          "Executive Simulation: Defending a Post-Inspection IPC Corrective Action Plan to a Clinical Governance Board"
+        ]
+      },
+      {
+        "module": "Module 5 — Practical Capstone Assessment",
+        "subtitle": "Comprehensive Clinical IPC Governance & Audit Deliverable Pack",
+        "topics": [
+          "Formulation of an authentic, inspection-ready Clinical IPC Policy, Risk Register & Audit Deliverable Pack",
+          "Integration of SICP/TBP protocols, outbreak escalation SOPs, terminal cleaning checklists, and compliance KPIs",
+          "Independent evaluation by senior clinical IPC specialist faculty (70% pass requirement)",
+          "Formal assessment weighting: 70% of total programme grade (70% pass standard)",
+          "Comprehensive Healthcare Facility IPC Governance & Outbreak Readiness Blueprint"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "esdcc-executive-certificate-in-safeguarding-duty-of-care-compliance",
+    "code": "ESDCC",
+    "title": "ESDCC — Executive Certificate in Safeguarding & Duty-of-Care Compliance",
+    "subtitle": "Safeguarding Governance: Abuse Prevention, Professional Accountability, Risk Management & Statutory Compliance",
+    "level": "Executive & Professional Practitioner Level",
+    "duration": "20 Hours (Guided Learning)",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · Executive Case Studies · Practical Governance Exercises · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/2.jpg",
+    "summary": "Develop advanced safeguarding and duty-of-care competencies aligned with UK safeguarding legislation, statutory guidance, and organisational governance standards. Master the identification and prevention of abuse, neglect, exploitation, and professional misconduct across health, social care, education, and community environments. Build the capability to establish robust safeguarding frameworks, manage disclosures and allegations, conduct proportionate risk assessments, coordinate multi-agency safeguarding responses, and maintain defensible documentation. Strengthen organisational accountability through safer recruitment, incident escalation, professional boundaries, and audit-ready safeguarding governance.",
+    "description": "Develop advanced safeguarding and duty-of-care competencies aligned with UK safeguarding legislation, statutory guidance, and organisational governance standards. Master the identification and prevention of abuse, neglect, exploitation, and professional misconduct across health, social care, education, and community environments. Build the capability to establish robust safeguarding frameworks, manage disclosures and allegations, conduct proportionate risk assessments, coordinate multi-agency safeguarding responses, and maintain defensible documentation. Strengthen organisational accountability through safer recruitment, incident escalation, professional boundaries, and audit-ready safeguarding governance.",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": [
+      {
+        "module": "Module 1 — Safeguarding Legislation, Duty of Care & Regulatory Frameworks",
+        "subtitle": "UK Statutory Guidance, Professional Accountability & Organisational Safeguarding Responsibilities",
+        "topics": [
+          "Care Act 2014: safeguarding duties, adult safeguarding principles, and local authority responsibilities.",
+          "Children Act 1989 and Children Act 2004: child welfare, protection, and organisational responsibilities.",
+          "Working Together to Safeguard Children 2026: multi-agency safeguarding arrangements and professional collaboration.",
+          "Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, Regulation 13: safeguarding service users from abuse and improper treatment.",
+          "Mental Capacity Act 2005: capacity assessments, informed decision-making, consent, and best-interest principles.",
+          "Equality Act 2010, Human Rights Act 1998, and the principles of dignity, equality, proportionality, and individual rights.",
+          "Understanding duty of care, professional negligence, accountability, and organisational safeguarding responsibilities.",
+          "\\- ★ Anchor Case: Executive Case Study: Regulatory Safeguarding Failure, Breach of Duty of Care & Organisational Accountability in a UK Care Provider"
+        ]
+      },
+      {
+        "module": "Module 2 — Abuse Recognition, Vulnerability Assessment & Safeguarding Risk Management",
+        "subtitle": "Early Identification, Risk Indicators, Exploitation & Prevention Strategies",
+        "topics": [
+          "Classification and identification of physical, emotional, psychological, sexual, financial, and institutional abuse.",
+          "Recognising neglect, self-neglect, discriminatory abuse, domestic abuse, and organisational abuse.",
+          "Identifying child exploitation, grooming, online abuse, trafficking, radicalisation concerns, and contextual safeguarding risks.",
+          "Recognising signs of vulnerability, coercive control, suspicious injuries, behavioural changes, and patterns of unexplained harm.",
+          "Conducting individual safeguarding risk assessments, vulnerability mapping, and immediate safety evaluations.",
+          "Applying proportionality, prevention, empowerment, and protection principles when developing safeguarding interventions.",
+          "Understanding professional curiosity, early intervention, and the importance of identifying patterns rather than isolated incidents.",
+          "\\- ★ Anchor Case: Clinical & Social Care Simulation: Identifying Hidden Neglect, Financial Exploitation and Institutional Abuse Through Early Warning Indicators"
+        ]
+      },
+      {
+        "module": "Module 3 — Safeguarding Disclosures, Incident Response & Multi-Agency Coordination",
+        "subtitle": "Disclosure Management, Reporting Protocols, Investigation & Protective Action",
+        "topics": [
+          "Responding appropriately to safeguarding disclosures while maintaining confidentiality, dignity, and individual safety.",
+          "Recording concerns using factual, objective, contemporaneous, and defensible documentation.",
+          "Establishing safeguarding reporting pathways, internal escalation procedures, and external referral mechanisms.",
+          "Managing allegations against employees, volunteers, contractors, and individuals in positions of trust.",
+          "Understanding the roles of local authorities, police, safeguarding partnerships, healthcare providers, and relevant professional regulators.",
+          "Coordinating multi-agency responses, information sharing, case conferences, and safeguarding protection plans.",
+          "Managing immediate risk, preserving relevant evidence, supporting affected individuals, and preventing further harm.",
+          "Applying appropriate confidentiality, information governance, and UK GDPR principles during safeguarding investigations.",
+          "\\- ★ Anchor Case: Executive Incident Simulation: Managing a Serious Safeguarding Disclosure, Staff Misconduct Allegation & Multi-Agency Escalation"
+        ]
+      },
+      {
+        "module": "Module 4 — Safer Recruitment, Professional Boundaries & Safeguarding Governance",
+        "subtitle": "Workforce Suitability, Organisational Controls, Compliance Auditing & Leadership Assurance",
+        "topics": [
+          "Safer recruitment frameworks: pre-employment screening, identity verification, references, employment history, and role suitability.",
+          "Disclosure and Barring Service (DBS): eligibility, appropriate criminal record checks, barred-list considerations, and referral responsibilities.",
+          "Safeguarding Vulnerable Groups Act 2006: regulated activity and organisational responsibilities concerning unsuitable individuals.",
+          "Professional boundaries, conflicts of interest, misconduct prevention, whistleblowing, and codes of professional conduct.",
+          "Staff safeguarding induction, refresher training, supervision, competency reviews, and accountability structures.",
+          "Developing safeguarding policies, incident registers, risk matrices, escalation protocols, and corrective action plans.",
+          "Conducting internal safeguarding audits, reviewing complaints, identifying recurring concerns, and implementing preventive controls.",
+          "Establishing board-level safeguarding oversight, governance reporting, measurable compliance indicators, and continuous improvement systems.",
+          "\\- ★ Anchor Case: Board-Level Governance Simulation: Defending a Safeguarding Assurance Framework Following a Serious Workforce Suitability and Protection Failure"
+        ]
+      },
+      {
+        "module": "Module 5 — Practical Capstone Assessment",
+        "subtitle": "Comprehensive Safeguarding Governance, Risk Assessment & Duty-of-Care Deliverable Pack",
+        "topics": [
+          "Development of an organisational Safeguarding Policy and Duty-of-Care Compliance Framework.",
+          "Preparation of a comprehensive Safeguarding Risk Register covering individual, workforce, operational, and organisational risks.",
+          "Design of safeguarding reporting, disclosure management, incident escalation, and external referral procedures.",
+          "Preparation of a safer recruitment and workforce safeguarding checklist, including relevant DBS and suitability controls.",
+          "Development of an incident investigation template, evidence documentation framework, and corrective action plan.",
+          "Creation of safeguarding audit tools, governance KPIs, management reporting templates, and continuous improvement recommendations.",
+          "Independent evaluation by senior safeguarding and governance faculty (70% overall programme pass requirement).",
+          "Formal assessment weighting: 70% of total programme grade.",
+          "\\- ★ Anchor Case: Comprehensive Organisational Safeguarding Blueprint: Designing an Inspection-Ready Duty-of-Care and Protection Framework for a Multi-Service Organisation"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "higd-executive-certificate-in-healthcare-information-governance-gdpr-patient-data-security",
+    "code": "HIGD",
+    "title": "HIGD — Executive Certificate in Healthcare Information Governance, GDPR & Patient Data Security",
+    "subtitle": "Digital Healthcare Governance: Patient Confidentiality, UK GDPR Compliance, Cybersecurity & Secure Health Information Management",
+    "level": "Executive & Healthcare Information Governance Practitioner Level",
+    "duration": "20 Hours (Guided Learning)",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · Digital Governance Masterclasses · Practical Compliance Exercises · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/3.jpg",
+    "summary": "Develop advanced healthcare information governance and patient data protection competencies aligned with the UK General Data Protection Regulation (UK GDPR), Data Protection Act 2018, NHS Data Security and Protection Toolkit (DSPT), and National Data Guardian's Caldicott Principles. Master the lawful collection, processing, storage, access, sharing, and retention of sensitive healthcare information. Build practical expertise in patient confidentiality, electronic health records (EHR), data breach response, access control, cybersecurity risk management, Data Protection Impact Assessments (DPIAs), and regulatory accountability. Develop the capability to establish defensible information governance frameworks, protect sensitive patient records, manage information security incidents, and demonstrate organisational compliance through audit-ready data protection policies and governance controls.",
+    "description": "Develop advanced healthcare information governance and patient data protection competencies aligned with the UK General Data Protection Regulation (UK GDPR), Data Protection Act 2018, NHS Data Security and Protection Toolkit (DSPT), and National Data Guardian's Caldicott Principles. Master the lawful collection, processing, storage, access, sharing, and retention of sensitive healthcare information. Build practical expertise in patient confidentiality, electronic health records (EHR), data breach response, access control, cybersecurity risk management, Data Protection Impact Assessments (DPIAs), and regulatory accountability. Develop the capability to establish defensible information governance frameworks, protect sensitive patient records, manage information security incidents, and demonstrate organisational compliance through audit-ready data protection policies and governance controls.",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": [
+      {
+        "module": "Module 1 — Healthcare Information Governance, UK GDPR & Regulatory Frameworks",
+        "subtitle": "Data Protection Legislation, Patient Confidentiality & Healthcare Governance Standards",
+        "topics": [
+          "UK GDPR: fundamental data protection principles, lawful processing, transparency, accountability, and individual rights.",
+          "Data Protection Act 2018: statutory data protection requirements and healthcare information processing responsibilities.",
+          "Understanding special category personal data, particularly health information, and the additional conditions required for lawful processing.",
+          "Article 6 lawful bases and Article 9 special category data processing conditions in healthcare environments.",
+          "Common Law Duty of Confidentiality: patient privacy, consent, disclosure, and professional confidentiality obligations.",
+          "The Eight Caldicott Principles: purpose justification, necessity, minimum information use, need-to-know access, and responsible information sharing.",
+          "NHS Data Security and Protection Toolkit (DSPT): organisational assurance, information governance responsibilities, and data security standards.",
+          "Roles and responsibilities of Data Protection Officers (DPOs), Caldicott Guardians, Senior Information Risk Owners (SIROs), and Information Governance Leads.",
+          "\\- ★ Anchor Case: Executive Case Study: Unauthorised Disclosure of Confidential Patient Records Following an Information Governance Failure in a Multi-Site Healthcare Organisation"
+        ]
+      },
+      {
+        "module": "Module 2 — Patient Data Management, Confidentiality & Secure Information Sharing",
+        "subtitle": "Electronic Health Records, Data Lifecycle Management & Clinical Information Governance",
+        "topics": [
+          "Electronic Health Records (EHR) and Electronic Patient Records (EPR): data creation, clinical documentation, accuracy, and secure record management.",
+          "Patient confidentiality, informed consent, privacy notices, and transparency requirements in healthcare information processing.",
+          "Data minimisation, purpose limitation, accuracy, storage limitation, and accountability throughout the patient data lifecycle.",
+          "Role-based access control (RBAC), user permissions, authentication, and need-to-know access management.",
+          "Secure information sharing between hospitals, GPs, laboratories, pharmacies, social care providers, and authorised third parties.",
+          "Managing patient requests for access, rectification, restriction, objection, and other applicable data subject rights.",
+          "Patient information retention schedules, archiving, secure disposal, and confidential document destruction.",
+          "Data protection considerations in telehealth, remote consultations, digital prescribing, cloud-based records, and mobile healthcare applications.",
+          "Managing data sharing agreements, processor relationships, and third-party access to confidential healthcare information.",
+          "\\- ★ Anchor Case: Clinical Governance Simulation: Managing a Patient Data Access Dispute and Secure Information Exchange Between a Hospital, GP Practice & External Diagnostic Provider"
+        ]
+      },
+      {
+        "module": "Module 3 — Healthcare Cybersecurity, Data Breach Management & Digital Risk Control",
+        "subtitle": "Patient Data Security, Cyber Threat Identification & Incident Response Governance",
+        "topics": [
+          "Identifying healthcare cybersecurity threats, including phishing, ransomware, malware, social engineering, and insider threats.",
+          "Understanding confidentiality, integrity, and availability (CIA) principles in healthcare information security.",
+          "Secure authentication, multi-factor authentication (MFA), password governance, endpoint protection, and role-based system permissions.",
+          "Protecting electronic patient records, clinical networks, connected medical systems, and digital healthcare infrastructure.",
+          "Encryption, secure data transmission, backup governance, recovery planning, and business continuity controls.",
+          "Identifying and classifying personal data breaches, accidental disclosures, lost devices, unauthorised access, and compromised records.",
+          "Data breach investigation, incident documentation, risk assessment, containment, and escalation procedures.",
+          "Understanding ICO breach notification requirements, including the applicable 72-hour notification timeframe.",
+          "Developing data breach response plans, post-incident reviews, root-cause analysis, and corrective action strategies.",
+          "\\- ★ Anchor Case: Healthcare Cybersecurity Incident Simulation: Ransomware Disruption, Compromised Electronic Patient Records & Regulatory Breach Response"
+        ]
+      },
+      {
+        "module": "Module 4 — Data Protection Impact Assessments, Compliance Auditing & Executive Governance",
+        "subtitle": "DPIA Methodology, Regulatory Assurance & Board-Level Information Risk Management",
+        "topics": [
+          "Conducting Data Protection Impact Assessments (DPIAs) for high-risk healthcare data processing activities.",
+          "Identifying privacy risks associated with artificial intelligence (AI), predictive healthcare analytics, digital patient platforms, and automated decision-making.",
+          "Preparing healthcare information governance policies, data protection procedures, and organisational accountability frameworks.",
+          "Developing information asset registers, data flow maps, data processing records, and third-party processor inventories.",
+          "Conducting internal data protection audits, access permission reviews, records management inspections, and confidentiality compliance assessments.",
+          "Assessing supplier security, data processing agreements, cloud service providers, and third-party information security risks.",
+          "Preparing DSPT evidence, information governance assurance reports, compliance dashboards, and management action plans.",
+          "Establishing data protection training programmes, staff awareness measures, and accountability controls.",
+          "Reporting information security risks, breach trends, compliance performance, and corrective actions to senior management and governance boards.",
+          "\\- ★ Anchor Case: Executive Governance Simulation: Presenting a Healthcare Data Protection Impact Assessment & Information Security Improvement Plan to a Hospital Governance Board"
+        ]
+      },
+      {
+        "module": "Module 5 — Practical Capstone Assessment",
+        "subtitle": "Comprehensive Healthcare Information Governance & Patient Data Security Deliverable Pack",
+        "topics": [
+          "Development of an organisational Healthcare Information Governance and Data Protection Policy.",
+          "Preparation of a comprehensive patient data inventory and information asset register.",
+          "Construction of a healthcare Data Protection Impact Assessment (DPIA) covering sensitive patient information processing.",
+          "Development of a patient confidentiality, secure information-sharing, and role-based access control framework.",
+          "Preparation of a healthcare data breach response plan, incident reporting template, and regulatory escalation checklist.",
+          "Creation of a patient data retention, archiving, secure disposal, and records management schedule.",
+          "Development of a healthcare cybersecurity risk register, compliance audit checklist, and organisational corrective action plan.",
+          "Preparation of a management-level Information Governance Assurance Report with measurable compliance KPIs.",
+          "Independent evaluation by senior information governance, data protection, and healthcare compliance faculty.",
+          "Formal assessment weighting: 70% of total programme grade (70% overall pass standard).",
+          "\\- ★ Anchor Case: Comprehensive Healthcare Information Governance Blueprint: Designing an Audit-Ready GDPR Compliance & Patient Data Security Framework for a Multi-Department Healthcare Organisation"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "hqcr-executive-certificate-in-healthcare-quality-assurance-clinical-governance-regulatory-readiness",
+    "code": "HQCR",
+    "title": "HQCR — Executive Certificate in Healthcare Quality Assurance, Clinical Governance & Regulatory Readiness",
+    "subtitle": "Healthcare Excellence: Patient Safety, Clinical Audit, Risk Management & Regulatory Compliance",
+    "level": "Executive & Clinical Governance Practitioner Level",
+    "duration": "20 Hours (Guided Learning)",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · Clinical Governance Masterclasses · Practical Audit Exercises · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/4.jpg",
+    "summary": "Develop advanced healthcare quality assurance and clinical governance competencies aligned with the UK Health and Social Care Act 2008, Care Quality Commission (CQC) regulatory framework, NHS patient safety standards, and established clinical audit principles. Master clinical governance frameworks, patient safety incident management, healthcare quality improvement methodologies, clinical audit cycles, risk assessment, regulatory inspection preparation, and organisational performance monitoring. Build the capability to identify service delivery gaps, investigate adverse incidents, implement measurable corrective actions, and establish sustainable quality assurance systems across healthcare environments. Strengthen organisational accountability through evidence-based decision-making, continuous improvement strategies, patient-centred care standards, and inspection-ready clinical governance documentation.",
+    "description": "Develop advanced healthcare quality assurance and clinical governance competencies aligned with the UK Health and Social Care Act 2008, Care Quality Commission (CQC) regulatory framework, NHS patient safety standards, and established clinical audit principles. Master clinical governance frameworks, patient safety incident management, healthcare quality improvement methodologies, clinical audit cycles, risk assessment, regulatory inspection preparation, and organisational performance monitoring. Build the capability to identify service delivery gaps, investigate adverse incidents, implement measurable corrective actions, and establish sustainable quality assurance systems across healthcare environments. Strengthen organisational accountability through evidence-based decision-making, continuous improvement strategies, patient-centred care standards, and inspection-ready clinical governance documentation.",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": [
+      {
+        "module": "Module 1 — Healthcare Regulatory Frameworks, Clinical Governance & Quality Standards",
+        "subtitle": "CQC Regulations, NHS Governance Principles & Organisational Accountability",
+        "topics": [
+          "Health and Social Care Act 2008 and the Regulated Activities Regulations 2014: provider responsibilities and fundamental standards.",
+          "CQC assessment framework: understanding the five key questions — Safe, Effective, Caring, Responsive, and Well-led.",
+          "Regulation 12: Safe Care and Treatment and Regulation 17: Good Governance.",
+          "Clinical governance principles: clinical effectiveness, patient safety, professional accountability, and continuous quality improvement.",
+          "NHS quality governance structures, clinical leadership responsibilities, and organisational assurance arrangements.",
+          "Understanding clinical policies, standard operating procedures (SOPs), accountability matrices, and delegated responsibilities.",
+          "Patient-centred care, patient experience, informed consent, dignity, and service quality standards.",
+          "Governance committee structures, board-level reporting, and organisational performance oversight.",
+          "\\- ★ Anchor Case: Executive Case Study: Identifying Clinical Governance Failures and Regulatory Non-Compliance Following a CQC Inspection of a Multi-Service Healthcare Provider"
+        ]
+      },
+      {
+        "module": "Module 2 — Clinical Audit, Quality Measurement & Continuous Improvement",
+        "subtitle": "Evidence-Based Practice, Performance Monitoring & Healthcare Quality Improvement",
+        "topics": [
+          "Clinical audit methodology: audit planning, standard selection, data collection, performance evaluation, and re-audit cycles.",
+          "Understanding the difference between clinical audit, service evaluation, research, and quality improvement.",
+          "Developing measurable healthcare quality indicators and Key Performance Indicators (KPIs).",
+          "Monitoring clinical outcomes, treatment effectiveness, patient satisfaction, and service delivery performance.",
+          "Applying Plan–Do–Study–Act (PDSA) cycles to test, evaluate, and implement quality improvement interventions.",
+          "Identifying service delivery gaps through benchmarking, performance comparisons, and evidence-based standards.",
+          "Designing clinical audit tools, compliance checklists, observation schedules, and quality monitoring dashboards.",
+          "Implementing corrective and preventive action plans (CAPA) and evaluating the effectiveness of improvement interventions.",
+          "Translating audit findings into measurable organisational improvements and management recommendations.",
+          "\\- ★ Anchor Case: Practical Governance Lab: Conducting a Clinical Audit of Medication Administration, Documentation Accuracy & Patient Care Standards in an Acute Healthcare Setting"
+        ]
+      },
+      {
+        "module": "Module 3 — Patient Safety, Clinical Risk Management & Incident Investigation",
+        "subtitle": "Safety Incident Response, Root-Cause Analysis & Organisational Learning",
+        "topics": [
+          "Identifying clinical risks, near misses, adverse events, medication errors, diagnostic delays, and preventable patient harm.",
+          "NHS Patient Safety Incident Response Framework (PSIRF): proportionate responses, organisational learning, and patient safety improvement.",
+          "Developing patient safety incident response policies, investigation pathways, and escalation procedures.",
+          "Applying systems-based investigation approaches, contributory factor analysis, and root-cause investigation techniques.",
+          "Understanding human factors, communication breakdowns, staffing pressures, and process failures contributing to patient safety incidents.",
+          "Managing clinical complaints, patient feedback, duty of candour considerations, and transparent communication following incidents.",
+          "Developing clinical risk registers, risk scoring matrices, mitigation strategies, and monitoring arrangements.",
+          "Establishing a just culture that encourages reporting, professional accountability, and organisational learning.",
+          "Preparing incident investigation reports, lessons-learned documentation, and corrective action monitoring frameworks.",
+          "\\- ★ Anchor Case: Patient Safety Simulation: Investigating a Serious Medication Administration Incident, Identifying System Failures & Presenting a Corrective Action Strategy to the Clinical Governance Committee"
+        ]
+      },
+      {
+        "module": "Module 4 — Regulatory Inspection Readiness, Compliance Auditing & Executive Assurance",
+        "subtitle": "CQC Evidence Preparation, Governance Reporting & Inspection Management",
+        "topics": [
+          "Understanding CQC inspection processes, assessment evidence requirements, regulatory expectations, and provider responsibilities.",
+          "Mapping organisational policies, clinical records, audit evidence, risk assessments, and performance reports against applicable quality statements and regulations.",
+          "Preparing inspection-ready evidence folders, compliance matrices, governance documentation, and departmental audit records.",
+          "Conducting mock regulatory inspections, departmental compliance reviews, and internal governance assessments.",
+          "Reviewing staffing competency records, mandatory training evidence, supervision documentation, and workforce governance arrangements.",
+          "Monitoring complaints, patient feedback, clinical incidents, service outcomes, and recurring non-compliance trends.",
+          "Developing regulatory action plans, improvement registers, evidence tracking systems, and management accountability schedules.",
+          "Preparing board assurance reports, governance dashboards, and executive summaries for senior leadership.",
+          "Establishing continuous compliance monitoring and organisational readiness for planned or responsive regulatory assessments.",
+          "\\- ★ Anchor Case: Executive Inspection Simulation: Preparing and Defending a Comprehensive CQC Regulatory Readiness & Quality Improvement Dossier Before a Mock Inspection Panel"
+        ]
+      },
+      {
+        "module": "Module 5 — Practical Capstone Assessment",
+        "subtitle": "Comprehensive Healthcare Quality Assurance & Clinical Governance Deliverable Pack",
+        "topics": [
+          "Development of an organisational Clinical Governance and Healthcare Quality Assurance Framework.",
+          "Preparation of a clinical audit programme covering selected clinical services and measurable quality standards.",
+          "Construction of a patient safety and clinical risk register with risk ratings, mitigation measures, and responsible owners.",
+          "Development of a patient safety incident investigation report incorporating contributory factors and corrective actions.",
+          "Creation of a Quality Improvement Plan using PDSA methodology and measurable outcome indicators.",
+          "Preparation of a CQC regulatory compliance matrix aligned with applicable regulations and quality statements.",
+          "Development of an inspection-ready evidence index containing audit reports, governance policies, performance dashboards, and supporting records.",
+          "Preparation of a board-level Clinical Governance Assurance Report with performance trends, improvement priorities, and accountability measures.",
+          "Independent evaluation by senior healthcare quality, clinical governance, and regulatory compliance faculty.",
+          "Formal assessment weighting: 70% of total programme grade (70% overall pass standard).",
+          "\\- ★ Anchor Case: Comprehensive Healthcare Governance Blueprint: Designing an Inspection-Ready Clinical Quality, Patient Safety & Regulatory Assurance Framework for a Multi-Department Healthcare Organisation"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "deliver-compassionate-person-centered-dementia-care-and-mental-health-support",
+    "code": "PCDMH",
+    "title": "Deliver Compassionate, Person-Centered Dementia Care and Mental Health Support",
+    "subtitle": "Develop the knowledge and practical competencies to support people living with dementia and mental health conditions through compassionate communication, individualised care planning, emotional wellbeing strategies and safe, dignified care practices.",
+    "level": "Executive & Clinical Care Practitioner Level",
+    "duration": "20 Guided Learning Hours",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/5.jpg",
+    "summary": "The **Certificate in Person-Centered Dementia Care & Mental Health Support (PCDMH)** is a professional development programme designed for healthcare practitioners, social care professionals, support workers and individuals involved in dementia and mental health care. The programme explores the principles of person-centred care, dementia awareness, mental health support, communication approaches, behavioural and psychological symptoms, safeguarding, and the promotion of dignity, independence and quality of life. Learners develop practical skills to understand individual needs, recognise changes in emotional and cognitive wellbeing, respond appropriately to distress, and contribute to coordinated care planning. **Programme Details:**",
+    "description": "The **Certificate in Person-Centered Dementia Care & Mental Health Support (PCDMH)** is a professional development programme designed for healthcare practitioners, social care professionals, support workers and individuals involved in dementia and mental health care. The programme explores the principles of person-centred care, dementia awareness, mental health support, communication approaches, behavioural and psychological symptoms, safeguarding, and the promotion of dignity, independence and quality of life. Learners develop practical skills to understand individual needs, recognise changes in emotional and cognitive wellbeing, respond appropriately to distress, and contribute to coordinated care planning. **Programme Details:**",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": []
+  },
+  {
+    "slug": "strengthen-construction-safety-leadership-risk-management-cdm-compliance",
+    "code": "CHSCDM",
+    "title": "Strengthen Construction Safety Leadership, Risk Management & CDM Compliance",
+    "subtitle": "Develop the professional knowledge and practical competencies required to manage construction health and safety risks, understand UK CDM regulatory duties, support contractor coordination and promote safer construction environments.",
+    "level": "Executive & Construction Safety Practitioner Level",
+    "duration": "20 Guided Learning Hours",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/6.jpg",
+    "summary": "The **Certificate in Construction Health, Safety & CDM Regulatory Compliance (CHSCDM)** is a professional development programme designed for construction professionals, project managers, site supervisors, health and safety personnel, contractors and individuals involved in construction project delivery. The programme explores the UK construction health and safety regulatory framework, Construction (Design and Management) Regulations 2015 (CDM 2015), duty-holder responsibilities, risk assessment, construction phase planning, site safety management, incident prevention and compliance monitoring. Learners develop practical knowledge to identify construction hazards, understand regulatory responsibilities, contribute to effective safety planning and support a proactive health and safety culture throughout the construction project lifecycle. **Programme Details:**",
+    "description": "The **Certificate in Construction Health, Safety & CDM Regulatory Compliance (CHSCDM)** is a professional development programme designed for construction professionals, project managers, site supervisors, health and safety personnel, contractors and individuals involved in construction project delivery. The programme explores the UK construction health and safety regulatory framework, Construction (Design and Management) Regulations 2015 (CDM 2015), duty-holder responsibilities, risk assessment, construction phase planning, site safety management, incident prevention and compliance monitoring. Learners develop practical knowledge to identify construction hazards, understand regulatory responsibilities, contribute to effective safety planning and support a proactive health and safety culture throughout the construction project lifecycle. **Programme Details:**",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": []
+  },
+  {
+    "slug": "master-construction-cost-planning-quantity-surveying-commercial-project-control",
+    "code": "CMQS",
+    "title": "Master Construction Cost Planning, Quantity Surveying & Commercial Project Control",
+    "subtitle": "Develop the professional knowledge and practical competencies to manage construction costs, prepare Bills of Quantities (BOQs), evaluate tenders, administer contracts and strengthen commercial performance throughout the project lifecycle.",
+    "level": "Executive & Commercial Construction Practitioner Level",
+    "duration": "20 Guided Learning Hours",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/7.jpg",
+    "summary": "The **Certificate in Commercial Management, Quantity Surveying & BOQ Cost Engineering (CMQS)** is a professional development programme designed for quantity surveyors, construction professionals, commercial managers, cost engineers, project managers and individuals involved in construction procurement and financial management. The programme explores construction cost planning, quantity take-off, measurement principles, BOQ preparation, tender analysis, contract administration, interim valuations, variation management, cost reporting and financial forecasting. Learners develop practical competencies to interpret construction drawings and specifications, calculate quantities, structure BOQ documentation, evaluate commercial submissions and support informed financial decisions throughout the construction project lifecycle. **Programme Details:**",
+    "description": "The **Certificate in Commercial Management, Quantity Surveying & BOQ Cost Engineering (CMQS)** is a professional development programme designed for quantity surveyors, construction professionals, commercial managers, cost engineers, project managers and individuals involved in construction procurement and financial management. The programme explores construction cost planning, quantity take-off, measurement principles, BOQ preparation, tender analysis, contract administration, interim valuations, variation management, cost reporting and financial forecasting. Learners develop practical competencies to interpret construction drawings and specifications, calculate quantities, structure BOQ documentation, evaluate commercial submissions and support informed financial decisions throughout the construction project lifecycle. **Programme Details:**",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": []
+  },
+  {
+    "slug": "master-infrastructure-project-planning-critical-path-scheduling-strategic-risk-control",
+    "code": "IPPCSR",
+    "title": "Master Infrastructure Project Planning, Critical Path Scheduling & Strategic Risk Control",
+    "subtitle": "Develop the professional knowledge and practical competencies to plan complex infrastructure projects, build reliable project schedules, analyse critical paths, manage project dependencies and control delivery risks.",
+    "level": "Executive & Infrastructure Project Management Practitioner Level",
+    "duration": "20 Guided Learning Hours",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/8.jpg",
+    "summary": "The **Certificate in Infrastructure Project Planning, Critical Path Scheduling & Risk Control (IPPCSR)** is a professional development programme designed for infrastructure project managers, planning engineers, project controls professionals, civil engineers, construction managers and individuals involved in large-scale project delivery. The programme explores infrastructure project planning, work breakdown structures, activity sequencing, resource allocation, Critical Path Method (CPM), Gantt charts, schedule analysis, progress monitoring, risk identification and mitigation planning. Learners develop practical competencies to structure project activities, establish realistic timelines, identify schedule constraints, evaluate critical activities and implement risk control strategies throughout the infrastructure project lifecycle. **Programme Details:**",
+    "description": "The **Certificate in Infrastructure Project Planning, Critical Path Scheduling & Risk Control (IPPCSR)** is a professional development programme designed for infrastructure project managers, planning engineers, project controls professionals, civil engineers, construction managers and individuals involved in large-scale project delivery. The programme explores infrastructure project planning, work breakdown structures, activity sequencing, resource allocation, Critical Path Method (CPM), Gantt charts, schedule analysis, progress monitoring, risk identification and mitigation planning. Learners develop practical competencies to structure project activities, establish realistic timelines, identify schedule constraints, evaluate critical activities and implement risk control strategies throughout the infrastructure project lifecycle. **Programme Details:**",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": []
+  },
+  {
+    "slug": "master-international-construction-contract-administration-fidic-nec-jct-frameworks",
+    "code": "ICCA",
+    "title": "Master International Construction Contract Administration, FIDIC, NEC & JCT Frameworks",
+    "subtitle": "Develop the professional knowledge and practical competencies to administer construction contracts, manage contractual obligations, evaluate claims, control variations and support effective project delivery across international construction environments.",
+    "level": "Executive & International Construction Contract Administration Practitioner Level",
+    "duration": "20 Guided Learning Hours",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/9.jpg",
+    "summary": "The **Certificate in International Construction Contract Administration (FIDIC, NEC & JCT) (ICCA)** is a professional development programme designed for contract administrators, quantity surveyors, commercial managers, construction project managers, engineers, consultants and professionals involved in construction contract management. The programme explores the principles and practical application of internationally recognised construction contract frameworks, with particular focus on FIDIC, NEC and JCT contract families. Learners examine contractual roles and responsibilities, contract documentation, payment procedures, variations, extensions of time, claims management, dispute avoidance and contractual risk allocation. Through practical case studies and contract administration exercises, learners develop the ability to interpret contractual provisions, maintain appropriate records, manage project correspondence and support transparent contractual decision-making throughout the construction project lifecycle. **Programme Details:**",
+    "description": "The **Certificate in International Construction Contract Administration (FIDIC, NEC & JCT) (ICCA)** is a professional development programme designed for contract administrators, quantity surveyors, commercial managers, construction project managers, engineers, consultants and professionals involved in construction contract management. The programme explores the principles and practical application of internationally recognised construction contract frameworks, with particular focus on FIDIC, NEC and JCT contract families. Learners examine contractual roles and responsibilities, contract documentation, payment procedures, variations, extensions of time, claims management, dispute avoidance and contractual risk allocation. Through practical case studies and contract administration exercises, learners develop the ability to interpret contractual provisions, maintain appropriate records, manage project correspondence and support transparent contractual decision-making throughout the construction project lifecycle. **Programme Details:**",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": []
+  },
+  {
+    "slug": "master-bim-coordination-digital-quality-assurance-infrastructure-information-management",
+    "code": "BCDQ",
+    "title": "Master BIM Coordination, Digital Quality Assurance & Infrastructure Information Management",
+    "subtitle": "Develop the professional knowledge and practical competencies to coordinate Building Information Modelling (BIM) processes, manage multidisciplinary infrastructure models, identify design conflicts and implement digital quality assurance and quality control procedures.",
+    "level": "Executive & Digital Infrastructure Coordination Practitioner Level",
+    "duration": "20 Guided Learning Hours",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/10.jpg",
+    "summary": "The **Certificate in BIM Coordination & Digital QA/QC Standards for Civil Infrastructure (BCDQ)** is a professional development programme designed for BIM coordinators, civil engineers, infrastructure project managers, design professionals, digital construction specialists, quality assurance personnel and individuals involved in infrastructure project delivery. The programme explores BIM coordination principles, multidisciplinary model integration, clash detection, information management, digital quality assurance, model validation, design review processes and infrastructure data standards. Learners develop practical competencies to understand BIM workflows, coordinate information across project disciplines, identify model inconsistencies, support digital design reviews and implement structured QA/QC procedures throughout the infrastructure project lifecycle. **Programme Details:**",
+    "description": "The **Certificate in BIM Coordination & Digital QA/QC Standards for Civil Infrastructure (BCDQ)** is a professional development programme designed for BIM coordinators, civil engineers, infrastructure project managers, design professionals, digital construction specialists, quality assurance personnel and individuals involved in infrastructure project delivery. The programme explores BIM coordination principles, multidisciplinary model integration, clash detection, information management, digital quality assurance, model validation, design review processes and infrastructure data standards. Learners develop practical competencies to understand BIM workflows, coordinate information across project disciplines, identify model inconsistencies, support digital design reviews and implement structured QA/QC procedures throughout the infrastructure project lifecycle. **Programme Details:**",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": []
+  },
+  {
+    "slug": "master-residential-commercial-landscape-design-planning-outdoor-space-development",
+    "code": "PRCLA",
+    "title": "Master Residential & Commercial Landscape Design, Planning & Outdoor Space Development",
+    "subtitle": "Develop the professional knowledge and practical competencies to plan, design and evaluate outdoor environments through landscape design principles, spatial planning, planting strategies, sustainable material selection and functional landscape development.",
+    "level": "Executive & Landscape Design Practitioner Level",
+    "duration": "20 Guided Learning Hours",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/11.jpg",
+    "summary": "The **Certificate in Principles of Residential & Commercial Landscape Architecture (PRCLA)** is a professional development programme designed for landscape designers, architects, civil engineers, urban planners, construction professionals, property developers and individuals interested in residential and commercial outdoor space design. The programme explores the fundamentals of landscape architecture, site analysis, design development, spatial organisation, planting design, hardscape materials, environmental considerations, lighting, irrigation and landscape maintenance planning. Learners develop practical competencies to interpret site conditions, create functional outdoor layouts, select suitable landscape elements and develop design concepts that balance aesthetics, usability, environmental responsibility and long-term performance. **Programme Details:**",
+    "description": "The **Certificate in Principles of Residential & Commercial Landscape Architecture (PRCLA)** is a professional development programme designed for landscape designers, architects, civil engineers, urban planners, construction professionals, property developers and individuals interested in residential and commercial outdoor space design. The programme explores the fundamentals of landscape architecture, site analysis, design development, spatial organisation, planting design, hardscape materials, environmental considerations, lighting, irrigation and landscape maintenance planning. Learners develop practical competencies to interpret site conditions, create functional outdoor layouts, select suitable landscape elements and develop design concepts that balance aesthetics, usability, environmental responsibility and long-term performance. **Programme Details:**",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": []
+  },
+  {
+    "slug": "master-planting-design-botanical-principles-climate-resilient-horticultural-practices",
+    "code": "APDBCH",
+    "title": "Master Planting Design, Botanical Principles & Climate-Resilient Horticultural Practices",
+    "subtitle": "Develop practical knowledge of plant science, planting composition, horticultural management and climate-responsive planting strategies to create healthy, sustainable and visually balanced landscapes.",
+    "level": "Executive & Horticultural Design Practitioner Level",
+    "duration": "20 Guided Learning Hours",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/12.jpg",
+    "summary": "The **Certificate in Applied Planting Design, Botany & Climate-Resilient Horticulture (APDBCH)** is a professional development programme designed for landscape designers, horticulture professionals, gardeners, architects, environmental practitioners, nursery operators and individuals seeking to strengthen their understanding of applied plant science and sustainable planting design. The programme explores botanical fundamentals, plant identification, growth characteristics, soil science, plant selection, planting composition, horticultural techniques and climate-resilient landscape management. Learners develop practical competencies to select appropriate plants, understand their environmental requirements, create effective planting schemes and evaluate horticultural strategies in response to changing climatic conditions. **Programme Details:**",
+    "description": "The **Certificate in Applied Planting Design, Botany & Climate-Resilient Horticulture (APDBCH)** is a professional development programme designed for landscape designers, horticulture professionals, gardeners, architects, environmental practitioners, nursery operators and individuals seeking to strengthen their understanding of applied plant science and sustainable planting design. The programme explores botanical fundamentals, plant identification, growth characteristics, soil science, plant selection, planting composition, horticultural techniques and climate-resilient landscape management. Learners develop practical competencies to select appropriate plants, understand their environmental requirements, create effective planting schemes and evaluate horticultural strategies in response to changing climatic conditions. **Programme Details:**",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": []
+  },
+  {
+    "slug": "master-soil-science-regenerative-composting-sustainable-plant-nutrition-management",
+    "code": "SSRCN",
+    "title": "Master Soil Science, Regenerative Composting & Sustainable Plant Nutrition Management",
+    "subtitle": "Develop practical knowledge of soil properties, composting systems, nutrient cycles and sustainable soil management to improve soil health, support plant growth and strengthen environmental resilience.",
+    "level": "Executive & Soil Management Practitioner Level",
+    "duration": "20 Guided Learning Hours",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/13.jpg",
+    "summary": "The **Certificate in Soil Science, Regenerative Composting & Plant Nutrition Management (SSRCN)** is a professional development programme designed for horticulture professionals, landscape designers, agricultural practitioners, gardeners, nursery operators, environmental professionals and individuals interested in sustainable soil management. The programme explores soil composition, physical and chemical properties, soil biology, organic matter, composting methods, nutrient cycling, fertiliser management and soil improvement strategies. It examines how regenerative approaches can support soil structure, biological activity, water retention and long-term plant health. Learners develop practical competencies to assess basic soil conditions, understand nutrient requirements, evaluate compost quality, identify soil management challenges and develop sustainable soil improvement and plant nutrition plans. **Programme Details:**",
+    "description": "The **Certificate in Soil Science, Regenerative Composting & Plant Nutrition Management (SSRCN)** is a professional development programme designed for horticulture professionals, landscape designers, agricultural practitioners, gardeners, nursery operators, environmental professionals and individuals interested in sustainable soil management. The programme explores soil composition, physical and chemical properties, soil biology, organic matter, composting methods, nutrient cycling, fertiliser management and soil improvement strategies. It examines how regenerative approaches can support soil structure, biological activity, water retention and long-term plant health. Learners develop practical competencies to assess basic soil conditions, understand nutrient requirements, evaluate compost quality, identify soil management challenges and develop sustainable soil improvement and plant nutrition plans. **Programme Details:**",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": []
+  },
+  {
+    "slug": "master-sustainable-irrigation-engineering-water-management-efficient-landscape-systems",
+    "code": "SIEWLS",
+    "title": "Master Sustainable Irrigation Engineering, Water Management & Efficient Landscape Systems",
+    "subtitle": "Develop practical knowledge of irrigation design, hydraulic principles, water distribution, drainage management and smart water-saving technologies to support sustainable landscape performance and responsible water use.",
+    "level": "Executive & Sustainable Irrigation Systems Practitioner Level",
+    "duration": "20 Guided Learning Hours",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/14.jpg",
+    "summary": "The **Certificate in Sustainable Irrigation Engineering & Water-Efficient Landscape Systems (SIEWLS)** is a professional development programme designed for landscape designers, irrigation technicians, horticulture professionals, civil engineers, agricultural practitioners, facilities managers and individuals involved in sustainable water management. The programme explores irrigation engineering fundamentals, water requirements, hydraulic principles, irrigation system components, distribution methods, water conservation, drainage systems, automation and landscape water management. Learners develop practical competencies to evaluate irrigation requirements, understand system layouts, select appropriate irrigation methods, identify water inefficiencies and prepare sustainable irrigation management plans for residential, commercial and institutional landscapes. **Programme Details:**",
+    "description": "The **Certificate in Sustainable Irrigation Engineering & Water-Efficient Landscape Systems (SIEWLS)** is a professional development programme designed for landscape designers, irrigation technicians, horticulture professionals, civil engineers, agricultural practitioners, facilities managers and individuals involved in sustainable water management. The programme explores irrigation engineering fundamentals, water requirements, hydraulic principles, irrigation system components, distribution methods, water conservation, drainage systems, automation and landscape water management. Learners develop practical competencies to evaluate irrigation requirements, understand system layouts, select appropriate irrigation methods, identify water inefficiencies and prepare sustainable irrigation management plans for residential, commercial and institutional landscapes. **Programme Details:**",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": []
+  },
+  {
+    "slug": "master-turfgrass-care-arboricultural-pruning-integrated-pest-management",
+    "code": "PTM-APIPM",
+    "title": "Master Turfgrass Care, Arboricultural Pruning & Integrated Pest Management",
+    "subtitle": "Develop practical knowledge of turfgrass establishment, tree and shrub pruning, plant health monitoring and integrated pest management to support healthy, safe and sustainable landscape environments.",
+    "level": "Executive & Landscape Maintenance Practitioner Level",
+    "duration": "20 Guided Learning Hours",
+    "effort": "4–6 weeks self-paced (3–5 hours / week)",
+    "format": "100% Online · Self-Paced Modules · 1-on-1 Senior Tutor Review",
+    "price": 350,
+    "category": "Executive Certificates",
+    "cpdCredits": 20,
+    "cpdProviderNumber": "788000",
+    "image": "/courses/15.jpg",
+    "summary": "The **Certificate in Professional Turfgrass Management, Arboricultural Pruning & Integrated Pest Management (PTM-APIPM)** is a professional development programme designed for landscape maintenance professionals, horticulturists, grounds managers, arboricultural assistants, gardening professionals, nursery operators and environmental practitioners. The programme explores turfgrass selection and maintenance, soil preparation, mowing and irrigation practices, tree and shrub pruning principles, plant health assessment, pest and disease identification, and integrated pest management strategies. Learners develop practical competencies to assess landscape maintenance requirements, understand appropriate pruning methods, recognise common plant health problems and prepare structured turfgrass and vegetation management plans. The programme emphasises responsible horticultural practices, plant health, biodiversity, environmental protection and the safe management of landscape maintenance activities. **Programme Details:**",
+    "description": "The **Certificate in Professional Turfgrass Management, Arboricultural Pruning & Integrated Pest Management (PTM-APIPM)** is a professional development programme designed for landscape maintenance professionals, horticulturists, grounds managers, arboricultural assistants, gardening professionals, nursery operators and environmental practitioners. The programme explores turfgrass selection and maintenance, soil preparation, mowing and irrigation practices, tree and shrub pruning principles, plant health assessment, pest and disease identification, and integrated pest management strategies. Learners develop practical competencies to assess landscape maintenance requirements, understand appropriate pruning methods, recognise common plant health problems and prepare structured turfgrass and vegetation management plans. The programme emphasises responsible horticultural practices, plant health, biodiversity, environmental protection and the safe management of landscape maintenance activities. **Programme Details:**",
+    "businessCaseIntro": "",
+    "businessCase": [],
+    "whoIsThisFor": [],
+    "keyTakeaways": [],
+    "syllabus": []
   }
 ]

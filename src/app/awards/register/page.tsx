@@ -1310,7 +1310,7 @@ export default function AwardRegisterPage() {
   return (
     <>
       <PageHero
-        eyebrow="GIRSD Global Awards 2026"
+        eyebrow="GIRSD Global Awards 2027"
         title="Final Award Registration"
         intro={`Please confirm your awardee details, media assets, attendance arrangements, and registration fee (£${AWARDS_REGISTRATION_FEE_GBP} GBP). Optional physical items and courier are quoted and invoiced separately.`}
       />

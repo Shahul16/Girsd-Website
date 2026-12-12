@@ -24,7 +24,7 @@ export default async function AwardsPage() {
   return (
     <>
       <PageHero
-        eyebrow="GIRSD Global Awards 2026"
+        eyebrow="GIRSD Global Awards 2027"
         title="Recognising Excellence in Research & Skills"
           intro="Celebrating outstanding researchers, educators, institutions and industry leaders from around the world. Nominations are submitted online at no cost."
       />

@@ -158,13 +158,13 @@ export default async function CourseDetailPage({
                   Market Imperative
                 </span>
                 <h2 className="font-display text-2xl font-bold text-navy sm:text-3xl">
-                  The Business Case: Why This Skill Is Urgent in 2026
+                  The Business Case: Why This Skill Is Urgent in 2027
                 </h2>
               </div>
 
               <p className="mt-4 text-base leading-relaxed text-slate-700">
                 {course.businessCaseIntro ||
-                  "In 2026, enterprise transformation demands rigorous analytical acumen, robust governance, and verifiable executive leadership."}
+                  "In 2027, enterprise transformation demands rigorous analytical acumen, robust governance, and verifiable executive leadership."}
               </p>
 
               {course.businessCase && course.businessCase.length > 0 && (

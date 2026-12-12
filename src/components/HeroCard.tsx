@@ -18,9 +18,9 @@ type HeroCardProps = {
 
 export default function HeroCard({ slide, upcomingEvent }: HeroCardProps) {
   const cardType = slide.cardType;
-  const eventTarget = upcomingEvent?.date || "2026-11-28";
-  const eventLabel = upcomingEvent?.acronym || "ICMDR 2026";
-  const eventSlug = upcomingEvent?.slug || "icmdr-2026";
+  const eventTarget = upcomingEvent?.date || "2027-02-20";
+  const eventLabel = upcomingEvent?.acronym || "GEIMS 2027";
+  const eventSlug = upcomingEvent?.slug || "global-education-summit-2027";
 
   if (cardType === "conference") {
     return (
@@ -112,7 +112,7 @@ export default function HeroCard({ slide, upcomingEvent }: HeroCardProps) {
           </span>
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-gold">Annual Honours</p>
-            <p className="text-sm font-bold text-white">GIRSD Global Awards 2026</p>
+            <p className="text-sm font-bold text-white">GIRSD Global Awards 2027</p>
           </div>
         </div>
 
