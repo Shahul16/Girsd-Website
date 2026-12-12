@@ -466,7 +466,7 @@
     "acronym": "ICMR 2025",
     "date": "2025-12-27T09:00:00Z",
     "endDate": "2025-12-28T17:00:00Z",
-    "venue": "Puducherry, India",
+    "venue": "Hotel Atithi - TGI Grand, 126 S. V. Patel Salai, Heritage Town",
     "city": "Puducherry, India",
     "summary": "Conducted 27–28 December 2025 in Puducherry, India. Brought together educators, researchers, engineers, and professionals across disciplines to exchange knowledge and foster global collaboration.",
     "description": "The International Conference on Multidisciplinary Research (ICMR 2025) was held on 27th – 28th December 2025 in Puducherry, India, organised by Global Innovation for Research and Skills Development (GIRSD).\n\nThe conference promoted dialogue and collaboration among scholars across Education, STEM, Arts & Humanities, and Finance & Management, featuring keynote sessions, panel discussions, and peer-reviewed paper presentations.",
@@ -501,10 +501,10 @@
     "acronym": "ICSET 2025",
     "date": "2025-12-05T09:00:00Z",
     "endDate": "2025-12-06T17:00:00Z",
-    "venue": "Stockholm, Sweden",
-    "city": "Stockholm, Sweden",
-    "summary": "Conducted 05–06 December 2025 in Stockholm, Sweden. An international forum for researchers, engineers, and practitioners to share cutting-edge developments in Science, Engineering & Technology.",
-    "description": "The International Conference on Science, Engineering & Technology (ICSET 2025) was held in Stockholm, Sweden during 05th – 06th December 2025.\n\nProceedings were archived in the Digital Library with CrossRef DOIs assigned to each paper and submitted for international journal indexing.",
+    "venue": "CMS College of Engineering",
+    "city": "India",
+    "summary": "Conducted 05–06 December 2025 at CMS College of Engineering (organised with the College team). An international forum for researchers, engineers, and practitioners in Science, Engineering & Technology.",
+    "description": "The International Conference on Science, Engineering & Technology (ICSET 2025) was held at CMS College of Engineering during 05th – 06th December 2025, conducted in collaboration with the College team.\n\nProceedings were archived in the Digital Library with CrossRef DOIs assigned to each paper.",
     "themes": [
       "Science, Engineering & Applied Technology",
       "Digital Library & CrossRef DOI Proceedings"
@@ -512,7 +512,7 @@
     "tickets": [],
     "agenda": [
       {
-        "day": "05 – 06 December 2025 (Stockholm, Sweden)",
+        "day": "05 – 06 December 2025 (CMS College of Engineering)",
         "items": [
           {
             "time": "Day 1",
@@ -520,7 +520,41 @@
           },
           {
             "time": "Day 2",
-            "title": "Technical Sessions, Banquet & Certificate Distribution"
+            "title": "Technical Sessions, Valedictory & Certificate Distribution"
+          }
+        ]
+      }
+    ],
+    "image": "/ev-icmdr-2026.png"
+  },
+  {
+    "slug": "fullstack-workshop-2026",
+    "category": "Skill Workshops",
+    "title": "Full Stack Development — 1-Day Intensive Workshop",
+    "acronym": "FSD Workshop 2026",
+    "date": "2026-03-27T09:00:00Z",
+    "endDate": "2026-03-27T17:00:00Z",
+    "venue": "Conducted Workshop",
+    "city": "India / Hybrid",
+    "summary": "Conducted on 27 March 2026. A 1-day intensive hands-on workshop on Full Stack Development featuring Chief Guest & Trainer Kishore Kumar (linkedin.com/in/kishorekumarceo).",
+    "description": "A 1-day intensive Full Stack Development workshop conducted on 27 March 2026.\n\nChief Guest & Lead Trainer: Kishore Kumar (https://www.linkedin.com/in/kishorekumarceo/).\n\nParticipants gained practical, end-to-end full stack engineering experience covering modern frontend architecture, backend APIs, database integration, and deployment workflows.",
+    "themes": [
+      "Modern Frontend & UI Architecture",
+      "Backend APIs & Database Design",
+      "End-to-End Full Stack Deployment"
+    ],
+    "tickets": [],
+    "agenda": [
+      {
+        "day": "27 March 2026 (1-Day Intensive)",
+        "items": [
+          {
+            "time": "Morning",
+            "title": "Inaugural Address by Chief Guest & Trainer Kishore Kumar + Frontend Foundations"
+          },
+          {
+            "time": "Afternoon",
+            "title": "Backend APIs, Database Integration & Live Full Stack Deployment"
           }
         ]
       }
