@@ -898,5 +898,315 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "oxford-2027",
+    "category": "Research Conferences",
+    "title": "Oxford International Conference on Research, Innovation, and Global Skills & GIRSD Global Awards Gala",
+    "acronym": "OICRIGS 2027",
+    "date": "2027-07-24T07:45:00Z",
+    "endDate": "2027-07-24T20:00:00Z",
+    "venue": "Oxford University College / 4-Star Conference Hotel (Oxford)",
+    "city": "Oxford, United Kingdom (Hybrid + Gala)",
+    "summary": "UK Summer Flagship: Daytime Hybrid International Conference (OICRIGS 2027) combined with the Evening GIRSD Global Academic & Leadership Excellence Awards 2027 — Oxford Edition.",
+    "description": "The Oxford International Conference on Research, Innovation, and Global Skills (OICRIGS 2027) & GIRSD Global Academic & Leadership Excellence Awards 2027 — Oxford Edition takes place on Saturday, July 24, 2027 in Oxford, United Kingdom.\n\nDaytime Academic Conference features 5 standardized tracks with double-blind peer review, Digital Proceedings with ISBN, individual CrossRef DOIs, and optional journal publication pathway. The Evening Recognition Ceremony honours global leaders across 10 curated award categories with custom engraved trophies, framed citations, stage photography, and a formal 3-course gala dinner.\n\nImportant Dates:\n• Portal Launch & CFP / Award Nominations Open: Monday, March 22, 2027\n• Keynote, Jury & TPC Announcement: Friday, April 16, 2027\n• Round 1 Paper & Award Nomination Deadline: Monday, May 10, 2027\n• Round 1 Acceptance & UK Visa Invitation Letters: Monday, May 17, 2027\n• Early Bird Registration Deadline: Monday, June 7, 2027\n• Final Paper & Award Nomination Deadline: Monday, June 28, 2027\n• Final Acceptance & Visa Cutoff: Monday, July 5, 2027\n• Camera-Ready Paper & Citation Bio Deadline: Monday, July 12, 2027\n• Final Program & Gala Seating Released: Friday, July 16, 2027\n• Main Event Day (Oxford): Saturday, July 24, 2027\n• Digital Certificates & Proceedings Release: Saturday, July 31, 2027\n\nDesks: conferences@globalrsd.co.uk & awards@globalrsd.co.uk",
+    "themes": [
+      "Track 1: Artificial Intelligence, Data Science & Emerging Technologies",
+      "Track 2: Business Management, Finance, Trade & Operations Excellence",
+      "Track 3: Engineering, Smart Infrastructure & Sustainable Development",
+      "Track 4: Education, Skill Development & Digital Transformation",
+      "Track 5: Healthcare Innovation, Public Policy & Multidisciplinary Social Sciences"
+    ],
+    "earlyBirdEnds": "2027-06-07T23:59:59Z",
+    "normalEnds": "2027-07-05T23:59:59Z",
+    "tickets": [
+      {
+        "id": "oxford-student-inperson",
+        "name": "Student / Research Scholar (In-Person Conference)",
+        "price": 220,
+        "displayPrice": "£220 Early Bird (£260 Regular / £300 Late)",
+        "includes": [
+          "Daytime Oxford conference access",
+          "Buffet lunch & refreshments",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "oxford-academic-inperson",
+        "name": "Academic / Faculty Author (In-Person Conference)",
+        "price": 275,
+        "displayPrice": "£275 Early Bird (£320 Regular / £365 Late)",
+        "includes": [
+          "Daytime Oxford conference access",
+          "Buffet lunch & refreshments",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "oxford-industry-inperson",
+        "name": "Industry / Corporate Author (In-Person Conference)",
+        "price": 340,
+        "displayPrice": "£340 Early Bird (£390 Regular / £440 Late)",
+        "includes": [
+          "Daytime Oxford conference access",
+          "Buffet lunch & refreshments",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "oxford-virtual",
+        "name": "Virtual Presenter (Oral / Poster)",
+        "price": 120,
+        "displayPrice": "£120 Early Bird (£150 Regular / £180 Late)",
+        "includes": [
+          "Live Zoom/Meet hybrid presentation slot",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "oxford-award-honoree",
+        "name": "Global Award Honoree Package (In-Person + Gala Dinner)",
+        "price": 395,
+        "displayPrice": "£395 Early Bird (£450 Regular / £495 Late)",
+        "includes": [
+          "Custom engraved trophy & framed citation",
+          "Official Oxford stage photography",
+          "Press release feature on globalrsd.co.uk",
+          "Evening 3-course gala dinner seat"
+        ]
+      },
+      {
+        "id": "oxford-combo",
+        "name": "Combined Combo: Conference Author + Award Honoree",
+        "price": 520,
+        "displayPrice": "£520 Early Bird (£590 Regular / £650 Late)",
+        "includes": [
+          "Full-day conference + evening gala dinner",
+          "Trophy, citation & stage photography",
+          "ISBN & CrossRef DOI proceedings"
+        ]
+      },
+      {
+        "id": "oxford-gala-guest",
+        "name": "Accompanying Guest / Gala Dinner Pass",
+        "price": 95,
+        "displayPrice": "£95 Early Bird (£115 Regular / £130 Late)",
+        "includes": [
+          "VIP pre-dinner drinks reception",
+          "Evening 3-course gala dinner",
+          "Awards ceremony access"
+        ]
+      }
+    ],
+    "agenda": [
+      {
+        "day": "Saturday 24 July 2027 (Oxford Time, BST / UTC+1)",
+        "items": [
+          {
+            "time": "08:45 – 09:30",
+            "title": "Delegate Registration, Badge & Kit Collection, Morning Coffee"
+          },
+          {
+            "time": "09:30 – 10:00",
+            "title": "Inaugural Session, GIRSD UK Welcome Address & Quad Group Photo"
+          },
+          {
+            "time": "10:00 – 10:45",
+            "title": "Keynote Address 1 (UK Academic / Industry Leader) + Q&A"
+          },
+          {
+            "time": "10:45 – 11:05",
+            "title": "Networking Tea/Coffee Break & Poster Viewing"
+          },
+          {
+            "time": "11:05 – 12:45",
+            "title": "Technical Session I — In-Person Oral Presentations (Tracks 1 & 2)"
+          },
+          {
+            "time": "12:45 – 13:45",
+            "title": "Buffet Lunch & Academic Networking"
+          },
+          {
+            "time": "13:45 – 15:15",
+            "title": "Technical Session II — In-Person Oral Presentations (Tracks 3, 4 & 5)"
+          },
+          {
+            "time": "15:15 – 16:30",
+            "title": "Technical Session III — Live Virtual Presentations (Zoom/Meet Streamed)"
+          },
+          {
+            "time": "16:30 – 18:00",
+            "title": "Break, Venue Reset for Awards Gala & VIP Pre-Dinner Drinks Reception"
+          },
+          {
+            "time": "18:00 – 18:30",
+            "title": "GIRSD Global Awards Opening Ceremony & Keynote Address 2"
+          },
+          {
+            "time": "18:30 – 19:45",
+            "title": "Awards Presentation Ceremony (Trophy Handover, Citations & Stage Photos)"
+          },
+          {
+            "time": "19:45 – 21:00",
+            "title": "Formal Gala Dinner, Networking & Closing Remarks (Tbilisi 2027 Preview)"
+          }
+        ]
+      }
+    ],
+    "image": "/ev-icmdr-2026.png"
+  },
+  {
+    "slug": "icgietsd-2027",
+    "category": "Research Conferences",
+    "title": "International Conference on Global Innovation, Emerging Technologies, and Sustainable Development",
+    "acronym": "ICGIETSD 2027",
+    "date": "2027-10-16T04:30:00Z",
+    "endDate": "2027-10-16T13:45:00Z",
+    "venue": "4-Star to 5-Star Central Business Hotel (Freedom Square / Rustaveli Ave / Old Town)",
+    "city": "Tbilisi, Georgia (Hybrid)",
+    "summary": "Autumn 2027 Eurasia/GCC Edition: Advancing Cross-Border Research, Digital Transformation, and Applied Academic Excellence. Hybrid conference in Tbilisi with ISBN & CrossRef DOI proceedings.",
+    "description": "The International Conference on Global Innovation, Emerging Technologies, and Sustainable Development (ICGIETSD 2027) is the Autumn 2027 edition hosted in Tbilisi, Georgia on Saturday, October 16, 2027.\n\nPositioned as a strategic geographic and visa bridge between the GCC, India, Europe, and Central Asia, ICGIETSD 2027 features double-blind peer review by 2 TPC members (7-day turnaround SLA; similarity index under 15%), Digital Conference Proceedings with ISBN and individual CrossRef DOIs, and an optional extended journal publication pathway.\n\nImportant Dates:\n• Soft Launch & Early Bird Pre-Registration: Saturday, May 22, 2027\n• Portal Launch & Call for Papers (CFP) Open: Monday, June 7, 2027\n• Keynote & TPC Committee Announcement: Friday, July 2, 2027\n• Round 1 Abstract / Full Paper Deadline: Monday, August 2, 2027\n• Round 1 Acceptance & Visa Letters Issued: Monday, August 9, 2027\n• Early Bird Registration Deadline: Monday, August 30, 2027\n• Final Paper Submission Deadline: Monday, September 20, 2027\n• Final Acceptance & Visa Cutoff: Monday, September 27, 2027\n• Camera-Ready Paper & Slide Deck Deadline: Monday, October 4, 2027\n• Final Program Schedule Published: Friday, October 8, 2027\n• Main Conference Day (Tbilisi): Saturday, October 16, 2027\n• Digital Certificates & Proceedings Release: Saturday, October 23, 2027\n\nConference Desk: conferences@globalrsd.co.uk | Alumni & Group Offers: 15% discount for returning Bangkok 2027 presenters or delegations registering 5+ paid papers.",
+    "themes": [
+      "Track 1: Artificial Intelligence, Data Science & Emerging Technologies",
+      "Track 2: Business Management, Finance, Trade & Operations Excellence",
+      "Track 3: Engineering, Smart Infrastructure & Sustainable Development",
+      "Track 4: Education, Skill Development & Digital Transformation",
+      "Track 5: Healthcare Innovation, Public Policy & Multidisciplinary Social Sciences"
+    ],
+    "earlyBirdEnds": "2027-08-30T23:59:59Z",
+    "normalEnds": "2027-09-27T23:59:59Z",
+    "tickets": [
+      {
+        "id": "icgietsd-student-inperson",
+        "name": "Student / Research Scholar (In-Person)",
+        "price": 220,
+        "displayPrice": "$220 Early Bird ($260 Regular / $300 Late)",
+        "includes": [
+          "Full-day Tbilisi venue access",
+          "2 coffee breaks & buffet lunch",
+          "Conference kit & badge",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "icgietsd-academic-inperson",
+        "name": "Academic / Faculty Author (In-Person)",
+        "price": 260,
+        "displayPrice": "$260 Early Bird ($300 Regular / $350 Late)",
+        "includes": [
+          "Full-day Tbilisi venue access",
+          "2 coffee breaks & buffet lunch",
+          "Conference kit & badge",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "icgietsd-industry-inperson",
+        "name": "Industry / Corporate Author (In-Person)",
+        "price": 320,
+        "displayPrice": "$320 Early Bird ($370 Regular / $420 Late)",
+        "includes": [
+          "Full-day Tbilisi venue access",
+          "2 coffee breaks & buffet lunch",
+          "Conference kit & badge",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "icgietsd-virtual",
+        "name": "Virtual Presenter (Oral / Poster)",
+        "price": 130,
+        "displayPrice": "$130 Early Bird ($160 Regular / $190 Late)",
+        "includes": [
+          "Live Zoom/Meet hybrid presentation slot",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "icgietsd-listener-inperson",
+        "name": "Co-Author / Listener (In-Person)",
+        "price": 150,
+        "displayPrice": "$150 Early Bird ($180 Regular / $210 Late)",
+        "includes": [
+          "Full-day Tbilisi venue access",
+          "2 coffee breaks & buffet lunch",
+          "Conference kit & badge",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "icgietsd-georgian-local",
+        "name": "Georgian Local University Delegate (In-Person)",
+        "price": 110,
+        "displayPrice": "$110 Early Bird ($140 Regular / $170 Late)",
+        "includes": [
+          "Full-day Tbilisi venue access",
+          "2 coffee breaks & buffet lunch",
+          "Conference kit & badge",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      }
+    ],
+    "agenda": [
+      {
+        "day": "Saturday 16 October 2027 (Tbilisi Time, GET / UTC+4)",
+        "items": [
+          {
+            "time": "08:30 – 09:15",
+            "title": "Registration Desk Open, Badge & Kit Distribution, Welcome Coffee"
+          },
+          {
+            "time": "09:15 – 09:45",
+            "title": "Inaugural Ceremony, GIRSD Welcome Address & Official Group Photo"
+          },
+          {
+            "time": "09:45 – 10:30",
+            "title": "Keynote Address 1 + Q&A"
+          },
+          {
+            "time": "10:30 – 10:50",
+            "title": "Morning Networking Tea/Coffee Break & Poster Showcase"
+          },
+          {
+            "time": "10:50 – 12:30",
+            "title": "Technical Session I — In-Person Oral Presentations (Tracks 1 & 2)"
+          },
+          {
+            "time": "12:30 – 13:30",
+            "title": "Buffet Lunch & Networking"
+          },
+          {
+            "time": "13:30 – 14:15",
+            "title": "Keynote Address 2 + Q&A"
+          },
+          {
+            "time": "14:15 – 15:45",
+            "title": "Technical Session II — In-Person Oral Presentations (Tracks 3, 4 & 5)"
+          },
+          {
+            "time": "15:45 – 16:05",
+            "title": "Afternoon Refreshment Break"
+          },
+          {
+            "time": "16:05 – 17:15",
+            "title": "Technical Session III — Live Virtual Presentations (Zoom/Meet Streamed in Hall)"
+          },
+          {
+            "time": "17:15 – 17:45",
+            "title": "Valedictory Ceremony, Best Paper Awards & Certificate Distribution"
+          }
+        ]
+      }
+    ],
+    "image": "/ev-icmdr-2026.png"
   }
 ]
