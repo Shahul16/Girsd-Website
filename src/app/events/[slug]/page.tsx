@@ -111,7 +111,7 @@ export default async function EventDetailPage({
               <dl className="mt-4 grid gap-4 text-sm text-slate-600 sm:grid-cols-2 lg:grid-cols-4">
                 <div><dt className="font-semibold text-navy">Format</dt><dd className="mt-1">{event.tickets.some((ticket) => ticket.name.toLowerCase().includes("virtual")) ? "In-person and virtual" : "In-person"}</dd></div>
                 <div><dt className="font-semibold text-navy">Location</dt><dd className="mt-1">{event.city}</dd></div>
-                <div><dt className="font-semibold text-navy">Sessions</dt><dd className="mt-1">{event.agenda.reduce((total, day) => total + day.items.length, 0)}</dd></div>
+                <div><dt className="font-semibold text-navy">Sessions</dt><dd className="mt-1">{(event.agenda ?? []).reduce((total, day) => total + (day.items?.length ?? 0), 0)}</dd></div>
                 <div><dt className="font-semibold text-navy">Starting price</dt><dd className="mt-1">£{Math.min(...event.tickets.map((ticket) => ticket.price))}</dd></div>
               </dl>
             </div>

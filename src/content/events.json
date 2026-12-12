@@ -846,52 +846,57 @@
         ]
       }
     ],
-    "schedule": [
+    "image": "/ev-icmdr-2026.png",
+    "agenda": [
       {
-        "time": "08:30 – 09:15",
-        "session": "Registration Desk Open, Badge & Kit Distribution, Welcome Coffee"
-      },
-      {
-        "time": "09:15 – 09:45",
-        "session": "Inaugural Ceremony, GIRSD Welcome Address & Official Group Photo"
-      },
-      {
-        "time": "09:45 – 10:30",
-        "session": "Keynote Address 1 + Q&A"
-      },
-      {
-        "time": "10:30 – 10:50",
-        "session": "Morning Networking Tea/Coffee Break & Poster Showcase"
-      },
-      {
-        "time": "10:50 – 12:30",
-        "session": "Technical Session I — In-Person Oral Presentations (Tracks 1 & 2)"
-      },
-      {
-        "time": "12:30 – 13:30",
-        "session": "International & Halal-Friendly Buffet Lunch + Networking"
-      },
-      {
-        "time": "13:30 – 14:15",
-        "session": "Keynote Address 2 + Q&A"
-      },
-      {
-        "time": "14:15 – 15:45",
-        "session": "Technical Session II — In-Person Oral Presentations (Tracks 3, 4 & 5)"
-      },
-      {
-        "time": "15:45 – 16:05",
-        "session": "Afternoon Refreshment Break"
-      },
-      {
-        "time": "16:05 – 17:15",
-        "session": "Technical Session III — Live Virtual Presentations (Zoom/Meet Streamed in Hall)"
-      },
-      {
-        "time": "17:15 – 17:45",
-        "session": "Valedictory Ceremony, Best Paper Awards & Certificate Distribution"
+        "day": "Saturday 22 May 2027 (Bangkok Time, UTC+7)",
+        "items": [
+          {
+            "time": "08:30 – 09:15",
+            "title": "Registration Desk Open, Badge & Kit Distribution, Welcome Coffee"
+          },
+          {
+            "time": "09:15 – 09:45",
+            "title": "Inaugural Ceremony, GIRSD Welcome Address & Official Group Photo"
+          },
+          {
+            "time": "09:45 – 10:30",
+            "title": "Keynote Address 1 + Q&A"
+          },
+          {
+            "time": "10:30 – 10:50",
+            "title": "Morning Networking Tea/Coffee Break & Poster Showcase"
+          },
+          {
+            "time": "10:50 – 12:30",
+            "title": "Technical Session I — In-Person Oral Presentations (Tracks 1 & 2)"
+          },
+          {
+            "time": "12:30 – 13:30",
+            "title": "International & Halal-Friendly Buffet Lunch + Networking"
+          },
+          {
+            "time": "13:30 – 14:15",
+            "title": "Keynote Address 2 + Q&A"
+          },
+          {
+            "time": "14:15 – 15:45",
+            "title": "Technical Session II — In-Person Oral Presentations (Tracks 3, 4 & 5)"
+          },
+          {
+            "time": "15:45 – 16:05",
+            "title": "Afternoon Refreshment Break"
+          },
+          {
+            "time": "16:05 – 17:15",
+            "title": "Technical Session III — Live Virtual Presentations (Zoom/Meet Streamed in Hall)"
+          },
+          {
+            "time": "17:15 – 17:45",
+            "title": "Valedictory Ceremony, Best Paper Awards & Certificate Distribution"
+          }
+        ]
       }
-    ],
-    "image": "/ev-icmdr-2026.png"
+    ]
   }
 ]
