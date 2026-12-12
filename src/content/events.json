@@ -748,5 +748,150 @@
     ],
     "agenda": [],
     "speakers": []
+  },
+  {
+    "slug": "icmrisd-2027",
+    "category": "Research Conferences",
+    "title": "International Conference on Multidisciplinary Research, Innovation, and Skills Development",
+    "acronym": "ICMRISD 2027",
+    "date": "2027-05-22T01:30:00Z",
+    "endDate": "2027-05-22T10:45:00Z",
+    "venue": "4-Star Business Hotel (Sukhumvit / Ratchaprasong / Airport Rail Link)",
+    "city": "Bangkok, Thailand (Hybrid)",
+    "summary": "Bridging Academic Research, Emerging Technologies, and Global Workforce Readiness. Hybrid international conference in Bangkok featuring double-blind peer-reviewed papers, ISBN & CrossRef DOI proceedings, and live virtual tracks.",
+    "description": "The International Conference on Multidisciplinary Research, Innovation, and Skills Development (ICMRISD 2027) is a hybrid international conference hosted in Bangkok, Thailand on Saturday, May 22, 2027 (with optional pre-conference networking on Friday, May 21, 2027).\n\nAll submissions undergo double-blind peer review by 2 TPC members (7-day turnaround SLA; similarity index under 15%). Accepted and presented papers are published in the Digital Conference Proceedings by GIRSD with an assigned ISBN and individual CrossRef DOIs, with an optional extended publication pathway in partner peer-reviewed/indexed journals.\n\nImportant Dates:\n• Portal Launch & CFP Open: Monday, December 21, 2026\n• Keynote & TPC Announcement: Friday, January 15, 2027\n• Round 1 Abstract / Full Paper Deadline: Monday, February 15, 2027\n• Round 1 Acceptance & Visa Letters: Monday, February 22, 2027\n• Early Bird Registration Deadline: Monday, March 15, 2027\n• Final Paper Submission Deadline: Saturday, April 10, 2027\n• Final Acceptance Notification: Monday, April 19, 2027\n• Regular Registration & Visa Cutoff: Friday, April 30, 2027\n• Camera-Ready & Slide Deck Deadline: Friday, May 7, 2027\n• Final Program Schedule Published: Friday, May 14, 2027\n• Main Conference Day (Bangkok): Saturday, May 22, 2027\n• Digital Certificates & Proceedings Release: Saturday, May 29, 2027\n\nConference Desk: conferences@globalrsd.co.uk | Institutional Group Offer: 15% discount for university delegations registering 5 or more paid papers.",
+    "themes": [
+      "Track 1: Artificial Intelligence, Data Science & Emerging Technologies",
+      "Track 2: Business Management, Finance, Trade & Operations Excellence",
+      "Track 3: Engineering, Smart Infrastructure & Sustainable Development",
+      "Track 4: Education, Skill Development & Digital Transformation",
+      "Track 5: Healthcare Innovation, Public Policy & Multidisciplinary Social Sciences"
+    ],
+    "earlyBirdEnds": "2027-03-15T23:59:59Z",
+    "normalEnds": "2027-04-30T23:59:59Z",
+    "tickets": [
+      {
+        "id": "icmrisd-student-inperson",
+        "name": "Student / Research Scholar (In-Person)",
+        "price": 220,
+        "displayPrice": "$220 Early Bird ($260 Regular / $300 Late)",
+        "includes": [
+          "Full-day Bangkok venue access",
+          "2 coffee breaks & halal-friendly buffet lunch",
+          "Conference kit & badge",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "icmrisd-academic-inperson",
+        "name": "Academic / Faculty Author (In-Person)",
+        "price": 260,
+        "displayPrice": "$260 Early Bird ($300 Regular / $350 Late)",
+        "includes": [
+          "Full-day Bangkok venue access",
+          "2 coffee breaks & halal-friendly buffet lunch",
+          "Conference kit & badge",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "icmrisd-industry-inperson",
+        "name": "Industry / Corporate Author (In-Person)",
+        "price": 320,
+        "displayPrice": "$320 Early Bird ($370 Regular / $420 Late)",
+        "includes": [
+          "Full-day Bangkok venue access",
+          "2 coffee breaks & halal-friendly buffet lunch",
+          "Conference kit & badge",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "icmrisd-virtual",
+        "name": "Virtual Presenter (Oral / Poster)",
+        "price": 130,
+        "displayPrice": "$130 Early Bird ($160 Regular / $190 Late)",
+        "includes": [
+          "Live Zoom/Meet hybrid presentation slot",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "icmrisd-listener-inperson",
+        "name": "Co-Author / Listener (In-Person)",
+        "price": 150,
+        "displayPrice": "$150 Early Bird ($180 Regular / $210 Late)",
+        "includes": [
+          "Full-day Bangkok venue access",
+          "2 coffee breaks & halal-friendly buffet lunch",
+          "Conference kit & badge",
+          "QR-verified digital certificate"
+        ]
+      },
+      {
+        "id": "icmrisd-thai-local",
+        "name": "Thai Local University Delegate (In-Person)",
+        "price": 120,
+        "displayPrice": "$120 Early Bird ($150 Regular / $180 Late)",
+        "includes": [
+          "Full-day Bangkok venue access",
+          "2 coffee breaks & halal-friendly buffet lunch",
+          "Conference kit & badge",
+          "ISBN & CrossRef DOI proceedings",
+          "QR-verified digital certificate"
+        ]
+      }
+    ],
+    "schedule": [
+      {
+        "time": "08:30 – 09:15",
+        "session": "Registration Desk Open, Badge & Kit Distribution, Welcome Coffee"
+      },
+      {
+        "time": "09:15 – 09:45",
+        "session": "Inaugural Ceremony, GIRSD Welcome Address & Official Group Photo"
+      },
+      {
+        "time": "09:45 – 10:30",
+        "session": "Keynote Address 1 + Q&A"
+      },
+      {
+        "time": "10:30 – 10:50",
+        "session": "Morning Networking Tea/Coffee Break & Poster Showcase"
+      },
+      {
+        "time": "10:50 – 12:30",
+        "session": "Technical Session I — In-Person Oral Presentations (Tracks 1 & 2)"
+      },
+      {
+        "time": "12:30 – 13:30",
+        "session": "International & Halal-Friendly Buffet Lunch + Networking"
+      },
+      {
+        "time": "13:30 – 14:15",
+        "session": "Keynote Address 2 + Q&A"
+      },
+      {
+        "time": "14:15 – 15:45",
+        "session": "Technical Session II — In-Person Oral Presentations (Tracks 3, 4 & 5)"
+      },
+      {
+        "time": "15:45 – 16:05",
+        "session": "Afternoon Refreshment Break"
+      },
+      {
+        "time": "16:05 – 17:15",
+        "session": "Technical Session III — Live Virtual Presentations (Zoom/Meet Streamed in Hall)"
+      },
+      {
+        "time": "17:15 – 17:45",
+        "session": "Valedictory Ceremony, Best Paper Awards & Certificate Distribution"
+      }
+    ],
+    "image": "/ev-icmdr-2026.png"
   }
 ]
